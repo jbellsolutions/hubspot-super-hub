@@ -117,7 +117,10 @@ exports.
 
 **B. A service key for the full API (recommended).**
 
-Walk them through it one step at a time and wait for each "done":
+Always connect with a service key. Don't send them to Settings > Integrations > Private Apps:
+new HubSpot accounts can't create private apps. Keys from both start with `pat-`, so a key
+they mention or paste tells you nothing about which kind it is. Walk them through it one step
+at a time and wait for each "done" (if they already made a service key, start at step 5):
 
 1. In HubSpot, open **Development** (in the main menu), then **Keys > Service keys** in the
    left sidebar. This needs a Super Admin or a user with Developer tools access. If they
@@ -153,15 +156,16 @@ Walk them through it one step at a time and wait for each "done":
    add the scope; the key itself stays the same, so nothing needs reconnecting.
 
 If they paste the key into the chat anyway: don't repeat it, don't put it in any command,
-file or message. Ask them to click **Copy** in HubSpot again and run
-`hshub connect --from-clipboard`. Once it works, suggest they click **Rotate** next to the key
-when convenient (the pasted copy then expires) and copy the new key the same way.
+file or message. Ask them to click **Copy** in HubSpot again (the service key steps above,
+from step 5) and run `hshub connect --from-clipboard`. Once it works, suggest they click
+**Rotate** next to the key when convenient (the pasted copy then expires) and copy the new key
+the same way.
 
 If the clipboard can't be read (some Linux setups), have them run `hshub connect` in their own
 terminal: it asks for the key with a hidden prompt.
 
-New accounts can no longer create private apps. If they already have a private app token,
-it works the same way through `hshub connect --from-clipboard`. Several HubSpot accounts:
+Only if they tell you they already run a legacy private app and want to reuse its token: it
+works the same way through `hshub connect --from-clipboard`. Several HubSpot accounts:
 use one credentials file per account with `--credentials-file` and `hshub --env-file FILE ...`.
 
 ## 5. First jobs

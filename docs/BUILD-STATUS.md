@@ -40,6 +40,8 @@ and the owner reads the Hub ID from HubSpot (`hshub connect --set-portal HUB_ID`
 the owner pastes a key into the chat; the installer and `hshub` fall back to Windows' `py`
 launcher; the PowerShell block falls back to `python`; README says to approve each step and to
 start a new chat afterwards; CI runs the README and PowerShell setup blocks exactly as written.
+In 1 of 5 test chats where the owner pasted a key, the agent sent them to Private Apps; the
+connect steps and the operator skill now say to use a service key and never a private app.
 
 ## 0.2.1 (28 Dec 2026): fixes from the independent install review
 
