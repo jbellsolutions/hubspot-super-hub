@@ -1,0 +1,1065 @@
+[
+  {
+    "videoId": "5NcxbfmdKss",
+    "url": "https://www.youtube.com/watch?v=5NcxbfmdKss",
+    "title": "How to Import Your HubSpot CRM Data into HighLevel",
+    "channel": "HighLevel",
+    "published": "2026-08-21",
+    "durationSeconds": 212,
+    "views": 529,
+    "area": "ghl-to-hubspot-migration",
+    "topics": [
+      "rollback",
+      "reverse-migration",
+      "highlevel-hubspot-importer",
+      "duplicates"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "HighLevel's own walkthrough of its native HubSpot importer, which connects a HubSpot account and pulls CRM data into a HighLevel sub-account in the background. It recommends importing into a clean account, setting contact duplicate matching to email, and backing up data first.",
+    "takeaways": [
+      "The reverse path (HubSpot back into GHL) is native in HighLevel, which makes a rollback possible during a parallel run.",
+      "Set the GHL contact duplication preference to email before importing.",
+      "Import into a clean sub-account when possible and back up data first.",
+      "The import runs in the background; review the results when it finishes.",
+      "Clean duplicates inside HubSpot before syncing in either direction."
+    ],
+    "timestamps": [
+      {
+        "t": "00:20",
+        "note": "Import into a clean account if possible"
+      },
+      {
+        "t": "00:40",
+        "note": "Contact duplication preference set to email"
+      },
+      {
+        "t": "01:20",
+        "note": "Options: CSV file or pull from HubSpot"
+      },
+      {
+        "t": "01:40",
+        "note": "Tips: clean duplicates, back up, review"
+      }
+    ],
+    "credibility": "Official HighLevel channel showing its own feature (the matching help article, updated 26 Nov 2026, lists what the importer brings over). Vendor content, so it shows the happy path only.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "uKooGNJP2m8",
+    "url": "https://www.youtube.com/watch?v=uKooGNJP2m8",
+    "title": "GoHighLevel to HubSpot: How to Preserve GCLID & Lead Source Attribution",
+    "channel": "The CRM Attribution Lab",
+    "published": "2026-10-17",
+    "durationSeconds": 305,
+    "views": 19,
+    "area": "ghl-to-hubspot-migration",
+    "topics": [
+      "attribution",
+      "gclid",
+      "utm",
+      "original-source",
+      "zapier",
+      "offline-conversions"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Explains why contacts moved from GHL to HubSpot by Zapier or import lose their ad source: HubSpot creates them fresh and records an offline or integration source. Shows how to create attribution properties in HubSpot first, map GCLID, UTMs and the original source date explicitly, and test with recent paid-search contacts.",
+    "takeaways": [
+      "HubSpot records a migrated or synced contact as coming from an import or integration, not the ad click.",
+      "Create GCLID, UTM and original source date properties in HubSpot before mapping.",
+      "Map every attribution field explicitly in the Zapier or import step.",
+      "A closed-won deal workflow can send the GCLID back to Google Ads as an offline conversion.",
+      "Document the field map so a rebuilt Zap does not silently break attribution."
+    ],
+    "timestamps": [
+      {
+        "t": "00:28",
+        "note": "Why HubSpot treats the contact as new"
+      },
+      {
+        "t": "00:56",
+        "note": "Map every attribution field in the handoff step"
+      },
+      {
+        "t": "01:52",
+        "note": "Properties must exist in HubSpot before mapping"
+      },
+      {
+        "t": "02:48",
+        "note": "Closed-won workflow sends GCLID to Google Ads"
+      },
+      {
+        "t": "03:44",
+        "note": "Test with three recent contacts"
+      }
+    ],
+    "credibility": "Small, recent specialist channel (19 views at check). The behavior described is plausible and consistent with HubSpot offline-source labels; verify the exact source values in your portal before relying on them.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "_Z1SBvhJjy8",
+    "url": "https://www.youtube.com/watch?v=_Z1SBvhJjy8",
+    "title": "HubSpot two-way SMS with rep-assigned phone numbers | Another Orange Morning",
+    "channel": "Value-First",
+    "published": "2026-12-10",
+    "durationSeconds": 403,
+    "views": 6,
+    "area": "ghl-to-hubspot-migration",
+    "topics": [
+      "sms",
+      "two-way-sms",
+      "rep-assigned-numbers",
+      "adoption",
+      "third-party-sms"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "A HubSpot partner team discusses the new HubSpot two-way SMS with phone numbers assigned to reps, which lets reps text from HubSpot instead of personal phones or outside tools. They say HubSpot SMS has lagged other platforms and that most of their clients text through apps such as JustCall or Aircall.",
+    "takeaways": [
+      "HubSpot now supports two-way SMS with rep-assigned numbers, logged to the record.",
+      "Practitioners call it a catch-up feature; HubSpot SMS has been less adopted than dedicated SMS apps.",
+      "Many HubSpot customers still text through JustCall, Aircall or similar apps.",
+      "Pricing and packaging of HubSpot SMS remain a friction point."
+    ],
+    "timestamps": [
+      {
+        "t": "01:14",
+        "note": "Why it matters: reps relied on personal phones or external tools"
+      },
+      {
+        "t": "01:51",
+        "note": "Why HubSpot SMS is not broadly adopted"
+      },
+      {
+        "t": "03:42",
+        "note": "Pricing structure wish list"
+      },
+      {
+        "t": "05:33",
+        "note": "Every conversation logged automatically"
+      }
+    ],
+    "credibility": "Value-First is a HubSpot partner; recorded 10 Dec 2026, so it reflects the current SMS release. Discussion and opinion rather than a tutorial.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "i3N0G6DphEo",
+    "url": "https://www.youtube.com/watch?v=i3N0G6DphEo",
+    "title": "How to Import Records with Associations in HubSpot",
+    "channel": "Hublead",
+    "published": "2024-10-30",
+    "durationSeconds": 307,
+    "views": 2521,
+    "area": "ghl-to-hubspot-migration",
+    "topics": [
+      "imports",
+      "associations",
+      "multi-object-import",
+      "dropdown-values",
+      "marketing-contacts"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Step-by-step import of one file that creates contacts and companies and associates them in one pass, with create or update behavior chosen per object. Shows a dropdown-value error and its fix, the marketing contact choice at the end, and how to review imported records.",
+    "takeaways": [
+      "One file can create contacts and companies and associate them in the same import.",
+      "Choose create, update or both for each object.",
+      "Map company name to the company object, not to a contact property.",
+      "Dropdown values must match existing options or the rows error.",
+      "Decide the marketing contact setting before finishing the import.",
+      "Filter the index page by import afterwards to review records."
+    ],
+    "timestamps": [
+      {
+        "t": "00:29",
+        "note": "Associations also work for deals, tickets, custom objects and activities"
+      },
+      {
+        "t": "01:27",
+        "note": "Create and update behavior per object"
+      },
+      {
+        "t": "02:25",
+        "note": "Company name mapped on the company object"
+      },
+      {
+        "t": "02:54",
+        "note": "Dropdown value error and fix"
+      },
+      {
+        "t": "03:52",
+        "note": "Marketing contact choice at finish"
+      }
+    ],
+    "credibility": "Hublead builds a HubSpot app and publishes HubSpot tutorials; this is a straight UI demo without a product pitch in the steps. Late 2024 UI; check current screens.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "28SiEPEdoXA",
+    "url": "https://www.youtube.com/watch?v=28SiEPEdoXA",
+    "title": "How to use HubSpot: Full HubSpot Migration Guide for Beginners [2026]",
+    "channel": "On The Fuze I HubSpot Experts",
+    "published": "2025-10-22",
+    "durationSeconds": 1041,
+    "views": 1658,
+    "area": "ghl-to-hubspot-migration",
+    "topics": [
+      "migration-planning",
+      "diy-vs-agency",
+      "project-team",
+      "imports",
+      "cutover",
+      "pitfalls",
+      "associations",
+      "redirects"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "A planning-level guide to moving onto HubSpot: why migrations fail, DIY versus agency versus freelancer, building a cross-team project group, importing with unique identifiers, a low-activity weekend cutover and post-migration checks. Ends with pitfalls such as poor association mapping and website URL changes without redirects.",
+    "takeaways": [
+      "A migration is more than moving data; automations, templates and business logic are rebuilt.",
+      "Use unique identifiers to avoid duplicates.",
+      "Cut over in a low-activity window and monitor afterwards.",
+      "Poor mapping breaks associations between contacts, companies and deals.",
+      "Redirect old website URLs to protect SEO.",
+      "It says activity history cannot be imported by spreadsheet and needs the API; that is outdated, since the HubSpot import tool now accepts notes and activities."
+    ],
+    "timestamps": [
+      {
+        "t": "00:00",
+        "note": "Why migrations fail"
+      },
+      {
+        "t": "02:37",
+        "note": "Activity data claim (outdated)"
+      },
+      {
+        "t": "03:08",
+        "note": "What must be rebuilt rather than moved"
+      },
+      {
+        "t": "04:42",
+        "note": "DIY vs agency vs freelancer"
+      },
+      {
+        "t": "07:50",
+        "note": "Build the project team"
+      },
+      {
+        "t": "09:24",
+        "note": "Load data with unique identifiers"
+      },
+      {
+        "t": "10:55",
+        "note": "Cutover weekend"
+      },
+      {
+        "t": "15:40",
+        "note": "Pitfall: association mapping"
+      }
+    ],
+    "credibility": "HubSpot-focused agency channel; the structure matches HubSpot guidance. Claims of 1,500+ clients migrated and that most DIY migrations need fixes are self-reported, and the channel sells migration services.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "m96QzhvLGdY",
+    "url": "https://www.youtube.com/watch?v=m96QzhvLGdY",
+    "title": "CRM Data Migration Best Practices: Avoid Costly Mistakes",
+    "channel": "Bastian Hammer",
+    "published": "2025-08-18",
+    "durationSeconds": 692,
+    "views": 673,
+    "area": "ghl-to-hubspot-migration",
+    "topics": [
+      "data-quality",
+      "standardization",
+      "csv-hazards",
+      "api-migration",
+      "legacy-ids",
+      "testing"
+    ],
+    "level": "intermediate",
+    "ui_era": "unclear",
+    "transcript_read": true,
+    "summary": "A tool-agnostic checklist for CRM data migrations: remove duplicates, standardize formats such as phone numbers, handle required fields, and choose between CSV, API or database methods. Warns about hidden characters in pasted text, target-system workflows and validations firing during loads, and the need to carry source IDs.",
+    "takeaways": [
+      "Clean and deduplicate before loading, not after.",
+      "Standardize formats (phones, dates, picklists) for reliable reports and integrations.",
+      "Hidden characters and line breaks in pasted descriptions break CSV files.",
+      "Workflows and validations in the target system can fire during loads; plan for them.",
+      "Carry source-system IDs so records can be traced and re-run.",
+      "Test and validate counts and transformations after each load."
+    ],
+    "timestamps": [
+      {
+        "t": "02:08",
+        "note": "Standardized formats"
+      },
+      {
+        "t": "03:12",
+        "note": "Required fields missing in the source"
+      },
+      {
+        "t": "05:20",
+        "note": "Hidden characters in pasted text"
+      },
+      {
+        "t": "06:24",
+        "note": "Workflows and validations in the target system"
+      },
+      {
+        "t": "09:36",
+        "note": "Carrying source IDs"
+      }
+    ],
+    "credibility": "Independent CRM consultant; practical, vendor-neutral slides. The description contains an affiliate link, so treat any tool mention as promotional.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "w0Ag4DoiDak",
+    "url": "https://www.youtube.com/watch?v=w0Ag4DoiDak",
+    "title": "Pipedrive to HubSpot Migration:  Options, best practices and LIMITATIONS (no partial migrations!)",
+    "channel": "SyncMatters",
+    "published": "2022-03-01",
+    "durationSeconds": 1523,
+    "views": 1180,
+    "area": "ghl-to-hubspot-migration",
+    "topics": [
+      "partial-migration",
+      "migration-options",
+      "field-review",
+      "overlap",
+      "planning"
+    ],
+    "level": "intermediate",
+    "ui_era": "pre-2024",
+    "transcript_read": true,
+    "summary": "A migration vendor webinar on moving from Pipedrive to HubSpot: options from CSV to automated tools, best practices and limitations. Its key point applies to any source: avoid partial migrations, review fields before mapping, and leave a buffer for overlap between systems.",
+    "takeaways": [
+      "Avoid partial migrations; they cause disruption and missing context.",
+      "Review and remove unused fields before the mapping session.",
+      "Leave as much buffer as possible for overlap between old and new systems.",
+      "Plan ahead."
+    ],
+    "timestamps": [
+      {
+        "t": "07:36",
+        "note": "Avoid a partial migration at all costs"
+      },
+      {
+        "t": "20:17",
+        "note": "No partial migrations; review fields before mapping"
+      },
+      {
+        "t": "22:10",
+        "note": "Buffer for overlap; plan ahead"
+      }
+    ],
+    "credibility": "SyncMatters, a HubSpot migration app vendor (the presenter uses the earlier company name, Trujay). Older UI, but the partial-migration warning is exactly the missing lead history problem the migration playbook covers.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "V-SDXRh8Vrg",
+    "url": "https://www.youtube.com/watch?v=V-SDXRh8Vrg",
+    "title": "Mastering Data Clean Up and Migration in HubSpot",
+    "channel": "Sparkon | Growth Systems | HubSpot Partner",
+    "published": "2025-05-16",
+    "durationSeconds": 2872,
+    "views": 512,
+    "area": "ghl-to-hubspot-migration",
+    "topics": [
+      "data-cleanup",
+      "dedupe",
+      "merge",
+      "associations",
+      "deletion",
+      "data-hygiene"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "A webinar on data cleanup during migrations into HubSpot: why it matters, reviewing and merging duplicates, re-associating merged records, flagging records for deletion with a custom property and a list, and agreeing dedupe rules with the client. The first five minutes are a music intro.",
+    "takeaways": [
+      "Garbage in, garbage out: clean before or during migration.",
+      "Use HubSpot duplicate management to review and merge pairs.",
+      "After merging, re-associate companies and deals.",
+      "Flag records for deletion with a custom property and review them in a list before deleting.",
+      "Agree dedupe and survivorship rules with the business; there is no single answer.",
+      "The presenter says associations cannot be done inside HubSpot and need Excel or outside tools; that is outdated, since HubSpot file loads and the Imports API now handle associations."
+    ],
+    "timestamps": [
+      {
+        "t": "05:55",
+        "note": "Speaker introductions after the music intro"
+      },
+      {
+        "t": "17:45",
+        "note": "Duplicate review and merge"
+      },
+      {
+        "t": "19:30",
+        "note": "Associations after merging"
+      },
+      {
+        "t": "23:40",
+        "note": "Mark-for-deletion property"
+      },
+      {
+        "t": "29:30",
+        "note": "Associations tooling claim (outdated)"
+      },
+      {
+        "t": "35:30",
+        "note": "Dedupe rules and hygiene governance"
+      }
+    ],
+    "credibility": "HubSpot partner agency webinar (partner status per channel name); practical but long, and partly outdated on associations.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "tRpOCQ15L7M",
+    "url": "https://www.youtube.com/watch?v=tRpOCQ15L7M",
+    "title": "The Official HubSpot Sales Hub Tutorial",
+    "channel": "HubSpot Academy",
+    "published": "2024-12-06",
+    "durationSeconds": 1141,
+    "views": 68718,
+    "area": "ghl-to-hubspot-migration",
+    "topics": [
+      "training",
+      "sales-hub",
+      "leads",
+      "sequences",
+      "deals",
+      "payments",
+      "reporting"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "HubSpot Academy's tour of Sales Hub for reps: prospecting and the leads tab, working from Gmail or Outlook, sequences, the deal board, collecting payment and sales reporting including calls. A good first training video for setters and closers new to HubSpot.",
+    "takeaways": [
+      "The leads tab shows a rep their assigned open leads in one place.",
+      "Reps can work from Gmail or Outlook with HubSpot logging.",
+      "Sequences automate follow-up and can trigger on engagement.",
+      "Deals move across a board by stage.",
+      "Reports cover calls, tasks and pipeline."
+    ],
+    "timestamps": [
+      {
+        "t": "01:43",
+        "note": "Company view and CRM view"
+      },
+      {
+        "t": "03:26",
+        "note": "Leads tab for assigned leads"
+      },
+      {
+        "t": "05:09",
+        "note": "Working from Gmail"
+      },
+      {
+        "t": "06:52",
+        "note": "Sequences"
+      },
+      {
+        "t": "10:18",
+        "note": "Deal board"
+      },
+      {
+        "t": "13:44",
+        "note": "Collecting payment"
+      },
+      {
+        "t": "17:10",
+        "note": "Call reporting"
+      }
+    ],
+    "credibility": "Official HubSpot Academy content; December 2024 UI, so some navigation has moved since.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "o8EeD-64SQo",
+    "url": "https://www.youtube.com/watch?v=o8EeD-64SQo",
+    "title": "How To Set Up HubSpot Calling",
+    "channel": "Good Team - HubSpot Certified Solution Partner",
+    "published": "2025-01-01",
+    "durationSeconds": 420,
+    "views": 5352,
+    "area": "ghl-to-hubspot-migration",
+    "topics": [
+      "calling",
+      "phone-numbers",
+      "recording-consent",
+      "voicemail",
+      "call-routing",
+      "inbox"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Walkthrough of getting a HubSpot phone number, recording consent, working-hours voicemail, inbound and outbound calls, and connecting calling to an inbox with simultaneous or rotation routing. The number allowances it quotes differ from the current pricing page.",
+    "takeaways": [
+      "Reps can get a HubSpot number with a chosen area code and take inbound calls in the browser or forward them to a phone.",
+      "Set the recording consent voice and language.",
+      "Set separate in-hours and after-hours voicemails.",
+      "Calling can be connected to an inbox with routing (simultaneous or rotation).",
+      "The video says Starter gets 1 number and Pro or Enterprise get 5; the pricing page on 28 Dec 2026 lists up to 3 on Pro and up to 5 on Enterprise."
+    ],
+    "timestamps": [
+      {
+        "t": "00:08",
+        "note": "Number allowances by tier (Pro figure now outdated)"
+      },
+      {
+        "t": "01:46",
+        "note": "Get a HubSpot number and pick an area code"
+      },
+      {
+        "t": "02:39",
+        "note": "Recording consent"
+      },
+      {
+        "t": "03:32",
+        "note": "Voicemails"
+      },
+      {
+        "t": "04:25",
+        "note": "Calling as an inbox channel"
+      },
+      {
+        "t": "06:11",
+        "note": "Routing: simultaneous or rotation"
+      }
+    ],
+    "credibility": "HubSpot Certified Solution Partner per its channel name; clear UI demo. Tier allowances have changed; check the pricing page.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "cENoVKjBCjo",
+    "url": "https://www.youtube.com/watch?v=cENoVKjBCjo",
+    "title": "HubSpot Integration Updates, Q2 2026",
+    "channel": "Salesmsg",
+    "published": "2026-06-18",
+    "durationSeconds": 140,
+    "views": 80,
+    "area": "ghl-to-hubspot-migration",
+    "topics": [
+      "sms",
+      "integrations",
+      "ai-agents",
+      "call-outcomes",
+      "workflows",
+      "app-card"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Salesmsg quarterly update for its HubSpot app: AI agents can book through HubSpot Meetings, call outcomes sync to the contact timeline, a default inbox for the calling widget, HubSpot workflows can enroll contacts into AI agents, and the app card shows the latest message.",
+    "takeaways": [
+      "Salesmsg AI agents can use HubSpot Meetings links for booking.",
+      "Call outcomes log to the HubSpot timeline.",
+      "HubSpot workflows can enroll contacts into Salesmsg AI agents that send texts.",
+      "The app card shows the most recent message on the record."
+    ],
+    "timestamps": [
+      {
+        "t": "00:18",
+        "note": "AI agent with HubSpot Meetings"
+      },
+      {
+        "t": "00:36",
+        "note": "Call outcomes synced to HubSpot"
+      },
+      {
+        "t": "01:12",
+        "note": "Default inbox for the calling widget"
+      },
+      {
+        "t": "01:30",
+        "note": "Workflow enrollment into AI agents"
+      },
+      {
+        "t": "01:48",
+        "note": "App card update"
+      }
+    ],
+    "credibility": "Vendor product update from Salesmsg (HubSpot Marketplace SMS app, about 3K installs on 28 Dec 2026). Useful for the third-party SMS path; promotional by nature.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "_dJAb4nqPPU",
+    "url": "https://www.youtube.com/watch?v=_dJAb4nqPPU",
+    "title": "HubSpot vs GoHighLevel: Enterprise Power or Agency Flexibility?",
+    "channel": "CRM Coach",
+    "published": "2026-04-10",
+    "durationSeconds": 1008,
+    "views": 503,
+    "area": "ghl-to-hubspot-migration",
+    "topics": [
+      "comparison",
+      "pricing",
+      "sms",
+      "conversation-ai",
+      "reporting",
+      "white-label"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "A CRM consultant who works in both platforms compares them on features, AI, community, pricing, reporting and agency fit. Credits GHL for built-in two-way SMS and white-label resale, and HubSpot for analytics, reporting and overall polish.",
+    "takeaways": [
+      "Built-in two-way SMS is a real GHL advantage for B2C follow-up.",
+      "GHL AI features (Conversation AI and others) overlap and feel less polished.",
+      "HubSpot is clearly stronger on analytics and reporting.",
+      "GHL wins where white-label resale for agencies matters.",
+      "Count usage fees (SMS, A2P) when comparing GHL prices."
+    ],
+    "timestamps": [
+      {
+        "t": "00:00",
+        "note": "Consultant who works in both tools"
+      },
+      {
+        "t": "03:04",
+        "note": "Two-way SMS built into GHL"
+      },
+      {
+        "t": "04:36",
+        "note": "Conversation AI overlap"
+      },
+      {
+        "t": "07:40",
+        "note": "Pricing and HubSpot starter"
+      },
+      {
+        "t": "10:44",
+        "note": "Analytics and reporting"
+      },
+      {
+        "t": "15:20",
+        "note": "White label and multiple accounts"
+      }
+    ],
+    "credibility": "Practicing CRM consultant with hands-on use of both tools; balanced. Partner links in the description, so weigh tool picks accordingly.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "rOtz_COcS3Q",
+    "url": "https://www.youtube.com/watch?v=rOtz_COcS3Q",
+    "title": "GoHighLevel vs HubSpot (2026): Which CRM Is Actually Right for You?",
+    "channel": "Gijs Marketing",
+    "published": "2026-09-16",
+    "durationSeconds": 528,
+    "views": 909,
+    "area": "ghl-to-hubspot-migration",
+    "topics": [
+      "comparison",
+      "pricing",
+      "sub-accounts",
+      "contact-billing",
+      "b2b-vs-b2c"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Compares pricing models: GHL charges for usage and includes unlimited contacts and users, while HubSpot charges per seat and per marketing contact. Estimates about $290 a month for HubSpot Starter with overages and an SMS add-on for a small team, and suggests GHL for B2C and agencies and HubSpot for B2B sales teams.",
+    "takeaways": [
+      "GHL Starter is $97 with 3 sub-accounts; the $497 plan adds resale (SaaS).",
+      "HubSpot bills by seats and marketing contacts; GHL bills by usage.",
+      "HubSpot Starter has simple triggers and a small marketing contact allowance.",
+      "For B2B sales teams, HubSpot reporting and integrations justify the cost.",
+      "Running both is common for B2B companies."
+    ],
+    "timestamps": [
+      {
+        "t": "00:48",
+        "note": "Sub-accounts and reselling are the core of GHL"
+      },
+      {
+        "t": "01:36",
+        "note": "GHL pricing"
+      },
+      {
+        "t": "03:12",
+        "note": "Billing models compared"
+      },
+      {
+        "t": "04:48",
+        "note": "Cost estimate with overages and SMS add-on"
+      },
+      {
+        "t": "08:00",
+        "note": "B2C vs B2B recommendation"
+      }
+    ],
+    "credibility": "Clear and recent, but the description carries affiliate links and a commission disclosure; treat cost estimates as opinion and check live pricing pages.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "kbUlLOOAdOw",
+    "url": "https://www.youtube.com/watch?v=kbUlLOOAdOw",
+    "title": "Why Andrew Brockenbush Left HubSpot After 10 Years for HighLevel",
+    "channel": "HighLevel",
+    "published": "2025-05-27",
+    "durationSeconds": 314,
+    "views": 1770,
+    "area": "ghl-to-hubspot-migration",
+    "topics": [
+      "agency",
+      "white-label",
+      "saas-mode",
+      "pricing",
+      "testimonial"
+    ],
+    "level": "beginner",
+    "ui_era": "unclear",
+    "transcript_read": true,
+    "summary": "An agency founder explains why he moved from HubSpot to a white-labeled HighLevel sold under his own brand: reselling the platform, lower cost for small business clients and one place for their tools. Published by HighLevel as a testimonial.",
+    "takeaways": [
+      "For agencies, white-label resale and recurring software revenue are the main reasons to choose GHL.",
+      "Small business clients could not afford a HubSpot-based stack at his price points.",
+      "One platform reduces client tool sprawl.",
+      "It argues the opposite move (HubSpot to GHL) and fits agency models, not a setter and closer sales floor."
+    ],
+    "timestamps": [
+      {
+        "t": "00:00",
+        "note": "Founder of a white-labeled HighLevel brand"
+      },
+      {
+        "t": "00:58",
+        "note": "Cost of selling a HubSpot-based stack to small businesses"
+      },
+      {
+        "t": "01:56",
+        "note": "White label and resale"
+      },
+      {
+        "t": "03:52",
+        "note": "Recurring revenue from client accounts"
+      }
+    ],
+    "credibility": "Firsthand account, but HighLevel marketing; useful only as the agency-side case for keeping GHL.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "R0o-n04wv60",
+    "url": "https://www.youtube.com/watch?v=R0o-n04wv60",
+    "title": "How to Transfer Custom Objects from Salesforce, Zoho CRM, or Microsoft Dynamics 365 into HubSpot",
+    "channel": "HubSpot Tips and Tricks",
+    "published": "2026-10-28",
+    "durationSeconds": 117,
+    "views": 83,
+    "area": "ghl-to-hubspot-migration",
+    "topics": [
+      "smart-transfer",
+      "custom-objects",
+      "data-integration",
+      "beta"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Short demo of HubSpot Smart Transfer building custom objects in HubSpot from Microsoft Dynamics 365 with a beta checkbox, then starting a sync. The supported sources shown are Salesforce, Zoho CRM and Dynamics 365, not GoHighLevel.",
+    "takeaways": [
+      "Smart Transfer sits on the data integration page under data management.",
+      "A beta option transfers custom objects from Salesforce, Zoho CRM and Dynamics 365.",
+      "It creates the objects in HubSpot and can start syncing at once.",
+      "GoHighLevel is not a Smart Transfer source, so GHL moves still use files, the API or third-party apps."
+    ],
+    "timestamps": [
+      {
+        "t": "00:00",
+        "note": "Smart Transfer update for Salesforce, Zoho, Dynamics"
+      },
+      {
+        "t": "00:16",
+        "note": "Data integration page under data management"
+      },
+      {
+        "t": "00:48",
+        "note": "Beta checkbox: transfer custom objects"
+      },
+      {
+        "t": "01:36",
+        "note": "Five custom objects created"
+      }
+    ],
+    "credibility": "Independent tips channel (identity not verified) demoing a live portal; consistent with the HubSpot Smart Transfer KB, whose supported apps list does not include GoHighLevel.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "TTt9a3wyrDU",
+    "url": "https://www.youtube.com/watch?v=TTt9a3wyrDU",
+    "title": "Smooth CRM Migrations Start Here | Deep Dive into MigrateMyCRM’s Features [Step-by-Step Tutorial]",
+    "channel": "SyncMatters",
+    "published": "2025-04-10",
+    "durationSeconds": 1207,
+    "views": 192,
+    "area": "ghl-to-hubspot-migration",
+    "topics": [
+      "migration-tools",
+      "field-mapping",
+      "users",
+      "objects",
+      "filters",
+      "custom-objects"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Vendor tutorial of the MigrateMyCRM app: choosing objects, migration strategy and filters, mapping fields to existing or new objects (including custom objects), using functions such as join to merge source fields, user matching, and test versus full runs.",
+    "takeaways": [
+      "Pick objects, strategy and filters per object.",
+      "Filter the mapping by fields in use to skip dead fields.",
+      "Merge or split source fields with mapping functions.",
+      "Match users before records so owners land correctly.",
+      "Per SyncMatters support docs, GoHighLevel is not an automatic source; custom migrations are quoted on request."
+    ],
+    "timestamps": [
+      {
+        "t": "00:00",
+        "note": "Select objects, strategy and filters"
+      },
+      {
+        "t": "02:31",
+        "note": "Map to existing or new objects, including custom objects"
+      },
+      {
+        "t": "05:02",
+        "note": "Filter fields by usage"
+      },
+      {
+        "t": "07:33",
+        "note": "Join and other mapping functions"
+      },
+      {
+        "t": "17:37",
+        "note": "New users in the target portal"
+      }
+    ],
+    "credibility": "SyncMatters builds a HubSpot-certified migration app; this is its own product demo.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "xXJpMpEdahA",
+    "url": "https://www.youtube.com/watch?v=xXJpMpEdahA",
+    "title": "HubSpot Migration Failing? Here's the 8-Step Framework That Works",
+    "channel": "Mavlers",
+    "published": "2025-02-05",
+    "durationSeconds": 1103,
+    "views": 79,
+    "area": "ghl-to-hubspot-migration",
+    "topics": [
+      "migration-framework",
+      "goals",
+      "data-audit",
+      "test-migration",
+      "training",
+      "change-management"
+    ],
+    "level": "beginner",
+    "ui_era": "unclear",
+    "transcript_read": true,
+    "summary": "An interview-style walkthrough of an agency's eight-step HubSpot migration framework: define goals, audit and clean data, plan and pick tools, run a test migration, run the full migration, then train and optimize. Also covers CRM champions for adoption and clients rushing to move everything when the old subscription ends.",
+    "takeaways": [
+      "Start with goals: why you are moving and what success looks like.",
+      "Audit everything that might move: contacts, companies, deals, tickets, emails, tasks, appointments, workflows.",
+      "Run a test migration and validate before the full run.",
+      "Use spreadsheets for simple dedupe, standard tools or apps for normal moves, custom scripts for complex needs.",
+      "Appoint CRM champions and collect feedback after launch.",
+      "Do not let the old subscription end date force an all-at-once move."
+    ],
+    "timestamps": [
+      {
+        "t": "00:35",
+        "note": "Audit data, plan, select tools"
+      },
+      {
+        "t": "02:26",
+        "note": "Eight steps start with goals"
+      },
+      {
+        "t": "04:36",
+        "note": "Test migration, then full migration"
+      },
+      {
+        "t": "09:12",
+        "note": "Native tools, apps or custom scripts"
+      },
+      {
+        "t": "13:48",
+        "note": "CRM champions and feedback"
+      },
+      {
+        "t": "16:06",
+        "note": "Old subscription end date pressure"
+      }
+    ],
+    "credibility": "Agency content (Mavlers sells HubSpot services); generic but sound. No GHL specifics.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "aobqP5WzdHE",
+    "url": "https://www.youtube.com/watch?v=aobqP5WzdHE",
+    "title": "Video 1 - How RevPartners Simplifies CRM Migrations from Salesforce to HubSpot",
+    "channel": "RevPartners - RevOps + GTM Engineering on HubSpot",
+    "published": "2025-10-15",
+    "durationSeconds": 313,
+    "views": 42,
+    "area": "ghl-to-hubspot-migration",
+    "topics": [
+      "migration-scoping",
+      "complexity",
+      "integrations",
+      "order-of-operations",
+      "process-definition"
+    ],
+    "level": "intermediate",
+    "ui_era": "unclear",
+    "transcript_read": true,
+    "summary": "A HubSpot partner explains how it scopes CRM migrations by three elements: data, integrations and processes. Complexity comes from how many integrations must be switched off and on in the right order and how many processes are still undefined.",
+    "takeaways": [
+      "Scope by data, integrations and processes, not just record counts.",
+      "Integrations need an order of operations for switching off and on at cutover.",
+      "Undefined processes are the hidden cost; define them before building.",
+      "Simple moves (spreadsheets) and complex stacks need different approaches."
+    ],
+    "timestamps": [
+      {
+        "t": "00:00",
+        "note": "How an Elite partner thinks about migrations"
+      },
+      {
+        "t": "01:54",
+        "note": "Three elements: data, integrations, processes"
+      },
+      {
+        "t": "02:32",
+        "note": "Integrations and timing"
+      },
+      {
+        "t": "03:48",
+        "note": "Order of operations for integrations"
+      }
+    ],
+    "credibility": "Presenter says RevPartners is a HubSpot Elite partner (self-described; verify in the Solutions Directory). Salesforce-focused, but the scoping logic carries over.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "loWNs1KJSm8",
+    "url": "https://www.youtube.com/watch?v=loWNs1KJSm8",
+    "title": "How To Import Contacts To HubSpot CRM From A Spreadsheet (Google Or Excel)",
+    "channel": "HubSpot",
+    "published": "2023-09-12",
+    "durationSeconds": 549,
+    "views": 140739,
+    "area": "ghl-to-hubspot-migration",
+    "topics": [
+      "imports",
+      "spreadsheet-prep",
+      "unique-identifiers",
+      "associations",
+      "import-errors"
+    ],
+    "level": "beginner",
+    "ui_era": "pre-2024",
+    "transcript_read": true,
+    "summary": "HubSpot's own guide to preparing a spreadsheet and bringing contacts into the CRM: one object versus several objects with associations, a unique identifier to avoid duplicates, creating a property during mapping, skipping columns and reading the error report.",
+    "takeaways": [
+      "Prepare and clean the spreadsheet first.",
+      "Several files with associations are possible but need a shared key.",
+      "Use a unique identifier so repeat loads update instead of duplicating.",
+      "Create a new property during mapping or skip a column.",
+      "Read the error report after each load (for example duplicate IDs)."
+    ],
+    "timestamps": [
+      {
+        "t": "01:09",
+        "note": "Prepping the spreadsheet"
+      },
+      {
+        "t": "02:18",
+        "note": "One-time load vs sync"
+      },
+      {
+        "t": "03:11",
+        "note": "Multiple files with associations"
+      },
+      {
+        "t": "05:29",
+        "note": "Unique identifiers"
+      },
+      {
+        "t": "06:11",
+        "note": "Create a new property while mapping"
+      },
+      {
+        "t": "08:03",
+        "note": "Errors: duplicate IDs"
+      }
+    ],
+    "credibility": "Official HubSpot channel with about 140K views. Pre-2024 UI; HubSpot has since rebuilt the tool, so use it for concepts, not exact clicks.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "fR6mqnUc-Uc",
+    "url": "https://www.youtube.com/watch?v=fR6mqnUc-Uc",
+    "title": "HubSpot AI: Breeze, Agents, Agent Hub & What You Should Actually Use | Strategic HubSpot Tutorial",
+    "channel": "The Gist - HubSpot Strategists",
+    "published": "2026-08-24",
+    "durationSeconds": 544,
+    "views": 2870,
+    "area": "ghl-to-hubspot-migration",
+    "topics": [
+      "ai",
+      "breeze",
+      "agents",
+      "agent-hub",
+      "credits",
+      "governance"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Answers viewer questions about HubSpot AI: what Breeze Assistant, agents and Agent Hub are, where AI fits for a team, setting credit limits so agents do not run up a bill, and starting with low-risk internal uses before trusting agents with customers.",
+    "takeaways": [
+      "Breeze Assistant works like a concierge from anywhere in the CRM.",
+      "Agent Hub is where agents are managed.",
+      "Set credit limits before turning agents on to avoid surprise bills.",
+      "Load company knowledge (brand, ideal customers, products, dos and don'ts) before using agents.",
+      "Test agents on internal tasks before customer-facing messages."
+    ],
+    "timestamps": [
+      {
+        "t": "00:46",
+        "note": "Breeze, copilots, agents and Agent Hub explained"
+      },
+      {
+        "t": "01:09",
+        "note": "Breeze Assistant as concierge"
+      },
+      {
+        "t": "04:36",
+        "note": "Credit limits to avoid surprise bills"
+      },
+      {
+        "t": "05:45",
+        "note": "When to trust agents"
+      },
+      {
+        "t": "06:54",
+        "note": "Load company knowledge"
+      }
+    ],
+    "credibility": "HubSpot strategists channel, recent UI, Q and A format. Relevant for mapping GHL AI employee and Conversation AI to HubSpot agents.",
+    "checked": "2026-12-28"
+  }
+]

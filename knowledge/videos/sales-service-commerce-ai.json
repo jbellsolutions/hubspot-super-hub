@@ -1,0 +1,2244 @@
+[
+  {
+    "videoId": "hskg8VuRrBs",
+    "url": "https://www.youtube.com/watch?v=hskg8VuRrBs",
+    "title": "What's New in Sales Hub | UNBOUND 2026",
+    "channel": "HubSpot",
+    "published": "2026-10-29",
+    "durationSeconds": 1404,
+    "views": 672,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "leads-and-prospecting",
+      "deal-pipeline-management",
+      "meetings-and-calling",
+      "breeze-ai"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "HubSpot product leads (Maximus Greenwald, ex-Warmly; Bridget Gebres) demo the Fall 2026 Sales Hub: Prospecting Agent updates, the coming Inbound Agent (from the Warmly acquisition), Deal Progression with Notetaker and deal plans, and Revenue Agent for collections. Worth watching for how Prospecting Agent plays, Deal Progression approvals and Revenue Agent fit together; treat performance claims as vendor numbers and confirm tiers in the KB.",
+    "takeaways": [
+      "Prospecting Agent runs 'plays' (e.g. closed-lost re-engagement) that combine signal filters, business context and sequence steps; reps review drafts in an outreach queue before sending until you trust it",
+      "New: smarter fit scoring, on-demand contact sourcing from ZoomInfo/Apollo inside the agent, and outreach that learns from rep edits",
+      "Deal Progression (presenter says a Sales Hub \"Pro Plus\" seat; the KB says an assigned Sales or Service seat) proposes deal stage, amount, next step and description updates from calls and emails; reps approve in one click or admins allow auto-update per property",
+      "Deal plans: shared milestones, owners and due dates sent to the buyer through the customer portal",
+      "Notetaker bot or Zoom/Meet/Teams transcripts feed meeting prep, recaps and follow-up drafts",
+      "Revenue Agent prioritizes open invoices by risk, writes personalized reminders and pauses outreach when a billing dispute appears"
+    ],
+    "timestamps": [
+      {
+        "t": "03:00",
+        "note": "Three pillars: pipeline orchestration, deal progression, Revenue Agent"
+      },
+      {
+        "t": "04:30",
+        "note": "Prospecting Agent updates and plays"
+      },
+      {
+        "t": "07:30",
+        "note": "Performance tab per rep; HubSpot-claimed lift numbers"
+      },
+      {
+        "t": "09:00",
+        "note": "Inbound Agent preview (Warmly)"
+      },
+      {
+        "t": "12:00",
+        "note": "Deal Progression, Sales Hub Pro Plus seat"
+      },
+      {
+        "t": "13:30",
+        "note": "Deal plans in customer portal"
+      },
+      {
+        "t": "15:00",
+        "note": "Notetaker and approve-or-auto CRM updates"
+      },
+      {
+        "t": "19:30",
+        "note": "Revenue Agent for collections"
+      }
+    ],
+    "credibility": "Official HubSpot channel, product team speakers at UNBOUND 2026. Performance numbers are vendor claims.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "8-ePBepOQsE",
+    "url": "https://www.youtube.com/watch?v=8-ePBepOQsE",
+    "title": "Optimize Your Sales Pipeline Configuration | Strategic HubSpot Tutorial",
+    "channel": "The Gist - HubSpot Strategists",
+    "published": "2025-03-31",
+    "durationSeconds": 857,
+    "views": 8442,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "deal-pipeline-management"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "CJ Mauer (The Gist, HubSpot Solutions Partner) shows how to plan a deal pipeline before building it: stage names in a consistent tense, written stage definitions and probabilities, required properties per stage, and automations for escalation and handoff. The best single video here on designing stages with exit criteria before touching settings; it was recorded in early 2025, so some labels may differ, but the method holds.",
+    "takeaways": [
+      "Blueprint the pipeline first: stages, definitions, probabilities, required properties, automations",
+      "Name every stage as the completion of a milestone (e.g. 'Fit assessment complete', 'Proposal sent') so reps never guess",
+      "Make the create-deal form require owner, deal type and source as the minimum",
+      "Use conditional stage properties so moving a stage forces the data the next team needs",
+      "Plan escalations: remind owners when a deal sits too long, and auto-close-lost deals with no contact after a long time in proposal",
+      "Use closed-won data and workflows to create onboarding tickets and notify delivery"
+    ],
+    "timestamps": [
+      {
+        "t": "01:30",
+        "note": "Deal planning blueprint"
+      },
+      {
+        "t": "03:00",
+        "note": "Stage naming tense, probabilities, definitions"
+      },
+      {
+        "t": "04:30",
+        "note": "Required fields per stage"
+      },
+      {
+        "t": "06:00",
+        "note": "Escalation automations and auto-close-lost"
+      },
+      {
+        "t": "07:30",
+        "note": "Deal creation from bottom-funnel forms, speed to lead"
+      },
+      {
+        "t": "10:30",
+        "note": "Conditional stage properties in Settings > Objects > Deals"
+      },
+      {
+        "t": "12:00",
+        "note": "Handoff to onboarding via conditional fields and workflows"
+      }
+    ],
+    "credibility": "CJ Mauer, The Gist (Buffalo NY), HubSpot Platinum Solutions Partner per the HubSpot marketplace. Opinions are consultant views.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "MWEBE9rg_NA",
+    "url": "https://www.youtube.com/watch?v=MWEBE9rg_NA",
+    "title": "How to Clean Up Your HubSpot Pipeline in 2026",
+    "channel": "HubSpot Excellence",
+    "published": "2026-06-23",
+    "durationSeconds": 560,
+    "views": 171,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "deal-pipeline-management",
+      "forecasting-and-sales-analytics"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Jasper (HubSpot Excellence, certified consultant) builds four saved deal views to audit pipeline hygiene: overdue, stalled, orphan, and time in stage. Each view comes with filters an operator can copy, and the video argues that dirty pipelines also distort HubSpot's AI deal score and forecasts.",
+    "takeaways": [
+      "Overdue view: close date more than 0 days ago AND 'Is deal closed' not equal to true",
+      "Stalled view: last activity date more than 30 days ago on open deals, with 'time in current stage' next to 'average deal owner duration in current stage'",
+      "Orphan view: no associated company or zero associated contacts",
+      "Use 'Deal owner is me' so each rep sees their own list",
+      "Dirty pipelines distort HubSpot's AI deal score and forecasts; bulk-edit in table view instead of export and reimport"
+    ],
+    "timestamps": [
+      {
+        "t": "00:00",
+        "note": "Phantom deal types: cold email, abandoned, orphan"
+      },
+      {
+        "t": "01:30",
+        "note": "Overdue deals view filters"
+      },
+      {
+        "t": "03:00",
+        "note": "Stalled deals view"
+      },
+      {
+        "t": "04:30",
+        "note": "Orphan deals view"
+      },
+      {
+        "t": "06:00",
+        "note": "Time in stage view"
+      },
+      {
+        "t": "07:30",
+        "note": "Deal score and inline bulk edit"
+      }
+    ],
+    "credibility": "Jasper, independent HubSpot consultant (HubSpot Excellence channel); partner status not verified. Clear screen-share walkthroughs.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "eqjx8pioeVo",
+    "url": "https://www.youtube.com/watch?v=eqjx8pioeVo",
+    "title": "HubSpot Sales Hub: How to Create a Sales Pipeline in HubSpot (Most Teams Get This Wrong )",
+    "channel": "On The Fuze I HubSpot Experts",
+    "published": "2026-04-14",
+    "durationSeconds": 1258,
+    "views": 13816,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "deal-pipeline-management",
+      "leads-and-prospecting"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "On The Fuze (HubSpot partner) explains the most common pipeline mistake: creating a deal for every inquiry. Separate the lead pipeline (pre-qualification) from deal pipelines (qualified opportunities), and split pipelines only when the sales process differs.",
+    "takeaways": [
+      "Do not create a deal for every inquiry; work unqualified interest in the lead pipeline",
+      "A record belongs in the deal pipeline only with a potential amount, identified decision maker, preliminary close date and budget",
+      "The lead object needs Sales Hub Professional or Enterprise; on Starter use an early qualification stage as a workaround",
+      "Use separate pipelines for new business, expansion and renewals only when the process and stage definitions differ",
+      "Same process with different products: one pipeline plus custom properties"
+    ],
+    "timestamps": [
+      {
+        "t": "01:00",
+        "note": "Separate leads from deals"
+      },
+      {
+        "t": "02:00",
+        "note": "Lead pipeline promotion criteria"
+      },
+      {
+        "t": "03:00",
+        "note": "Lead object tier requirement; deal entry criteria"
+      },
+      {
+        "t": "04:00",
+        "note": "When to use multiple pipelines"
+      }
+    ],
+    "credibility": "On The Fuze, HubSpot Elite Solutions Partner (4.9 from 644 HubSpot marketplace reviews). Fee and limit figures are partner-quoted; check current terms. Transcript read for the first part.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "QmdCysmqbfc",
+    "url": "https://www.youtube.com/watch?v=QmdCysmqbfc",
+    "title": "Lead Management Mastery: From Chaos to Conversion in HubSpot | UNBOUND 2026 | HubSpot Live",
+    "channel": "HubSpot Live",
+    "published": "2026-10-22",
+    "durationSeconds": 1182,
+    "views": 324,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "leads-and-prospecting"
+    ],
+    "level": "advanced",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Jasmine (Nuwar Logic, GTM ops agency) at HubSpot's UNBOUND 2026 lays out a lead management maturity model (reactive, defined, orchestrated, governed) built on the lead object, lifecycle stage and lead status, with SLAs, tags, escalation and attribution. Strong on governance, such as one lead per pursuit cycle and keeping lifecycle stage, lead stage and lead status separate; the results quoted are agency-reported.",
+    "takeaways": [
+      "Use one lead per pursuit cycle; a contact can have many leads over time so re-engagement does not overwrite MQL timestamps",
+      "Lifecycle stage = what the account is to us; lead stage = where this pursuit is; lead status = automated roll-up for lists and suppression",
+      "Create the lead at a clear trigger (score threshold, hand-raiser, reply to outreach), stamp source and context, alert the owner",
+      "Set a lead SLA with an 'out of SLA' tag; the tag triggers a workflow that alerts, then escalates and reroutes after a delay",
+      "Require a disqualification reason so you can re-engage by segment; stamp latest source on the lead at creation for attribution",
+      "Agency-reported result: speed to lead went from 4 days to under 2 hours and lead-to-opportunity from 12% to 22% after implementing this system"
+    ],
+    "timestamps": [
+      {
+        "t": "01:00",
+        "note": "Lead management maturity model"
+      },
+      {
+        "t": "03:00",
+        "note": "Secret shopper speed-to-lead stats"
+      },
+      {
+        "t": "04:00",
+        "note": "Why lifecycle stage alone breaks"
+      },
+      {
+        "t": "05:00",
+        "note": "Company, contact, lead, deal model"
+      },
+      {
+        "t": "06:00",
+        "note": "Lifecycle stage vs lead stage vs lead status"
+      },
+      {
+        "t": "09:00",
+        "note": "Handoff triggers, alerts, SLAs"
+      },
+      {
+        "t": "11:00",
+        "note": "Disqualification reasons and source stamping"
+      },
+      {
+        "t": "12:00",
+        "note": "Lead tags and curated lists"
+      },
+      {
+        "t": "14:00",
+        "note": "Out-of-SLA escalation workflow"
+      },
+      {
+        "t": "15:00",
+        "note": "Speed-to-lead and rep scorecard reports"
+      }
+    ],
+    "credibility": "Official HubSpot Live channel (UNBOUND 2026 session); speaker Jasmine of Nuwar Logic, a GTM ops agency. Results quoted are agency-reported.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "CNKeHTe1lYk",
+    "url": "https://www.youtube.com/watch?v=CNKeHTe1lYk",
+    "title": "HubSpot Lead Object Explained",
+    "channel": "Blend B2B - Growth Engineering Partner",
+    "published": "2025-05-29",
+    "durationSeconds": 1163,
+    "views": 9674,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "leads-and-prospecting"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Blend B2B (HubSpot partner) explains why the lead object exists, how leads attach to contacts or companies, how they are worked in Sales Workspace, and the settings that protect data quality. Useful for teams moving off contact lead status, because a contact can carry several historical leads and the lead pipeline stops premature deal creation.",
+    "takeaways": [
+      "A contact can carry several historical leads (e.g. disqualified for timing, then budget), preserving each attempt",
+      "Give leads a distinct naming convention so they are not confused with contacts or companies",
+      "Default stages New, Attempting, Connected, Qualified, Disqualified are fixed; custom stages can be added in the middle",
+      "Leads move to Attempting when an email, call or task is logged and to Connected on a tracked reply or meeting booked",
+      "Require a disqualification reason (dropdown plus free text) and turn on 'create deal when qualified' so qualified always means a real deal",
+      "The lead pipeline replaces the old contact lead status for tracking attempts and stops premature deal creation"
+    ],
+    "timestamps": [
+      {
+        "t": "01:00",
+        "note": "Why HubSpot added the lead object"
+      },
+      {
+        "t": "02:00",
+        "note": "Leads card on the contact"
+      },
+      {
+        "t": "03:00",
+        "note": "Fixed and custom lead stages; Sales Workspace leads tab"
+      },
+      {
+        "t": "05:00",
+        "note": "Disqualify with reasons"
+      },
+      {
+        "t": "06:00",
+        "note": "Force deal creation on qualify"
+      },
+      {
+        "t": "07:00",
+        "note": "Automatic stage movement from email and meetings"
+      },
+      {
+        "t": "08:00",
+        "note": "Lead pipeline replaces lead status"
+      }
+    ],
+    "credibility": "Blend (blendb2b.com), HubSpot partner agency serving 300+ businesses; partner tier not verified here.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "dRAc_YMGDPw",
+    "url": "https://www.youtube.com/watch?v=dRAc_YMGDPw",
+    "title": "A Day in the Life: Using HubSpot Sales Workspace | 2026",
+    "channel": "HubSpot Hacks",
+    "published": "2026-05-04",
+    "durationSeconds": 476,
+    "views": 3389,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "tasks-queues-playbooks",
+      "leads-and-prospecting",
+      "deal-pipeline-management"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "HubSpot Hacks (HubSpot Solutions Partner) walks a rep's daily routine in Sales Workspace: summary tab, schedule and meeting prep, task flow, deal board stall check and lead board. A good template for a rep's daily routine; Sales Workspace needs a Sales Hub Professional or Enterprise seat.",
+    "takeaways": [
+      "Sales Workspace needs a Sales Hub Professional or Enterprise seat",
+      "Start on Summary: tasks due, sequence outreach tasks (which block the next sequence step), AI-suggested tasks, meetings needing outcomes, recently stalled deals (default 14 days without activity)",
+      "Work the schedule and meeting prep (deal score, activity, Breeze Assistant research) before calls; log call and meeting outcomes for reporting",
+      "Start all tasks to move record to record; every open deal should have a next task",
+      "Lead board stages New, Attempting, Connected move automatically on outreach and replies; Qualified/Disqualified are rep decisions"
+    ],
+    "timestamps": [
+      {
+        "t": "00:00",
+        "note": "Seat requirement and bookmarks"
+      },
+      {
+        "t": "01:30",
+        "note": "Summary tab: sequence tasks, suggested tasks, stalled deals"
+      },
+      {
+        "t": "03:00",
+        "note": "Insights, feed, schedule and meeting prep"
+      },
+      {
+        "t": "04:30",
+        "note": "Tasks and start all tasks"
+      },
+      {
+        "t": "06:00",
+        "note": "Deal board review and lead board stages"
+      }
+    ],
+    "credibility": "HubSpot Hacks by Simple Strat, HubSpot Diamond Solutions Partner (5.0 from 188 marketplace reviews).",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "iDGH8l7l82g",
+    "url": "https://www.youtube.com/watch?v=iDGH8l7l82g",
+    "title": "10 HubSpot Workflows Every Sales Team Needs to Stop Losing Deals",
+    "channel": "Matt Stefan | Hubjoy",
+    "published": "2026-11-23",
+    "durationSeconds": 1731,
+    "views": 260,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "leads-and-prospecting",
+      "deal-pipeline-management"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Matt Stefan (Hubjoy) walks through ten foundational sales workflows, starting with auto-assign and rotate new leads (with existing-owner and open-deal checks, regional and size branches, and a manager fallback) and instant response. The routing logic (rotate only unowned leads, skip contacts with open deals, fall back to a manager) maps directly to a setter-closer team.",
+    "takeaways": [
+      "Rotate only leads without an owner; keep existing owners so contacts deal with the same rep",
+      "Exclude contacts with an open deal from new-lead routing (associated open deals >= 1)",
+      "Branch rotation by region and company size, and always add a fallback alert when no owner is set",
+      "Send an instant confirmation and owner alert on demo requests so after-hours leads are not left hanging",
+      "HubSpot's newer workflow builder mirrors the agent builder; AI actions can enrich missing region data before routing"
+    ],
+    "timestamps": [
+      {
+        "t": "00:30",
+        "note": "Workflow 1: auto-assign and rotate"
+      },
+      {
+        "t": "02:00",
+        "note": "Unenroll if open deal exists"
+      },
+      {
+        "t": "03:00",
+        "note": "Branch on existing owner"
+      },
+      {
+        "t": "04:00",
+        "note": "Regional and size-based rotation"
+      },
+      {
+        "t": "05:30",
+        "note": "Fallback for unassigned"
+      },
+      {
+        "t": "07:00",
+        "note": "Workflow 2: instant response"
+      }
+    ],
+    "credibility": "Matt Stefan, founder of Hubjoy, HubSpot Gold Solutions Partner (4.9 from 16 marketplace reviews).",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "-HFAvWMJGUQ",
+    "url": "https://www.youtube.com/watch?v=-HFAvWMJGUQ",
+    "title": "How to Automate Sales Follow-Up with HubSpot Sequences (Full Tutorial)",
+    "channel": "Matt Stefan | Hubjoy",
+    "published": "2026-11-16",
+    "durationSeconds": 2488,
+    "views": 435,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "sequences-and-sales-email",
+      "tasks-queues-playbooks"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Matt Stefan (Hubjoy, HubSpot consultant) explains why sales follow-up belongs in sequences rather than marketing-email workflows and builds new-lead, no-show and closed-lost sequences with the settings that make them work. Each rep needs a Sales or Service Hub Professional or Enterprise seat and a connected inbox, and the video shows how to unenroll a whole company when one contact replies.",
+    "takeaways": [
+      "Workflow emails are marketing emails (footer address, unsubscribe link, HTML); sequences send one-to-one from the rep's connected Gmail/Outlook, so shared inboxes cannot send them",
+      "Each rep needs an assigned Sales or Service Professional/Enterprise seat",
+      "Turn on 'pause sequence until task is completed' and put sequence tasks in a queue; manual email tasks only pre-fill the template when worked from a queue",
+      "Steps run on business days by default; up to 10 email templates per sequence and delays up to 90 business days (creator's figures, late 2026)",
+      "Turn on unenroll-everyone-at-the-same-company when one contact replies or books"
+    ],
+    "timestamps": [
+      {
+        "t": "00:00",
+        "note": "Workflow follow-up looks like a newsletter"
+      },
+      {
+        "t": "01:00",
+        "note": "Sequences send from the rep's inbox"
+      },
+      {
+        "t": "02:00",
+        "note": "Seat requirement; sequences vs workflows split"
+      },
+      {
+        "t": "03:00",
+        "note": "New lead sequence and step types"
+      },
+      {
+        "t": "03:30",
+        "note": "Pause-until-complete and task queues"
+      },
+      {
+        "t": "04:00",
+        "note": "Limits and company-level unenroll"
+      },
+      {
+        "t": "05:00",
+        "note": "Live build with AI-generated template"
+      }
+    ],
+    "credibility": "Matt Stefan, founder of Hubjoy, HubSpot Gold Solutions Partner (4.9 from 16 marketplace reviews).",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "oUbr1a3uFqg",
+    "url": "https://www.youtube.com/watch?v=oUbr1a3uFqg",
+    "title": "HubSpot Sequences Setup Guide: Emails, Call Tasks, Dynamic Flows, and More",
+    "channel": "HubSpot Hacks",
+    "published": "2026-08-21",
+    "durationSeconds": 1372,
+    "views": 1451,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "sequences-and-sales-email"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "HubSpot Hacks (Simple Strat, HubSpot partner) builds standard and dynamic sequences end to end: step types, template naming, tokens and placeholders, threading, call-task pausing, send windows, A/B tests, Pro vs Enterprise auto-enrollment and bulk enrollment limits. The most complete settings walkthrough in this set; the bulk enrollment limits it quotes (50 on Pro, 100 on Enterprise) are the partner's figures and should be checked in the KB.",
+    "takeaways": [
+      "Sequences need a Sales Hub or Service Hub Professional/Enterprise seat; daily send limits differ by tier",
+      "Steps: automated email, manual email task, call task, general task, LinkedIn Sales Navigator tasks",
+      "Name templates by sequence and step number; use fallback values on tokens and placeholders that block sending until a rep personalizes them",
+      "Use the sender's meeting link token, never your own link, in shared templates",
+      "Reply-in-thread follow-ups; call tasks pause the sequence until completed by default (turn off if you want emails to continue)",
+      "Business-days-only and a send window are in sequence settings; A/B test one variable at a time",
+      "Dynamic sequences branch on clicks or repeated opens; single opens are unreliable because security scanners open mail",
+      "Pro: simple automation enrolls on form submission or page view; Enterprise: workflow 'Enroll in sequence' action",
+      "Only replies and meetings booked through the link unenroll automatically; a meeting booked on a call needs a manual unenroll",
+      "Bulk enroll up to 50 contacts at a time on Pro, 100 on Enterprise"
+    ],
+    "timestamps": [
+      {
+        "t": "00:30",
+        "note": "Seat requirement"
+      },
+      {
+        "t": "01:00",
+        "note": "Sequences home, daily limits"
+      },
+      {
+        "t": "02:00",
+        "note": "Dynamic vs standard, step types"
+      },
+      {
+        "t": "03:30",
+        "note": "Template naming and tokens"
+      },
+      {
+        "t": "09:00",
+        "note": "Placeholders that block sending"
+      },
+      {
+        "t": "10:30",
+        "note": "Auto-unenroll on reply or meeting"
+      },
+      {
+        "t": "11:00",
+        "note": "Call task pauses sequence"
+      },
+      {
+        "t": "12:30",
+        "note": "Business days and send window"
+      },
+      {
+        "t": "14:00",
+        "note": "A/B test one variable"
+      },
+      {
+        "t": "16:00",
+        "note": "Dynamic sequence triggers"
+      },
+      {
+        "t": "17:30",
+        "note": "Pro automation vs Enterprise workflows"
+      },
+      {
+        "t": "20:30",
+        "note": "Manual unenroll and bulk limits"
+      }
+    ],
+    "credibility": "HubSpot Hacks by Simple Strat, HubSpot Diamond Solutions Partner (5.0 from 188 marketplace reviews).",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "ZQve-XEs3VE",
+    "url": "https://www.youtube.com/watch?v=ZQve-XEs3VE",
+    "title": "HubSpot Sequences vs. Workflows: What's the Difference? | Strategic HubSpot Tutorial",
+    "channel": "The Gist - HubSpot Strategists",
+    "published": "2026-07-27",
+    "durationSeconds": 530,
+    "views": 346,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "sequences-and-sales-email"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "CJ Mauer (The Gist) explains when to use a sales sequence versus a marketing workflow: sequences send one-to-one emails from a connected inbox and stop on reply or meeting booked; workflows send marketing emails that need opt-in and unsubscribe handling. It gives a clear rule for picking the right tool; the view that one-to-one email sidesteps spam law is opinion, so still check CAN-SPAM and Australia's Spam Act.",
+    "takeaways": [
+      "Sequences require the enrolling user to connect Gmail or Outlook; emails go out as personal emails",
+      "Sequences unenroll by default on reply or meeting booked; workflows keep running unless you add unenrollment rules",
+      "Use workflows for opted-in contacts and existing customers; use sequences for rep-owned follow-up",
+      "Never import bought lists and send marketing emails to them; it can wreck domain reputation",
+      "Consultant view: sequence emails are like one-to-one emails; still check local spam law (e.g. Australia's Spam Act) for cold outreach"
+    ],
+    "timestamps": [
+      {
+        "t": "00:00",
+        "note": "Sequence anatomy: A/B email, delays, LinkedIn task"
+      },
+      {
+        "t": "01:30",
+        "note": "Workflow equivalent"
+      },
+      {
+        "t": "03:00",
+        "note": "Marketing vs one-to-one email"
+      },
+      {
+        "t": "04:30",
+        "note": "Default unenroll on reply or meeting"
+      },
+      {
+        "t": "06:00",
+        "note": "Bought-list warning"
+      }
+    ],
+    "credibility": "CJ Mauer, The Gist (Buffalo NY), HubSpot Platinum Solutions Partner per the HubSpot marketplace. Opinions are consultant views.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "IVaq0cmKJBk",
+    "url": "https://www.youtube.com/watch?v=IVaq0cmKJBk",
+    "title": "HubSpot AI Meetings Just Changed Everything (Stop Wasting Your Call Data)",
+    "channel": "The Gist - HubSpot Strategists",
+    "published": "2026-07-13",
+    "durationSeconds": 685,
+    "views": 2807,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "meetings-and-calling",
+      "breeze-ai"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "CJ Mauer (The Gist) shows HubSpot's native Notetaker and recording settings, then Smart data capture, which proposes or auto-writes CRM properties (e.g. deal description, next step) from call and meeting transcripts.",
+    "takeaways": [
+      "Settings > Tools > Recording and transcription (beta when recorded) connects the Notetaker; Notetaker settings control auto-join, which users, bot name and voice",
+      "Meetings become a browsable object with recording, transcript, action items and a one-click follow-up email draft; a recap email arrives about 9-10 minutes after the call",
+      "Settings > Data management > Data capture: choose which call, deal or meeting properties Breeze may suggest updates for, and tick auto-update only for low-risk fields",
+      "The Gist auto-updates only 'Deal description' and 'Next step' after testing; source-type fields stay manual",
+      "Smart properties can read transcripts and activity to flag interest or risk for lists and reports"
+    ],
+    "timestamps": [
+      {
+        "t": "01:30",
+        "note": "Native meeting summaries vs third-party note takers"
+      },
+      {
+        "t": "03:00",
+        "note": "Recording and transcription settings, Notetaker settings"
+      },
+      {
+        "t": "04:30",
+        "note": "Meetings object and recap email"
+      },
+      {
+        "t": "04:45",
+        "note": "Smart data capture under Data management"
+      },
+      {
+        "t": "06:00",
+        "note": "Approve vs auto-update per property"
+      },
+      {
+        "t": "07:30",
+        "note": "Smart properties reading transcripts"
+      }
+    ],
+    "credibility": "CJ Mauer, The Gist (Buffalo NY), HubSpot Platinum Solutions Partner per the HubSpot marketplace. Opinions are consultant views.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "78SqDS0Zf94",
+    "url": "https://www.youtube.com/watch?v=78SqDS0Zf94",
+    "title": "How to Set-up a Meeting Scheduler in HubSpot",
+    "channel": "HubSpot Mentors",
+    "published": "2025-04-27",
+    "durationSeconds": 1657,
+    "views": 567,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "meetings-and-calling"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Tasha and Semih (HubSpot Mentors, by the Australian agency Red Pandas Digital) set up a meetings scheduling page end to end: calendar and video-conferencing connection, event title tokens, availability, buffer time, form questions, confirmation or redirect, reminders and payments on booking. They also cover the data hygiene problems that appear after bookings land in the CRM.",
+    "takeaways": [
+      "Connect the calendar and Zoom or Teams before building the page so the video link is added to every booking",
+      "Use personalization tokens in the event title (meeting type plus company name) because both sides see it",
+      "Availability reads the connected calendar; set working hours, duration, buffer time and start increments on purpose",
+      "Ask the form questions your routing and workflows need (phone, meeting purpose); one link with a meeting-purpose field can replace several links",
+      "Taking payment on a scheduling page works natively in the US; the hosts say Australian accounts must connect Stripe and pay platform fees",
+      "Use reminders one day and one hour before to cut no-shows, and UTM-tagged links or QR codes to track where bookings come from"
+    ],
+    "timestamps": [
+      {
+        "t": "01:30",
+        "note": "Why teams still pay for Calendly"
+      },
+      {
+        "t": "04:30",
+        "note": "Data hygiene after bookings (missing source, associations)"
+      },
+      {
+        "t": "10:30",
+        "note": "Connect the calendar"
+      },
+      {
+        "t": "12:00",
+        "note": "Event title tokens"
+      },
+      {
+        "t": "15:00",
+        "note": "Availability window and time zone"
+      },
+      {
+        "t": "18:00",
+        "note": "Duration, buffer time and start increments"
+      },
+      {
+        "t": "21:00",
+        "note": "Confirmation page or redirect"
+      },
+      {
+        "t": "22:30",
+        "note": "Payments on booking: Stripe needed outside the US"
+      },
+      {
+        "t": "24:00",
+        "note": "Meeting reminders"
+      }
+    ],
+    "credibility": "HubSpot Mentors by Red Pandas Digital (Australia-based example portal); partner tier not verified. 2025 UI.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "o8EeD-64SQo",
+    "url": "https://www.youtube.com/watch?v=o8EeD-64SQo",
+    "title": "How To Set Up HubSpot Calling",
+    "channel": "Good Team - HubSpot Certified Solution Partner",
+    "published": "2025-01-01",
+    "durationSeconds": 420,
+    "views": 5352,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "meetings-and-calling"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Good Team (HubSpot partner) sets up HubSpot calling numbers for individuals and shared team inboxes, with recording consent, working hours and voicemail. The phone number allowances it quotes (one on Starter, five on Professional or Enterprise) are early 2025 figures, so check current limits in the account.",
+    "takeaways": [
+      "HubSpot phone numbers: one with Sales Starter, five with Professional or Enterprise (early 2025 figures)",
+      "Numbers can be personal (assigned to a paid seat) or attached to a shared team inbox with ring-all or a phone tree",
+      "Settings > Calling > Call setup > Get a HubSpot number; a recording consent message plays at call start",
+      "Set call working hours and separate in-hours and after-hours voicemails"
+    ],
+    "timestamps": [
+      {
+        "t": "00:00",
+        "note": "Numbers per tier, inbound and outbound"
+      },
+      {
+        "t": "01:30",
+        "note": "Get a HubSpot number"
+      },
+      {
+        "t": "02:15",
+        "note": "Recording consent and assignment to paid seats"
+      },
+      {
+        "t": "03:00",
+        "note": "Working hours and voicemail"
+      }
+    ],
+    "credibility": "Good Team, HubSpot certified solutions partner per its channel (not verified). Early 2025 UI; phone number counts differ from the current pricing page.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "cvWLI15ITAU",
+    "url": "https://www.youtube.com/watch?v=cvWLI15ITAU",
+    "title": "How to Use Tasks & Task Queues in HubSpot | Strategic HubSpot Tutorial",
+    "channel": "The Gist - HubSpot Strategists",
+    "published": "2025-09-29",
+    "durationSeconds": 458,
+    "views": 2335,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "tasks-queues-playbooks"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "CJ Mauer (The Gist) covers task creation (manual, on records, and from workflows), task queues for shared work, and the 'Start tasks' flow that walks a rep through tasks one by one. Practical for speed-to-lead: it builds tasks from high-intent forms with tokens and the form answers in the task notes.",
+    "takeaways": [
+      "Create tasks from workflows on high-intent forms (e.g. request a quote) with tokens and the form answers in the task notes",
+      "Set type (call, email, to-do), due date, reminder, priority, queue and owner on every task",
+      "Use queues per motion (prospecting, onboarding) so managers can see load and teammates can cover",
+      "'Start tasks' runs a queue in order, opening the email composer or dialer for each task; reschedule or skip instead of leaving overdue tasks",
+      "Block time on the calendar and work the queue instead of scanning the inbox"
+    ],
+    "timestamps": [
+      {
+        "t": "00:00",
+        "note": "Where tasks live (CRM > Tasks)"
+      },
+      {
+        "t": "01:30",
+        "note": "Workflow-created task with tokens"
+      },
+      {
+        "t": "03:00",
+        "note": "Task queues and priority"
+      },
+      {
+        "t": "04:30",
+        "note": "Start tasks: work one by one"
+      },
+      {
+        "t": "06:00",
+        "note": "Reschedule, skip, time blocking"
+      }
+    ],
+    "credibility": "CJ Mauer, The Gist (Buffalo NY), HubSpot Platinum Solutions Partner per the HubSpot marketplace. Opinions are consultant views.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "nlz3AtAw45A",
+    "url": "https://www.youtube.com/watch?v=nlz3AtAw45A",
+    "title": "How to Use HubSpot Playbooks for Your Sales and Service Process | Strategic HubSpot Tutorial",
+    "channel": "The Gist - HubSpot Strategists",
+    "published": "2025-10-06",
+    "durationSeconds": 598,
+    "views": 3182,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "tasks-queues-playbooks",
+      "meetings-and-calling"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "CJ Mauer (The Gist) explains playbooks as interactive cards on contact, company, deal and ticket records that guide calls and write answers to properties, with required questions and stage-based recommendations. It recommends one playbook per call type with only the must-have questions required, so reps are guided rather than scripted.",
+    "takeaways": [
+      "Define your call and meeting types first, then build one playbook per type",
+      "Mark only the must-have questions as required; keep the rest optional so reps are guided, not scripted",
+      "Map playbook questions to properties so answers land on the record and pre-fill if already known",
+      "Set the playbook to log as a specific meeting/call type, enabling activity reporting by type",
+      "Recommend playbooks by filter (e.g. deal stage New prospect, or company is a client for QBRs)"
+    ],
+    "timestamps": [
+      {
+        "t": "00:00",
+        "note": "HubSpot KB definition of playbooks"
+      },
+      {
+        "t": "01:30",
+        "note": "Guardrails, not scripts"
+      },
+      {
+        "t": "03:00",
+        "note": "Required fields in a playbook"
+      },
+      {
+        "t": "04:30",
+        "note": "Call/meeting types and logging, recommended by stage"
+      },
+      {
+        "t": "06:00",
+        "note": "Answers write to deal properties"
+      },
+      {
+        "t": "07:30",
+        "note": "QBR playbook for clients only"
+      }
+    ],
+    "credibility": "CJ Mauer, The Gist (Buffalo NY), HubSpot Platinum Solutions Partner per the HubSpot marketplace. Opinions are consultant views.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "DUwEovgjDA8",
+    "url": "https://www.youtube.com/watch?v=DUwEovgjDA8",
+    "title": "Why Most Sales Forecasts Fail (and How to Fix Yours)",
+    "channel": "HubSpot Academy",
+    "published": "2025-09-16",
+    "durationSeconds": 564,
+    "views": 720,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "forecasting-and-sales-analytics"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "HubSpot Academy walkthrough of the forecast tool (Sales > Forecast), custom forecast types, forecast submissions and history, goals with templates and notifications, and the weighted forecast and quota attainment reports. It covers up to five custom forecast types and submission history, and explains that weighting comes from the stage probabilities in pipeline settings.",
+    "takeaways": [
+      "Forecasts default to close date and amount; create up to five forecast types (e.g. commission, recognized revenue) with other date and amount properties",
+      "Check forecast submission history before submitting to see if you chronically over- or under-call",
+      "Drill into a rep and pick the deals included so misses can be explained deal by deal; use deal score to favor likely deals",
+      "Set goals on leading indicators (deals created, calls, meetings booked) by role, not only revenue; deal splits and team contributions can count",
+      "Use the weighted forecast category, weighted pipeline forecast and quota attainment reports; weighting comes from stage probabilities in pipeline settings"
+    ],
+    "timestamps": [
+      {
+        "t": "00:00",
+        "note": "Sales > Forecast navigation"
+      },
+      {
+        "t": "01:30",
+        "note": "Submit forecast, history, deal selection"
+      },
+      {
+        "t": "03:00",
+        "note": "Goals: templates, by role, deal splits"
+      },
+      {
+        "t": "04:30",
+        "note": "Goal notifications, currencies, goal reports"
+      },
+      {
+        "t": "06:00",
+        "note": "Weighted forecast category report"
+      },
+      {
+        "t": "07:30",
+        "note": "Quota attainment report"
+      }
+    ],
+    "credibility": "Official HubSpot Academy video (Kyle, How to HubSpot series). Product claims are HubSpot's own.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "AQRJb6rv5Vc",
+    "url": "https://www.youtube.com/watch?v=AQRJb6rv5Vc",
+    "title": "Build Sales Dashboards That Track Growth | Strategic HubSpot Tutorial",
+    "channel": "The Gist - HubSpot Strategists",
+    "published": "2025-07-28",
+    "durationSeconds": 869,
+    "views": 2997,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "forecasting-and-sales-analytics"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "CJ Mauer (The Gist) plans a sales performance dashboard: list the reports leaders need first, then build closed-deal overview, average deal size, deal creation vs target gauges and breakdowns by source, owner and deal type. The method (write down the questions the sales leader needs answered, then build) matters more than the specific charts.",
+    "takeaways": [
+      "Write the list of reports the sales leader needs on the dashboard before building",
+      "Foundational reports: closed deals and revenue, average deal size, deal creation vs target",
+      "You can only report on what you capture; required stage properties (source, deal type, pain points) make breakdowns possible",
+      "Gauge reports against targets keep activity goals visible"
+    ],
+    "timestamps": [
+      {
+        "t": "01:00",
+        "note": "Plan reports with a text box checklist"
+      },
+      {
+        "t": "02:00",
+        "note": "Closed deal overview and average deal size"
+      },
+      {
+        "t": "03:00",
+        "note": "Data capture enables reporting; deal creation gauges"
+      }
+    ],
+    "credibility": "CJ Mauer, The Gist (Buffalo NY), HubSpot Platinum Solutions Partner per the HubSpot marketplace. Opinions are consultant views. Transcript read for the first part.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "REIbp2iH9wI",
+    "url": "https://www.youtube.com/watch?v=REIbp2iH9wI",
+    "title": "Commerce Hub Became Revenue Hub. What Actually Changed? @ the HubSpot Admin HUG",
+    "channel": "HubSpot Admin HUG",
+    "published": "2026-06-25",
+    "durationSeconds": 3718,
+    "views": 883,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "quotes-products-commerce"
+    ],
+    "level": "advanced",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "HubSpot Admin HUG session with the Revenue Hub product team (GM Sarika Garg and others) a week after Commerce Hub was relaunched as Revenue Hub in June 2026: CPQ, billing and payments as one connected system, the new contract object, price books, quote rules, change quotes with proration and MRR reports. The best source on what the rename actually changed (contract object GA, orders as snapshots, prorated change quotes, MRR and ARR reports), straight from the product team.",
+    "takeaways": [
+      "Revenue Hub = CPQ + billing + payments, usable together or separately; the product team says it is a strategy change, not just a rename",
+      "New contract object (GA) ties quotes, orders, invoices, renewals and amendments; orders are point-in-time snapshots",
+      "APIs exist for quotes, contracts, orders, invoices and payment links; MCP/CLI coverage was rolling out",
+      "Admins put reps on rails with price books auto-associated by rules (e.g. pharmaceutical customers) and quote rules built with Breeze (e.g. block renewal discounts over 30%)",
+      "Accepting a quote can immediately produce the first invoice and a pay-now checkout",
+      "Change quotes prorate automatically; four canned MRR/ARR reports were added, custom report builder support was a fast follow"
+    ],
+    "timestamps": [
+      {
+        "t": "05:00",
+        "note": "Commerce Hub relaunched as Revenue Hub"
+      },
+      {
+        "t": "08:00",
+        "note": "Connected deal-quote-contract-invoice-payment flow"
+      },
+      {
+        "t": "10:00",
+        "note": "API-first foundation, MCP/CLI"
+      },
+      {
+        "t": "12:00",
+        "note": "Contract object in GA"
+      },
+      {
+        "t": "20:00",
+        "note": "Custom T&C module, price books, quote rules"
+      },
+      {
+        "t": "24:00",
+        "note": "Buyer accepts quote and pays first invoice"
+      },
+      {
+        "t": "27:00",
+        "note": "Orders vs contracts"
+      },
+      {
+        "t": "30:00",
+        "note": "Change quote and proration"
+      },
+      {
+        "t": "36:00",
+        "note": "Canned MRR waterfall reports"
+      }
+    ],
+    "credibility": "Official HubSpot Admin HUG with the Revenue Hub product team (GM Sarika Garg) one week after the June 2026 relaunch.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "hd1ANqJ0z8I",
+    "url": "https://www.youtube.com/watch?v=hd1ANqJ0z8I",
+    "title": "Contract to Cash: The New Playbook for Getting Paid Faster | UNBOUND 2026",
+    "channel": "HubSpot",
+    "published": "2026-11-02",
+    "durationSeconds": 1664,
+    "views": 557,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "quotes-products-commerce",
+      "breeze-ai"
+    ],
+    "level": "advanced",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Revenue Hub product lead at UNBOUND 2026 presents a 'PAID' playbook for getting paid faster: pinpoint leaks, anchor on contracts in the CRM, initiate compliant invoices at signature, then deploy Revenue Agent for collections. It starts with a practical audit of last month's closed deals (time from close to first payment) and says you approve Revenue Agent's collection plan before any reminders go out.",
+    "takeaways": [
+      "Audit 25 deals closed last month: time from close to first payment and every manual step",
+      "Agree a single definition of MRR/ARR with finance before reporting",
+      "The contracts object is available on all tiers; automatic contract creation from deals and quotes needs a Revenue Hub Pro or Enterprise seat",
+      "With HubSpot Payments, a compliant first invoice and card-on-file payment can happen at signature",
+      "Revenue Agent can work invoices synced from other billing systems; you approve its collection plan before reminders go out"
+    ],
+    "timestamps": [
+      {
+        "t": "04:00",
+        "note": "Why invoices go unpaid (errors, disputes, manual AR)"
+      },
+      {
+        "t": "07:00",
+        "note": "PAID playbook"
+      },
+      {
+        "t": "10:00",
+        "note": "Pinpoint the leak with 25 recent deals"
+      },
+      {
+        "t": "12:00",
+        "note": "Contracts object on all tiers; auto-creation needs Revenue Hub Pro/Enterprise"
+      },
+      {
+        "t": "14:00",
+        "note": "Signed equals paid demo"
+      },
+      {
+        "t": "18:30",
+        "note": "Revenue Agent on any invoices in HubSpot"
+      }
+    ],
+    "credibility": "Official HubSpot channel, product team speakers at UNBOUND 2026. Performance numbers are vendor claims.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "bhxhsSovyzo",
+    "url": "https://www.youtube.com/watch?v=bhxhsSovyzo",
+    "title": "How to Set Up Payments in HubSpot: Step-by-Step HubSpot Tutorial for Beginners",
+    "channel": "On The Fuze I HubSpot Experts",
+    "published": "2026-09-01",
+    "durationSeconds": 723,
+    "views": 370,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "quotes-products-commerce"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "On The Fuze (HubSpot Elite partner) covers Revenue Hub setup step two: choosing HubSpot Payments or Stripe, applying for payments, and building a clean product library with billing frequency, unit cost, tax category and currency. It also explains tiered pricing, the currency-on-deal rule and automated tax.",
+    "takeaways": [
+      "Tiered pricing, price books and contracts need Revenue Hub Professional or Enterprise; free and Starter tools cover basic products, invoices, payment links and simple subscriptions (partner's summary)",
+      "HubSpot Payments is only for businesses based in the US, UK or Canada; everyone else (for example Australia) connects Stripe and pays HubSpot's platform fee on top of Stripe's rates",
+      "Setup path: Settings > Account management > Payments account > Set up payments; underwriting usually takes 2 to 3 days",
+      "Fill billing frequency (or MRR never populates), unit cost (margin) and tax category on every product; import products from CSV with one row per product",
+      "Currency is set on the deal, not the quote; add currencies in Settings > Account defaults > Currency before quoting",
+      "Revenue Hub is built for services, subscriptions and digital products, not physical goods with live shipping and inventory"
+    ],
+    "timestamps": [
+      {
+        "t": "00:00",
+        "note": "Check tier and country first"
+      },
+      {
+        "t": "02:00",
+        "note": "HubSpot Payments vs Stripe and fees"
+      },
+      {
+        "t": "03:00",
+        "note": "Settings > Payments account setup"
+      },
+      {
+        "t": "04:00",
+        "note": "Application and 2-3 day underwriting"
+      },
+      {
+        "t": "06:00",
+        "note": "Unit cost and margin"
+      },
+      {
+        "t": "07:00",
+        "note": "CSV import, flat vs tiered pricing"
+      },
+      {
+        "t": "08:00",
+        "note": "Currency set by the deal, automated sales tax"
+      },
+      {
+        "t": "10:00",
+        "note": "Pitfalls: off-catalog line items, missing billing frequency"
+      }
+    ],
+    "credibility": "On The Fuze, HubSpot Elite Solutions Partner (4.9 from 644 HubSpot marketplace reviews). Fee and limit figures are partner-quoted; check current terms.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "SpTNE9PMa3k",
+    "url": "https://www.youtube.com/watch?v=SpTNE9PMa3k",
+    "title": "How to Create Quotes in HubSpot and Turn Them Into Contracts: HubSpot Quotes Tool Tutorial",
+    "channel": "On The Fuze I HubSpot Experts",
+    "published": "2026-09-15",
+    "durationSeconds": 1046,
+    "views": 1028,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "quotes-products-commerce"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "On The Fuze builds and sends a Revenue Hub quote: template types (standard, change, renewal, legacy), AI cover letter and executive summary, billing and payment modules, locked terms, acceptance with e-signature, quote approvals and automatic contract creation on signature. It is a current (Sept 2026) walk-through of the CPQ quote tool.",
+    "takeaways": [
+      "Settings > Objects > Quotes > Open template library; choose standard, change, renewal or legacy templates",
+      "Lock the terms and conditions module so reps cannot remove it; leave line items editable",
+      "Turn on billing in the quote to auto-create invoices and subscriptions on signature, with automatic (card on file) or manual collection",
+      "Partner-cited e-signature limits: 25 per user per month on Pro and 50 on Enterprise, used when you publish with e-sign on even if the buyer never signs",
+      "Turn on quote approvals (Settings > Objects > Quotes > Approvals) once more than one rep sends quotes; route by discount or amount",
+      "A Super Admin can switch on automatic contract creation from accepted quotes; the newest published quote becomes the deal's primary quote and sets the amount"
+    ],
+    "timestamps": [
+      {
+        "t": "02:00",
+        "note": "Prerequisites and the settings path"
+      },
+      {
+        "t": "03:00",
+        "note": "Template types"
+      },
+      {
+        "t": "05:00",
+        "note": "Billing and collection modules"
+      },
+      {
+        "t": "06:00",
+        "note": "Lock modules like terms"
+      },
+      {
+        "t": "07:00",
+        "note": "Create a quote from the deal"
+      },
+      {
+        "t": "10:00",
+        "note": "Acceptance: print, e-sign, accept without signature"
+      },
+      {
+        "t": "11:00",
+        "note": "E-signature limits"
+      },
+      {
+        "t": "12:00",
+        "note": "Quotes index tabs"
+      },
+      {
+        "t": "14:00",
+        "note": "Quote approvals"
+      },
+      {
+        "t": "15:00",
+        "note": "Contract created on signature"
+      }
+    ],
+    "credibility": "On The Fuze, HubSpot Elite Solutions Partner (4.9 from 644 HubSpot marketplace reviews). Fee and limit figures are partner-quoted; check current terms.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "IMi8GCDIhuE",
+    "url": "https://www.youtube.com/watch?v=IMi8GCDIhuE",
+    "title": "HubSpot Invoicing Tutorial: How to Manage Invoices and Payments in HubSpot",
+    "channel": "On The Fuze I HubSpot Experts",
+    "published": "2026-09-21",
+    "durationSeconds": 981,
+    "views": 468,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "quotes-products-commerce"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "On The Fuze covers Revenue Hub invoices: plan availability, invoices created from accepted quotes and contract billing schedules, one-time invoices from deals, the two invoice status properties, reminder automation, Breeze invoice prioritization, credit memos, refunds and processor fees. It notes that invoices exist on every plan but online payment needs HubSpot Payments or Stripe, and that QuickBooks and Xero sync through data sync.",
+    "takeaways": [
+      "Invoices are available on every plan including free tools; online payment needs HubSpot Payments or Stripe connected",
+      "With billing on and automatic contract creation, signing a quote creates the contract and the first invoice; later invoices follow the contract billing schedule",
+      "Report on both invoice status (draft, open, paid, voided) and external invoice status (what the buyer sees)",
+      "Settings > Objects > Invoices > Automation: reminders default to the due date, 7 days after and 14 days after",
+      "Use credit memos instead of deleting invoices; refunds are issued from the payment record",
+      "QuickBooks and Xero sync through HubSpot's data sync integration"
+    ],
+    "timestamps": [
+      {
+        "t": "01:00",
+        "note": "Plan availability and prerequisites"
+      },
+      {
+        "t": "02:00",
+        "note": "Revenue > Invoices tabs"
+      },
+      {
+        "t": "03:00",
+        "note": "Invoices from accepted quotes"
+      },
+      {
+        "t": "04:00",
+        "note": "One-time invoice"
+      },
+      {
+        "t": "07:00",
+        "note": "Invoice status vs external invoice status"
+      },
+      {
+        "t": "08:00",
+        "note": "Reports and reminder automation"
+      },
+      {
+        "t": "09:00",
+        "note": "Breeze prioritize invoices"
+      },
+      {
+        "t": "10:00",
+        "note": "Credit memos"
+      },
+      {
+        "t": "11:00",
+        "note": "Refunds"
+      },
+      {
+        "t": "12:00",
+        "note": "HubSpot Payments vs Stripe fees"
+      }
+    ],
+    "credibility": "On The Fuze, HubSpot Elite Solutions Partner (4.9 from 644 HubSpot marketplace reviews). Fee and limit figures are partner-quoted; check current terms.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "-9NZHoOKAt4",
+    "url": "https://www.youtube.com/watch?v=-9NZHoOKAt4",
+    "title": "How to Do a HubSpot Subscription: Payment Links Tutorial in HubSpot",
+    "channel": "On The Fuze I HubSpot Experts",
+    "published": "2026-09-28",
+    "durationSeconds": 805,
+    "views": 251,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "quotes-products-commerce"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "On The Fuze covers subscriptions and payment links in Revenue Hub: three ways to create a subscription, proration for mid-cycle changes, pause and cancel actions, buyer reminders, and payment links that can create deals and turn into subscriptions. Watch for the caveats: the subscriptions card's blank builder does not carry quote data over, and proration only works on active subscriptions.",
+    "takeaways": [
+      "Create subscriptions from scratch, from a record's subscriptions card, or from a signed quote; the card's blank builder does not carry quote data over",
+      "Prorate seat or price changes via Actions > Edit subscription; proration only works on active subscriptions",
+      "Pause stops future invoices and charges; cancel ends the subscription at once and emails the customer automatically",
+      "Buyers get a reminder 14 days before each charge by default",
+      "Payment links (Revenue > Payment links) are a checkout feature, can create deals, can be capped by checkouts or an expiry date, and a recurring line item turns the payment into a subscription",
+      "Payment links can be embedded on a website or added to a scheduling page"
+    ],
+    "timestamps": [
+      {
+        "t": "01:00",
+        "note": "Subscriptions index and statuses"
+      },
+      {
+        "t": "02:00",
+        "note": "Payment collection options"
+      },
+      {
+        "t": "03:00",
+        "note": "Subscription from a signed quote"
+      },
+      {
+        "t": "04:00",
+        "note": "Proration"
+      },
+      {
+        "t": "05:00",
+        "note": "Edit, pause and cancel actions"
+      },
+      {
+        "t": "07:00",
+        "note": "Billing reminders"
+      },
+      {
+        "t": "08:00",
+        "note": "Payment links basics"
+      },
+      {
+        "t": "10:00",
+        "note": "Payment link settings"
+      },
+      {
+        "t": "11:00",
+        "note": "Distribution and recurring links"
+      }
+    ],
+    "credibility": "On The Fuze, HubSpot Elite Solutions Partner (4.9 from 644 HubSpot marketplace reviews). Fee and limit figures are partner-quoted; check current terms.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "5xMj8LKXRt8",
+    "url": "https://www.youtube.com/watch?v=5xMj8LKXRt8",
+    "title": "HubSpot Service Hub Explained: How to Scale Customer Support, Success, and Retention (2026)",
+    "channel": "The Gist - HubSpot Strategists",
+    "published": "2026-01-12",
+    "durationSeconds": 671,
+    "views": 2922,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "service-tickets-helpdesk",
+      "knowledge-base-surveys-portal"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "CJ Mauer (The Gist) tours Service Hub in 2026 order: clean customer data, ticket pipelines (implementation and support), help desk, Customer Success Workspace, Customer Agent, chatflows, knowledge base, customer portal, feedback surveys and service analytics. A good orientation for planning Service Hub in the right order, including automated follow-up for survey promoters and detractors.",
+    "takeaways": [
+      "Service Hub starts with clean company and contact records; tickets without good associations are hard to report on",
+      "Implementation (onboarding) and support are the two most common ticket pipelines; create onboarding tickets from closed-won deals",
+      "Help desk is the working surface for agents; Customer Success Workspace shows health scores and alerts for account owners",
+      "A knowledge base doubles as the Customer Agent's source material and is indexable by search and AI engines",
+      "Automate survey follow-up: promoters get a review ask, detractors (0-6) notify the owner and open a ticket"
+    ],
+    "timestamps": [
+      {
+        "t": "01:30",
+        "note": "Ticket pipelines and ways to create tickets"
+      },
+      {
+        "t": "03:00",
+        "note": "Ticket reporting and help desk"
+      },
+      {
+        "t": "04:30",
+        "note": "Customer Success Workspace and Customer Agent"
+      },
+      {
+        "t": "06:00",
+        "note": "Chatflows and knowledge base"
+      },
+      {
+        "t": "07:30",
+        "note": "Customer portal and feedback surveys"
+      },
+      {
+        "t": "09:00",
+        "note": "Service analytics suite"
+      }
+    ],
+    "credibility": "CJ Mauer, The Gist (Buffalo NY), HubSpot Platinum Solutions Partner per the HubSpot marketplace. Opinions are consultant views.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "n29u6--Dffc",
+    "url": "https://www.youtube.com/watch?v=n29u6--Dffc",
+    "title": "SLAs & Customer Service Metrics in HubSpot | Strategic HubSpot Tutorial",
+    "channel": "The Gist - HubSpot Strategists",
+    "published": "2025-11-24",
+    "durationSeconds": 714,
+    "views": 317,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "service-tickets-helpdesk"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "CJ Mauer (The Gist) sets up SLAs on a help desk/inbox channel: business hours, time to first reply for all tickets, time to close by priority, SLA tags on tickets and the default SLA dashboard reports. It sets operating hours first so SLA clocks only run in business hours, and ties SLA results back to CSAT and NPS by company.",
+    "takeaways": [
+      "Set operating hours first so SLA clocks only run in business hours",
+      "Use one time-to-first-reply SLA for all tickets (e.g. due soon 2h, overdue 4h) and tiered time-to-close by priority",
+      "Set ticket priority with workflows (by inbox, ticket type or category) so the right SLA applies",
+      "Turn on SLA reporting to get the six default reports, then add volume by owner, type and SLA met",
+      "Tie SLA and resolution data back to CSAT and NPS results by company"
+    ],
+    "timestamps": [
+      {
+        "t": "00:00",
+        "note": "Example support ticket pipeline"
+      },
+      {
+        "t": "03:00",
+        "note": "What SLAs are"
+      },
+      {
+        "t": "04:30",
+        "note": "Inbox/channel setup and operating hours"
+      },
+      {
+        "t": "06:00",
+        "note": "Time to first reply and time to close by priority"
+      },
+      {
+        "t": "07:30",
+        "note": "SLA reporting dashboard"
+      },
+      {
+        "t": "09:00",
+        "note": "Metrics most teams want"
+      }
+    ],
+    "credibility": "CJ Mauer, The Gist (Buffalo NY), HubSpot Platinum Solutions Partner per the HubSpot marketplace. Opinions are consultant views.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "6jb3zoOZ3ug",
+    "url": "https://www.youtube.com/watch?v=6jb3zoOZ3ug",
+    "title": "Managing Tickets in HubSpot's Help Desk",
+    "channel": "Evenbound",
+    "published": "2025-10-20",
+    "durationSeconds": 603,
+    "views": 3091,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "service-tickets-helpdesk"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Hunter Baring (Evenbound, HubSpot partner) shows day-to-day ticket work in Service > Help desk: channel-created tickets, saved views (unassigned, assigned to team, assigned to me), table/split/board layouts, replying, and ticket status automation. Good for training a support team on daily triage; closing a ticket stays a manual status change unless you automate it.",
+    "takeaways": [
+      "Tickets are auto-created from channels connected in help desk settings (forms, team email, chat); choose auto-assignment or unassigned",
+      "Work the Unassigned view first and set Ticket owner inline; add the owner column via Edit columns",
+      "Split view shows ticket list, conversation and ticket details together",
+      "Turn on ticket status automation so a reply moves the ticket to Waiting on contact and a customer reply moves it back to Waiting on us",
+      "Closing is still a manual status change unless you automate it"
+    ],
+    "timestamps": [
+      {
+        "t": "00:00",
+        "note": "Service > Help desk"
+      },
+      {
+        "t": "01:30",
+        "note": "Saved views and manual ticket creation"
+      },
+      {
+        "t": "03:00",
+        "note": "Assign owner, table/split/board layouts"
+      },
+      {
+        "t": "04:30",
+        "note": "Reply from help desk"
+      },
+      {
+        "t": "06:00",
+        "note": "Ticket status automation"
+      },
+      {
+        "t": "07:30",
+        "note": "Ticket record for full history"
+      }
+    ],
+    "credibility": "Hunter Baring, Evenbound, HubSpot Elite Solutions Partner (5.0 from 117 HubSpot marketplace reviews), specialist in industrial companies.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "TyBZ2l7UCKM",
+    "url": "https://www.youtube.com/watch?v=TyBZ2l7UCKM",
+    "title": "HubSpot Customer Success Workspace Tutorial: Setup & Health Scores | HubSpot Excellence",
+    "channel": "HubSpot Excellence",
+    "published": "2025-10-28",
+    "durationSeconds": 1122,
+    "views": 3136,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "service-tickets-helpdesk"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Jasper (HubSpot Excellence) sets up the Customer Success Workspace (Service Hub Pro/Enterprise): alerts, task lists, customer views (renewing in 90 days, at risk) and configurable health scores including product usage data. It needs Service Hub Professional or Enterprise and shows how to start each day from customers trending down in health score.",
+    "takeaways": [
+      "Service > Customer success; requires Service Hub Professional or Enterprise",
+      "Start the day from alerts on customers trending down in health score",
+      "Built-in views: my customers, renewing in next 90 days, at-risk",
+      "Configure health scores from engagement, support and custom product-usage data"
+    ],
+    "timestamps": [
+      {
+        "t": "00:00",
+        "note": "Who the workspace is for"
+      },
+      {
+        "t": "01:30",
+        "note": "Location and license"
+      },
+      {
+        "t": "02:00",
+        "note": "Alerts, tasks and customer views"
+      },
+      {
+        "t": "03:00",
+        "note": "Health score overview"
+      }
+    ],
+    "credibility": "Jasper, independent HubSpot consultant (HubSpot Excellence channel); partner status not verified. Clear screen-share walkthroughs.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "2KI8ewab4KQ",
+    "url": "https://www.youtube.com/watch?v=2KI8ewab4KQ",
+    "title": "The Hybrid Service Team That Retains and Grows Customers | UNBOUND 2026",
+    "channel": "HubSpot",
+    "published": "2026-10-26",
+    "durationSeconds": 1334,
+    "views": 546,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "service-tickets-helpdesk",
+      "breeze-ai"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Colin (head of Service Hub and Breeze AI) at UNBOUND 2026 frames Service Hub as four layers: Automate (Customer Agent, now with voice in public beta, segments and CRM-powered actions), Assist (AI-prepared help desk tickets and reply recommendations), Adapt (CX score on every ticket) and Accelerate (growth from service). HubSpot claims about 75% of support queries suit an AI agent (a vendor figure); the CX score section is the most useful part for checking agent quality.",
+    "takeaways": [
+      "HubSpot says about 75% of support queries are informational, transactional or basic troubleshooting suited to an AI agent",
+      "Customer Agent got 25 updates for UNBOUND 2026, including segments (behave differently by customer, send VIPs straight to humans) and CRM-powered actions (update records on request)",
+      "Customer Agent on voice launched in public beta at UNBOUND 2026",
+      "In help desk, AI categorizes, detects language, routes, surfaces KB articles and summarizes the agent conversation before a human picks up; HubSpot claims reply recommendations close tickets 65% faster",
+      "CX score rates every ticket 0-100 from the customer's point of view so you catch an agent that is confidently wrong, e.g. from contradictory KB articles"
+    ],
+    "timestamps": [
+      {
+        "t": "02:00",
+        "note": "Automate, Assist, Adapt, Accelerate"
+      },
+      {
+        "t": "03:00",
+        "note": "75% of queries AI-handleable"
+      },
+      {
+        "t": "04:30",
+        "note": "Car-dealership chatbot cautionary tale"
+      },
+      {
+        "t": "05:30",
+        "note": "Customer Agent voice public beta"
+      },
+      {
+        "t": "08:00",
+        "note": "Segments and CRM-powered actions"
+      },
+      {
+        "t": "11:00",
+        "note": "AI-prepped help desk tickets"
+      },
+      {
+        "t": "12:00",
+        "note": "Reply recommendations"
+      },
+      {
+        "t": "13:00",
+        "note": "CX score"
+      }
+    ],
+    "credibility": "Official HubSpot channel, product team speakers at UNBOUND 2026. Performance numbers are vendor claims.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "ekgUCnFnjoc",
+    "url": "https://www.youtube.com/watch?v=ekgUCnFnjoc",
+    "title": "How to Create Feedback Surveys in HubSpot | HubSpot How To's with Neighbourhood",
+    "channel": "Neighbourhood Co.",
+    "published": "2025-01-05",
+    "durationSeconds": 983,
+    "views": 3049,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "knowledge-base-surveys-portal"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Neighbourhood Co. (Australian HubSpot partner) builds CES, CSAT, NPS and custom feedback surveys in HubSpot, including the fixed CES question, delivery after ticket close, recipients by pipeline and delays.",
+    "takeaways": [
+      "Feedback surveys need Service Hub Professional or higher (Automation/Service > Surveys)",
+      "CES is tied to a specific interaction (e.g. ticket closed); CSAT is the overall relationship (quarterly or end of project); NPS is loyalty",
+      "The CES question wording is fixed; keep the follow-up question simple so a one-click answer still gives context",
+      "Trigger ticket surveys from a chosen ticket pipeline with a delay after close",
+      "Custom surveys give the most flexibility (onboarding, exit interviews); route happy responders to a review page via automation"
+    ],
+    "timestamps": [
+      {
+        "t": "00:30",
+        "note": "Service Pro requirement, Surveys area"
+      },
+      {
+        "t": "01:00",
+        "note": "CES vs CSAT vs NPS"
+      },
+      {
+        "t": "03:00",
+        "note": "Custom surveys"
+      },
+      {
+        "t": "04:00",
+        "note": "CES email setup"
+      },
+      {
+        "t": "05:00",
+        "note": "Thank-you page, recipients, pipeline and delay"
+      }
+    ],
+    "credibility": "Neighbourhood (nbh.co), Brisbane, HubSpot Diamond Partner since 2019; useful Australian perspective.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "J_pG6hKh_wA",
+    "url": "https://www.youtube.com/watch?v=J_pG6hKh_wA",
+    "title": "HubSpot Customer Portal: What’s New + What’s Next | HubSpot Admin HUG",
+    "channel": "HubSpot Admin HUG",
+    "published": "2026-08-13",
+    "durationSeconds": 3392,
+    "views": 494,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "knowledge-base-surveys-portal",
+      "quotes-products-commerce"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "HubSpot Admin HUG with the customer portal product team (Aug 2026): the portal is becoming a single logged-in home for the whole customer relationship with spaces for deal plans, onboarding/customer success, billing and support (the old ticket portal). It gives a clear test for when a portal beats a web page (login, two-way actions, work spanning weeks) and explains access through groups or CRM associations.",
+    "takeaways": [
+      "Use a portal when content needs a login, involves two-way actions (submit, approve, pay) and spans days or weeks",
+      "Spaces: Deal plans (live), Billing (live: invoices, subscriptions, payment methods), Support (formerly 'customer portal', ticket tracking), Onboarding/customer success (coming soon at recording)",
+      "One link, one login, on your own domain or subdomain; brand kit applied automatically, theme manager for more control",
+      "Access via access groups (like memberships) and via CRM associations, e.g. everyone at a customer company",
+      "Breeze-assisted setup and a customizable home were announced as coming"
+    ],
+    "timestamps": [
+      {
+        "t": "04:00",
+        "note": "Naming: old customer portal becomes Support space"
+      },
+      {
+        "t": "05:00",
+        "note": "What the portal is for"
+      },
+      {
+        "t": "06:00",
+        "note": "When a portal beats a web page"
+      },
+      {
+        "t": "07:00",
+        "note": "Spaces across the customer journey"
+      },
+      {
+        "t": "10:00",
+        "note": "One link, one login"
+      },
+      {
+        "t": "11:00",
+        "note": "Admin setup, domain, branding"
+      },
+      {
+        "t": "12:00",
+        "note": "Access groups and CRM associations"
+      }
+    ],
+    "credibility": "Official HubSpot Admin HUG with the customer portal product team (Aug 2026).",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "n49-O_e3jj4",
+    "url": "https://www.youtube.com/watch?v=n49-O_e3jj4",
+    "title": "Customer Agent: Deploy with confidence and optimize as you scale",
+    "channel": "HubSpot Academy",
+    "published": "2026-02-23",
+    "durationSeconds": 579,
+    "views": 2333,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "breeze-ai",
+      "service-tickets-helpdesk"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Kyle (HubSpot Academy, 'How to HubSpot') walks through safer Customer Agent rollout: 4-week credit-free trial on Pro+, guidelines for tone, channel settings, email testing, ignore lists, working hours, workflow routing, reply recommendations and source performance. The trial and credit details reflect February 2026; HubSpot moved Customer Agent to 50 credits per resolved conversation on 14 Apr 2026.",
+    "takeaways": [
+      "Pro or higher accounts that have not used Customer Agent can trial it for 28 days without spending credits (as of Feb 2026)",
+      "Connect channels to the help desk; it is required for the email channel and reply recommendations",
+      "Write agent guidelines (tone, phrases to use or avoid, when to admit uncertainty) and test drafts before go-live",
+      "Automated emails (out of office, no-reply, promos) are ignored automatically; add vendor and internal domains to the ignore list to save credits",
+      "Route by workflow: 'Assign to Customer Agent' for low-risk ticket types, humans for billing and escalations",
+      "Start with reply recommendations (human approves), then automate; review Performance > Sources to fix weak KB content"
+    ],
+    "timestamps": [
+      {
+        "t": "00:00",
+        "note": "Free 4-week trial on Pro+"
+      },
+      {
+        "t": "01:30",
+        "note": "Agent guidelines for tone"
+      },
+      {
+        "t": "03:00",
+        "note": "Channel settings and email testing"
+      },
+      {
+        "t": "04:30",
+        "note": "Ignore lists and working hours"
+      },
+      {
+        "t": "06:00",
+        "note": "Workflow routing and reply recommendations"
+      },
+      {
+        "t": "07:30",
+        "note": "Source links and source performance"
+      },
+      {
+        "t": "08:30",
+        "note": "Six-step rollout recommendation"
+      }
+    ],
+    "credibility": "Official HubSpot Academy video (Kyle, How to HubSpot series). Product claims are HubSpot's own.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "shC-N3SneHo",
+    "url": "https://www.youtube.com/watch?v=shC-N3SneHo",
+    "title": "HubSpot Customer Agent Tutorial: Train, Test, and Deploy an AI Support Agent",
+    "channel": "HubSpot Hacks",
+    "published": "2026-10-30",
+    "durationSeconds": 1047,
+    "views": 534,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "breeze-ai",
+      "service-tickets-helpdesk"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "HubSpot Hacks (Simple Strat, Diamond partner) builds a Customer Agent end to end in late 2026: content sources and resolved tickets, segments, actions, handoff rules, batch testing on closed tickets, deployment by channel and hours, email capture timing and reply recommendations. Recorded after the April 2026 pricing change, so its credit guidance (charged only when the agent resolves the issue) is current; strongest on batch testing before going live.",
+    "takeaways": [
+      "Service > Customer Agent; credits are used only when the agent resolves the issue itself, not when it hands off to a human",
+      "Feed it website pages, knowledge base articles and resolved tickets; more good content means better answers",
+      "Segments let it treat customer types differently; actions let it qualify leads, enroll contacts in workflows, update records or look up Shopify orders",
+      "Set handoff routing (owner or first available) and the message shown when nobody is available",
+      "Batch-test on past closed tickets and coach answers as looks good or looks bad before deploying",
+      "Capture the email before handing off so the conversation associates to a contact; start with reply recommendations as a low-risk training step"
+    ],
+    "timestamps": [
+      {
+        "t": "00:00",
+        "note": "Channels covered: chat, email, phone"
+      },
+      {
+        "t": "01:15",
+        "note": "Credit rule and where to find the agent"
+      },
+      {
+        "t": "02:30",
+        "note": "Content sources and resolved tickets"
+      },
+      {
+        "t": "03:45",
+        "note": "Identity and segments"
+      },
+      {
+        "t": "05:00",
+        "note": "Training sources and actions"
+      },
+      {
+        "t": "06:15",
+        "note": "Handoff and batch testing"
+      },
+      {
+        "t": "08:45",
+        "note": "Deploy to channels and hours"
+      },
+      {
+        "t": "10:00",
+        "note": "Email capture timing"
+      },
+      {
+        "t": "12:30",
+        "note": "Reply recommendations"
+      },
+      {
+        "t": "13:45",
+        "note": "Coaching and source selection"
+      }
+    ],
+    "credibility": "HubSpot Hacks by Simple Strat, HubSpot Diamond Solutions Partner (5.0 from 188 marketplace reviews).",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "2KRhZyP--TY",
+    "url": "https://www.youtube.com/watch?v=2KRhZyP--TY",
+    "title": "HubSpot Prospecting Agent: Build Pipeline with AI (6 min)",
+    "channel": "HubSpot Academy",
+    "published": "2026-06-22",
+    "durationSeconds": 396,
+    "views": 5729,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "breeze-ai",
+      "leads-and-prospecting"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Kyle (HubSpot Academy) demos the 2026 Prospecting Agent end to end: daily signal-prioritized company queue, recommended contacts with reasons, researched drafts, plays with five tabs (audience, selling context, outreach, guardrails, automation) and review vs autonomous sending. It shows review mode versus autonomous sending; as of June 2026 the agent lives in Sales Workspace and is shown from Starter.",
+    "takeaways": [
+      "The agent ranks monitored companies by signals (funding, hiring, launches, tech adoption, engagement) and says 'why now'",
+      "Contacts can come from the CRM or connected providers such as ZoomInfo and Apollo, each with a 'why this contact' note",
+      "Plays: Audience, Selling context (read from your website, editable), Outreach (adaptive or sequence mode with email, call and LinkedIn steps), Guardrails (sender, tone, language, CTA), Automation",
+      "Start every play in review mode; move only low-priority segments to autonomous sending",
+      "The agent stops outreach when a prospect replies, engages or books",
+      "As of June 2026 Prospecting Agent lives in Sales Workspace and is available from Starter"
+    ],
+    "timestamps": [
+      {
+        "t": "01:30",
+        "note": "Signal-prioritized daily queue"
+      },
+      {
+        "t": "03:00",
+        "note": "Plays: audience and selling context"
+      },
+      {
+        "t": "03:45",
+        "note": "Adaptive vs sequence mode, smart blocks"
+      },
+      {
+        "t": "04:30",
+        "note": "Guardrails and automation levels"
+      },
+      {
+        "t": "06:00",
+        "note": "Starter availability, lives in Sales Workspace"
+      }
+    ],
+    "credibility": "Official HubSpot Academy video (Kyle, How to HubSpot series). Product claims are HubSpot's own.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "sORSi-1UnjQ",
+    "url": "https://www.youtube.com/watch?v=sORSi-1UnjQ",
+    "title": "HubSpot's NEW Inbound Agent Is Here (Full Walkthrough)",
+    "channel": "Blend B2B - Growth Engineering Partner",
+    "published": "2026-12-01",
+    "durationSeconds": 1363,
+    "views": 376,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "breeze-ai",
+      "leads-and-prospecting"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Blend B2B walks through HubSpot's new Inbound Agent (beta, Dec 2026): how it differs from Customer Agent, setup with Breeze, up to 10 qualification branches called sales opportunities, booking links, handling of non-sales messages, CRM property capture, deployment targeting and a live demo. The best current source on the beta; its point that credits are charged only for qualified or partially qualified conversations matches the HubSpot KB.",
+    "takeaways": [
+      "Inbound Agent talks to new website visitors to qualify them and book meetings (Sales Hub); Customer Agent answers existing customers and resolves tickets (Service Hub); the two can hand off to each other",
+      "It is charged in credits only for qualified or partially qualified conversations (matches the HubSpot KB); the presenter says it is available on Sales Hub Starter, Pro and Enterprise",
+      "Define up to 10 sales opportunities (for example by region or service line), each with qualifying questions and a booking link for qualified visitors",
+      "Add an explicit rule for spam and non-sales messages, and exclude outdated pages or blogs from its sources",
+      "Make it obvious that visitors are talking to an AI agent in the name, avatar and welcome message",
+      "Decide whether personal email addresses are accepted and which CRM properties the agent sets, including an attribution property"
+    ],
+    "timestamps": [
+      {
+        "t": "00:00",
+        "note": "What Inbound Agent does"
+      },
+      {
+        "t": "03:00",
+        "note": "Tiers and credit model"
+      },
+      {
+        "t": "05:00",
+        "note": "Inbound Agent vs Customer Agent"
+      },
+      {
+        "t": "06:15",
+        "note": "Identity and AI disclosure"
+      },
+      {
+        "t": "07:30",
+        "note": "Set up with Breeze"
+      },
+      {
+        "t": "08:45",
+        "note": "Up to 10 sales opportunities"
+      },
+      {
+        "t": "12:30",
+        "note": "Booking links and routing"
+      },
+      {
+        "t": "13:45",
+        "note": "Non-sales inquiries"
+      },
+      {
+        "t": "15:00",
+        "note": "CRM properties and personal emails"
+      },
+      {
+        "t": "16:15",
+        "note": "Sources and deployment"
+      },
+      {
+        "t": "21:15",
+        "note": "Live demo"
+      }
+    ],
+    "credibility": "Blend (blendb2b.com), HubSpot partner agency serving 300+ businesses; partner tier not verified here.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "fR6mqnUc-Uc",
+    "url": "https://www.youtube.com/watch?v=fR6mqnUc-Uc",
+    "title": "HubSpot AI: Breeze, Agents, Agent Hub & What You Should Actually Use | Strategic HubSpot Tutorial",
+    "channel": "The Gist - HubSpot Strategists",
+    "published": "2026-08-24",
+    "durationSeconds": 544,
+    "views": 2864,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "breeze-ai"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "CJ Mauer (The Gist) answers subscriber AI questions: what Breeze Assistant, agents and Agent Hub are, where to start, how to cap credit spend, whether to trust AI-written emails, and whether agents pay off on Pro. Practical rollout advice: start with one narrow agent, cap monthly credits and keep overages off until you know the burn rate.",
+    "takeaways": [
+      "Breeze Assistant is the in-app helper; agents do ongoing tasks; Agent Hub lets you build custom agents and agentic workflows",
+      "Start with one narrow agent on a clear trigger (call recap, customer handoff, closed-lost analysis)",
+      "Set a monthly credit maximum and keep overages off until you know an agent's burn rate",
+      "Let AI draft, not send, until your company knowledge, ICP and tone are loaded and outputs are reviewed",
+      "Small Pro teams can get the biggest relative gain because testing and adoption are easier"
+    ],
+    "timestamps": [
+      {
+        "t": "00:00",
+        "note": "Breeze vs agents vs Agent Hub"
+      },
+      {
+        "t": "01:30",
+        "note": "Pick one simple agent first"
+      },
+      {
+        "t": "03:00",
+        "note": "Credit limits and overage settings"
+      },
+      {
+        "t": "04:30",
+        "note": "Trusting AI-written emails"
+      },
+      {
+        "t": "07:30",
+        "note": "Is it worth it on Pro"
+      }
+    ],
+    "credibility": "CJ Mauer, The Gist (Buffalo NY), HubSpot Platinum Solutions Partner per the HubSpot marketplace. Opinions are consultant views.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "8CUPXe-q7G4",
+    "url": "https://www.youtube.com/watch?v=8CUPXe-q7G4",
+    "title": "SmartTake: What's New in HubSpot - December 2026 | Inbound Agent, Headless HubSpot & More",
+    "channel": "Learn & Grow with SmartBug",
+    "published": "2026-12-10",
+    "durationSeconds": 1785,
+    "views": 62,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "breeze-ai",
+      "knowledge-base-surveys-portal",
+      "forecasting-and-sales-analytics"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "SmartBug Media's monthly update for December 2026 covers HubSpot's 'headless' strategy (MCP parity for new features), the Inbound Agent beta, new buyer intent signals (job changes, hiring spikes), agent users with audit logs, reusable metrics, AI knowledge base translation and Breeze-built reports. Useful for staying current, but these are a partner's readings of HubSpot announcements, so verify each item in the KB before relying on it.",
+    "takeaways": [
+      "HubSpot is pushing 'headless' use: new features are expected to ship with MCP access so work can be done from Claude, ChatGPT or Copilot (partner's reading of HubSpot's memo)",
+      "Inbound Agent (beta) qualifies website visitors and books meetings; credits are charged only for partially or fully qualified conversations, per SmartBug",
+      "Customer Agent is for resolving support; Inbound Agent is for pipeline, do not reuse Customer Agent as a sales bot",
+      "Job change signals need tracked companies in buyer intent plus associated contacts",
+      "Agent users give custom agents their own permission sets and audit logs; set AI governance before scaling agents",
+      "Knowledge base articles can be AI-translated (DeepL) for human review"
+    ],
+    "timestamps": [
+      {
+        "t": "06:00",
+        "note": "Headless HubSpot and MCP"
+      },
+      {
+        "t": "11:00",
+        "note": "Inbound Agent vs Customer Agent"
+      },
+      {
+        "t": "13:00",
+        "note": "Inbound Agent credit logic"
+      },
+      {
+        "t": "15:00",
+        "note": "Job change and hiring spike signals"
+      },
+      {
+        "t": "18:30",
+        "note": "Agent users and audit logs"
+      },
+      {
+        "t": "21:00",
+        "note": "Reusable metrics"
+      },
+      {
+        "t": "23:00",
+        "note": "AI knowledge base translation"
+      },
+      {
+        "t": "24:00",
+        "note": "Breeze-built custom reports (beta)"
+      }
+    ],
+    "credibility": "SmartBug Media, HubSpot Elite Solutions Partner (5.0 from 829 marketplace reviews). Monthly update show: partner reading of HubSpot announcements, verify each item in the KB.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "tviPV3qgHYo",
+    "url": "https://www.youtube.com/watch?v=tviPV3qgHYo",
+    "title": "Breeze Assistant: Run Your Full Sales Day in HubSpot",
+    "channel": "HubSpot Academy",
+    "published": "2026-06-18",
+    "durationSeconds": 359,
+    "views": 1053,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "breeze-ai",
+      "meetings-and-calling"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Kyle (HubSpot Academy) runs a rep's day with Breeze Assistant: cited meeting prep, remembered preferences, shared prompt library, and follow-up drafts inserted straight into the email composer, on desktop and mobile. Breeze Assistant is included in HubSpot subscriptions, which makes it the lowest-risk place for a sales team to start with AI.",
+    "takeaways": [
+      "Breeze Assistant is included in HubSpot subscriptions and opens from the top-right Assistant button",
+      "Meeting prep pulls contact history, emails, deal stage and open items, with clickable citations",
+      "It remembers output preferences (e.g. bullets under 50 words)",
+      "Managers can publish team prompts in a shared prompt library",
+      "Follow-up drafts use CRM data, prior threads and templates and insert into the composer pre-filled"
+    ],
+    "timestamps": [
+      {
+        "t": "00:45",
+        "note": "Where Breeze Assistant lives"
+      },
+      {
+        "t": "01:00",
+        "note": "Meeting prep with citations"
+      },
+      {
+        "t": "01:45",
+        "note": "Preferences and shared prompt library"
+      },
+      {
+        "t": "02:00",
+        "note": "Follow-up draft into composer"
+      }
+    ],
+    "credibility": "Official HubSpot Academy video (Kyle, How to HubSpot series). Product claims are HubSpot's own.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "BP6YCHjqonQ",
+    "url": "https://www.youtube.com/watch?v=BP6YCHjqonQ",
+    "title": "Data Enrichment and Buyer Intent: More context for better outcomes",
+    "channel": "HubSpot Academy",
+    "published": "2026-03-03",
+    "durationSeconds": 412,
+    "views": 703,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "breeze-ai",
+      "leads-and-prospecting"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Kyle (HubSpot Academy) covers 2026 data enrichment improvements: wider EU coverage, enrichment from limited data (e.g. only an email), more company news and intent signals, and controls to avoid overwriting managed data.",
+    "takeaways": [
+      "Enrich from the record's enrichment panel; it now works even with only an email or domain",
+      "Coverage improved for EU contacts (titles, company details, location)",
+      "Company records show news and intent signals (funding, hiring trends) to time outreach",
+      "HubSpot acknowledges fear of overwrites as the main adoption barrier and added transparency and control settings"
+    ],
+    "timestamps": [
+      {
+        "t": "00:45",
+        "note": "Expanded data sources"
+      },
+      {
+        "t": "01:30",
+        "note": "Enrich a contact, limited-data enrichment"
+      },
+      {
+        "t": "02:30",
+        "note": "Company news and intent signals"
+      },
+      {
+        "t": "03:00",
+        "note": "Overwrite controls"
+      }
+    ],
+    "credibility": "Official HubSpot Academy video (Kyle, How to HubSpot series). Product claims are HubSpot's own.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "9E1VgesaZ4c",
+    "url": "https://www.youtube.com/watch?v=9E1VgesaZ4c",
+    "title": "HubSpot's Spotlight with Yamini Rangan, Duncan Lennox & Jon Dick | UNBOUND 2026",
+    "channel": "HubSpot",
+    "published": "2026-09-21",
+    "durationSeconds": 5189,
+    "views": 3362,
+    "area": "sales-service-commerce-ai",
+    "topics": [
+      "breeze-ai",
+      "deal-pipeline-management",
+      "meetings-and-calling"
+    ],
+    "level": "advanced",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "HubSpot's main UNBOUND 2026 product keynote (Yamini Rangan, Duncan Lennox, Jon Dick) introduces the 'self-updating CRM' built on growth context and a context home, Agent Builder inside Breeze Assistant, mobile Notetaker with Deal Progression, Revenue Agent, ChatGPT ads integration and an AI growth bundle with OpenAI, plus customer panels on AI rollout. Best for HubSpot's direction and the customer panel on AI rollout (train agents like new hires); bundle and promo terms change, so check current offers.",
+    "takeaways": [
+      "HubSpot's 2026 pitch: a CRM that updates itself from calls, emails and meetings, controlled from a central 'context home'",
+      "Agent Builder: describe an agent in Breeze Assistant, review its plan, approve, then tag it like a teammate (example: closed-lost deal analysis agent)",
+      "Mobile Notetaker lets reps dictate notes after field visits; Deal Progression turns them into suggested CRM updates the rep approves",
+      "Customer panel: start Prospecting Agent with SDRs reviewing every email, expect early targeting mistakes, train agents like new hires, never take hands fully off the wheel",
+      "A customer reported meeting-booked rate rising from 11% to 43% after combining buyer intent, a custom engagement score and Prospecting Agent (customer claim)",
+      "AI growth bundle at launch: Starter plus Starter credits at reduced cost with a ChatGPT Business seat and a limited ad-spend match (promo, check current terms)"
+    ],
+    "timestamps": [
+      {
+        "t": "35:00",
+        "note": "Self-updating CRM, growth context, context home"
+      },
+      {
+        "t": "47:00",
+        "note": "Agent Builder in Breeze Assistant"
+      },
+      {
+        "t": "52:00",
+        "note": "Mobile Notetaker and Deal Progression"
+      },
+      {
+        "t": "56:00",
+        "note": "Revenue Agent, ChatGPT ads, AI growth bundle"
+      },
+      {
+        "t": "1:15:00",
+        "note": "Customer story: buyer intent + Prospecting Agent"
+      },
+      {
+        "t": "1:22:00",
+        "note": "Panel: human in the loop during AI transformation"
+      }
+    ],
+    "credibility": "Official HubSpot channel, product team speakers at UNBOUND 2026. Performance numbers are vendor claims. Long keynote read in keyword windows.",
+    "checked": "2026-12-28"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "hubspot-super-hub": {
+      "type": "stdio",
+      "command": "bash",
+      "args": [
+        "${PLUGIN_ROOT}/hshub",
+        "mcp"
+      ],
+      "env": {
+        "HSHUB_ENV_FILE": "${HSHUB_ENV_FILE}",
+        "XDG_CONFIG_HOME": "${XDG_CONFIG_HOME}"
+      }
+    },
+    "hubspot-remote": {
+      "type": "http",
+      "url": "https://mcp.hubspot.com/anthropic"
+    }
+  }
+}

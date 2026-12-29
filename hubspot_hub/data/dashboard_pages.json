@@ -1,0 +1,2257 @@
+{
+  "generated": "2026-12-28",
+  "hosts": {
+    "na1": "app.hubspot.com",
+    "na2": "app-na2.hubspot.com",
+    "na3": "app-na3.hubspot.com",
+    "eu1": "app-eu1.hubspot.com",
+    "ap1": "app-ap1.hubspot.com"
+  },
+  "host_notes": "Data center identifiers (official, reverse proxy doc): na1 US East, na2 US West, na3 Canada, eu1 European Union, ap1 Australia. The app host names follow the app-{id}.hubspot.com pattern; na1 uses app.hubspot.com (community: app-na1 redirects there). HubSpot does not list every app host on one official page, so treat na2, na3 and ap1 host names as community-confirmed. Best way to pick {host}: call the Account Information API (GET https://api.hubapi.com/account-info/v3/details); its uiDomain field is the host to use (HubSpot community answer), and a 2026 community answer says it also returns dataHostingLocation; check the API reference before relying on field names. In the browser, the host in the address bar after login is the account host. Finding {portal} (Hub ID): click the account name (top right); under Account you see the account name and Hub ID. While signed in, the Hub ID is also the number right after the tool segment in the URL, for example app.hubspot.com/contacts/{HubID}/... (official KB). Sandboxes and other accounts use the same URL structure with their own Hub ID. Universal links: KB articles link pages as https://app.hubspot.com/l/{path}. They open the page in the account you are logged into (multi-account users may be asked to pick one). The direct url in this file inserts the Hub ID after the first path segment of that path, which matches the Hub ID rule above, but HubSpot does not publish the direct forms. Whether /l/ links route correctly for eu1, na2, na3 or ap1 accounts is not documented; community reports show app.hubspot.com bouncing EU and NA3 users to the account picker, so on non-na1 accounts prefer the direct url on the right host and fall back to the menu path. Using the wrong host or Hub ID can land on myaccounts-beta, a login page, a blank page or a different account. Always confirm the Hub ID in the URL and the page heading after navigating.",
+  "object_type_ids": {
+    "contacts": "0-1",
+    "companies": "0-2",
+    "deals": "0-3",
+    "tickets": "0-5",
+    "products": "0-7",
+    "line_items": "0-8",
+    "quotes": "0-14",
+    "communications": "0-18",
+    "feedback_submissions": "0-19",
+    "tasks": "0-27",
+    "notes": "0-46",
+    "meetings": "0-47",
+    "calls": "0-48",
+    "emails": "0-49",
+    "invoices": "0-53",
+    "marketing_events": "0-54",
+    "subscriptions": "0-69",
+    "goals": "0-74",
+    "discounts": "0-84",
+    "fees": "0-85",
+    "taxes": "0-86",
+    "payments": "0-101",
+    "users": "0-115",
+    "postal_mail": "0-116",
+    "orders": "0-123",
+    "leads": "0-136",
+    "carts": "0-142",
+    "services": "0-162",
+    "courses": "0-410",
+    "listings": "0-420",
+    "appointments": "0-421",
+    "contracts": "0-721",
+    "projects": "0-970",
+    "custom_objects": "2-{n} (per account; read from the schemas API or the index URL)"
+  },
+  "object_type_id_notes": "All IDs except contracts come from the official object table at https://developers.hubspot.com/docs/api-reference/latest/crm/understanding-the-crm. contracts 0-721 appears only in KB links (Revenue > Contracts), not in that table, so treat it as unconfirmed for API calls. Subscriptions 0-69 are customer subscriptions (commerce), not email subscription types.",
+  "pages": [
+    {
+      "key": "home",
+      "title": "Global home (default home page)",
+      "url": "https://{host}/home-beta?portalId={portal}",
+      "universal_url": null,
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Sprocket icon (top left of the top bar)",
+      "skill": "hubspot-operator",
+      "docs_query": "home page default navigation",
+      "sources": [
+        "https://knowledge.hubspot.com/help-and-resources/a-guide-to-hubspots-navigation",
+        "https://community.hubspot.com/t/after-login-hubspot-ask-for-devolper-or-main-account/48719"
+      ],
+      "confidence": "community",
+      "notes": "Community (2021): app.hubspot.com/home-beta?portalId={HubID} opens the portal directly. An EU user had to use app-eu1.hubspot.com/home-beta?portalId=... because app.hubspot.com bounced to the account picker, so always use the right {host}. The home page shown differs per user."
+    },
+    {
+      "key": "account_picker",
+      "title": "All accounts (account picker)",
+      "url": "https://{host}/myaccounts-beta",
+      "universal_url": null,
+      "needs": [],
+      "menu_path": "Account name (top right) > under Account, hover the account name and Hub ID > All accounts",
+      "skill": "hubspot-browser",
+      "docs_query": "manage multiple hubspot accounts switch default account",
+      "sources": [
+        "https://knowledge.hubspot.com/account-management/manage-multiple-hubspot-accounts",
+        "https://community.hubspot.com/t/hubspot-connector-for-claude-account-picker-shows-no-accounts-match-that-search-na3-account/160415"
+      ],
+      "confidence": "community",
+      "notes": "Menu path is documented (pin accounts, Set as default, click an account to open it). The myaccounts-beta URL is community: it lists only accounts on that host (2026 thread: app.hubspot.com/myaccounts-beta was empty for an NA3 user while app-na3.hubspot.com/myaccounts-beta listed the account). Your email must already be a user in an account to switch to it."
+    },
+    {
+      "key": "settings",
+      "title": "Settings home (gear icon, Profile & Preferences)",
+      "url": "https://{host}/settings/{portal}/user-preferences/profile",
+      "universal_url": "https://app.hubspot.com/l/settings/user-preferences/profile",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Settings (gear icon) in the top navigation bar",
+      "skill": "hubspot-admin",
+      "docs_query": "settings profile preferences",
+      "sources": [
+        "https://knowledge.hubspot.com/help-and-resources/a-guide-to-hubspots-navigation",
+        "https://knowledge.hubspot.com/properties/create-and-edit-properties"
+      ],
+      "confidence": "documented",
+      "notes": "Every KB settings article starts with this link, then names a left sidebar item. Sidebar items named in 2025-2026 KB: General (Email tab), Users & Teams, Account Defaults, Account Management (Audit Log, Sandboxes), Privacy & Consent, Integrations (Connected Apps), Tracking & Analytics, Data Management (Objects, Properties, Import & Export, Data Enrichment), Marketing (Email, Social, Ads), Content (Domains & URLs, Blog), Calling, Approvals."
+    },
+    {
+      "key": "product_updates",
+      "title": "Product Updates (betas)",
+      "url": "https://{host}/product-updates/{portal}",
+      "universal_url": "https://app.hubspot.com/l/product-updates/",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Account name (top right) > Product Updates",
+      "skill": "hubspot-operator",
+      "docs_query": "product updates beta opt in rollout",
+      "sources": [
+        "https://knowledge.hubspot.com/help-and-resources/a-guide-to-hubspots-navigation",
+        "https://knowledge.hubspot.com/ai/set-up-hubspot-work"
+      ],
+      "confidence": "documented",
+      "notes": "KB links single betas as /l/product-updates/?rollout={rolloutId} (rollout 320920 is the HubSpot Work public beta). Super Admins opt in. An account in a beta may not match KB screenshots or menu paths."
+    },
+    {
+      "key": "account_billing",
+      "title": "Account & Billing",
+      "url": "https://{host}/account-and-billing/{portal}",
+      "universal_url": "https://app.hubspot.com/l/account-and-billing",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Account name (top right) > Account & Billing",
+      "skill": "hubspot-admin",
+      "docs_query": "account and billing payment methods transactions",
+      "sources": [
+        "https://knowledge.hubspot.com/account/how-can-i-update-my-company-and-billing-info",
+        "https://knowledge.hubspot.com/account/how-can-i-pay-my-invoice-with-my-credit-card",
+        "https://community.hubspot.com/t/checking-hosting-location-for-free-account/91986"
+      ],
+      "confidence": "documented",
+      "notes": "Tabs include Payment Methods, Transactions (HubSpot invoices and orders) and Company Info. Paying HubSpot invoices needs a billing admin. Community (2023, citing the KB) says the data hosting location is shown here, bottom left, under current subscriptions."
+    },
+    {
+      "key": "hubspot_work",
+      "title": "HubSpot Work (Work Management)",
+      "url": "https://{host}/work/{portal}",
+      "universal_url": "https://app.hubspot.com/l/work",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "More > Work Management (or Work Management directly)",
+      "skill": "hubspot-operator",
+      "docs_query": "hubspot work workspace projects",
+      "sources": [
+        "https://knowledge.hubspot.com/ai/set-up-hubspot-work"
+      ],
+      "confidence": "documented",
+      "notes": "Public beta in late 2026: a Super Admin must enroll (rollout 320920). Needs an assigned Core, Sales or Service seat; some features use HubSpot Credits. Work projects are not the CRM projects object (0-970) and not Breeze Assistant projects."
+    },
+    {
+      "key": "contacts",
+      "title": "Contacts index",
+      "url": "https://{host}/contacts/{portal}/objects/0-1/views/all/list",
+      "universal_url": "https://app.hubspot.com/l/contacts/objects/0-1",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "CRM > Contacts",
+      "skill": "hubspot-crm",
+      "docs_query": "contacts index view filter records",
+      "sources": [
+        "https://knowledge.hubspot.com/records/view-and-filter-records",
+        "https://knowledge.hubspot.com/records/work-with-records",
+        "https://community.hubspot.com/t/what-is-the-domain-and-url-path-for-sandbox-accounts/85782"
+      ],
+      "confidence": "documented",
+      "notes": "The universal link opens the default view; the direct url opens the All contacts table (HubSpot staff shows this exact path in a 2023 community answer). Import sits at the top right of every object index page."
+    },
+    {
+      "key": "contact_record",
+      "title": "Contact record",
+      "url": "https://{host}/contacts/{portal}/record/0-1/{id}",
+      "universal_url": null,
+      "needs": [
+        "portal",
+        "id"
+      ],
+      "menu_path": "CRM > Contacts > click the contact name",
+      "skill": "hubspot-crm",
+      "docs_query": "contact record page layout",
+      "sources": [
+        "https://knowledge.hubspot.com/records/work-with-records",
+        "https://community.hubspot.com/t/after-login-hubspot-ask-for-devolper-or-main-account/48719"
+      ],
+      "confidence": "inferred",
+      "notes": "No official page shows the record path. {id} is the Record ID (hs_object_id). The older form /contacts/{portal}/contact/{id} appears in community posts and usually redirects. Confirm the record name in the left panel."
+    },
+    {
+      "key": "companies",
+      "title": "Companies index",
+      "url": "https://{host}/contacts/{portal}/objects/0-2/views/all/list",
+      "universal_url": "https://app.hubspot.com/l/contacts/objects/0-2",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "CRM > Companies",
+      "skill": "hubspot-crm",
+      "docs_query": "companies index view filter",
+      "sources": [
+        "https://knowledge.hubspot.com/records/view-and-filter-records"
+      ],
+      "confidence": "documented",
+      "notes": "Target accounts have their own page under Sales."
+    },
+    {
+      "key": "company_record",
+      "title": "Company record",
+      "url": "https://{host}/contacts/{portal}/record/0-2/{id}",
+      "universal_url": null,
+      "needs": [
+        "portal",
+        "id"
+      ],
+      "menu_path": "CRM > Companies > click the company name",
+      "skill": "hubspot-crm",
+      "docs_query": "company record page",
+      "sources": [
+        "https://knowledge.hubspot.com/records/work-with-records"
+      ],
+      "confidence": "inferred",
+      "notes": "Record path inferred from the index path family; verify the heading."
+    },
+    {
+      "key": "deals",
+      "title": "Deals index (table)",
+      "url": "https://{host}/contacts/{portal}/objects/0-3/views/all/list",
+      "universal_url": "https://app.hubspot.com/l/contacts/objects/0-3",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "CRM > Deals",
+      "skill": "hubspot-crm",
+      "docs_query": "deals index pipeline view",
+      "sources": [
+        "https://knowledge.hubspot.com/records/view-and-filter-records"
+      ],
+      "confidence": "documented",
+      "notes": "Choose the pipeline in the dropdown above the view; filters and exports apply to the selected pipeline."
+    },
+    {
+      "key": "deals_board",
+      "title": "Deals board view",
+      "url": "https://{host}/contacts/{portal}/objects/0-3/views/all/board",
+      "universal_url": "https://app.hubspot.com/l/contacts/objects/0-3/views/all/board",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "CRM > Deals > board view icon",
+      "skill": "hubspot-sales",
+      "docs_query": "board view deals pipeline cards",
+      "sources": [
+        "https://knowledge.hubspot.com/records/use-the-updated-board-view",
+        "https://knowledge.hubspot.com/ai/use-breeze-assistant"
+      ],
+      "confidence": "documented",
+      "notes": "KB links this exact board path (with ?openBreezeAssistant=true). Board view exists only for objects with pipelines. Pipeline rules can block skipping stages or moving records backwards."
+    },
+    {
+      "key": "deal_record",
+      "title": "Deal record",
+      "url": "https://{host}/contacts/{portal}/record/0-3/{id}",
+      "universal_url": null,
+      "needs": [
+        "portal",
+        "id"
+      ],
+      "menu_path": "CRM > Deals > click the deal name",
+      "skill": "hubspot-sales",
+      "docs_query": "deal record page",
+      "sources": [
+        "https://knowledge.hubspot.com/records/work-with-records"
+      ],
+      "confidence": "inferred",
+      "notes": "Record path inferred; verify the heading. From board view, clicking a card may open a preview panel instead of the full record."
+    },
+    {
+      "key": "tickets",
+      "title": "Tickets index",
+      "url": "https://{host}/contacts/{portal}/objects/0-5/views/all/list",
+      "universal_url": "https://app.hubspot.com/l/contacts/objects/0-5/views/all/list",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "CRM > Tickets",
+      "skill": "hubspot-service",
+      "docs_query": "tickets index view",
+      "sources": [
+        "https://knowledge.hubspot.com/records/view-and-filter-records"
+      ],
+      "confidence": "documented",
+      "notes": "Support agents usually work tickets in Service > Help Desk; this is the CRM table."
+    },
+    {
+      "key": "ticket_record",
+      "title": "Ticket record",
+      "url": "https://{host}/contacts/{portal}/record/0-5/{id}",
+      "universal_url": null,
+      "needs": [
+        "portal",
+        "id"
+      ],
+      "menu_path": "CRM > Tickets > click the ticket name",
+      "skill": "hubspot-service",
+      "docs_query": "ticket record page",
+      "sources": [
+        "https://knowledge.hubspot.com/records/work-with-records"
+      ],
+      "confidence": "inferred",
+      "notes": "Record path inferred; tickets can also open inside the help desk workspace."
+    },
+    {
+      "key": "leads",
+      "title": "Leads index",
+      "url": "https://{host}/contacts/{portal}/objects/0-136/views/all/list",
+      "universal_url": "https://app.hubspot.com/l/contacts/objects/0-136",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "CRM > Leads",
+      "skill": "hubspot-sales",
+      "docs_query": "leads index create leads",
+      "sources": [
+        "https://knowledge.hubspot.com/records/create-leads",
+        "https://knowledge.hubspot.com/records/understand-objects"
+      ],
+      "confidence": "documented",
+      "notes": "Creating leads from the contacts index needs an assigned Sales seat. Managing lead pipelines needs Professional or Enterprise. Leads are also worked from Sales > Sales Workspace."
+    },
+    {
+      "key": "object_index",
+      "title": "Any object index (generic)",
+      "url": "https://{host}/contacts/{portal}/objects/{objectTypeId}/views/all/list",
+      "universal_url": "https://app.hubspot.com/l/contacts/objects/{objectTypeId}",
+      "needs": [
+        "portal",
+        "objectTypeId"
+      ],
+      "menu_path": "CRM > (object name); commerce objects sit under Revenue",
+      "skill": "hubspot-browser",
+      "docs_query": "object index page saved views",
+      "sources": [
+        "https://knowledge.hubspot.com/records/view-and-filter-records",
+        "https://developers.hubspot.com/docs/api-reference/latest/crm/understanding-the-crm"
+      ],
+      "confidence": "documented",
+      "notes": "Fill {objectTypeId} from object_type_ids. KB links show this pattern for 0-1, 0-2, 0-3, 0-5, 0-7, 0-14, 0-48, 0-53, 0-54, 0-69, 0-101, 0-123, 0-136, 0-162, 0-410, 0-420, 0-421, 0-721 and 0-970. Some objects (appointments, courses, listings, services, projects) appear only after a Super Admin activates them in the data model."
+    },
+    {
+      "key": "object_record",
+      "title": "Any record page (generic)",
+      "url": "https://{host}/contacts/{portal}/record/{objectTypeId}/{id}",
+      "universal_url": null,
+      "needs": [
+        "portal",
+        "objectTypeId",
+        "id"
+      ],
+      "menu_path": "Open the object index, then click the record name",
+      "skill": "hubspot-browser",
+      "docs_query": "record page view edit record",
+      "sources": [
+        "https://knowledge.hubspot.com/records/work-with-records"
+      ],
+      "confidence": "inferred",
+      "notes": "Inferred. Record IDs are unique only within one object, so always pair {id} with the right {objectTypeId}. Hovering a row and clicking Preview opens a side panel, not the full record."
+    },
+    {
+      "key": "record_embed",
+      "title": "Embedded record view (timeline, workflows, sequences, properties, meetings)",
+      "url": "https://{host}/embed/{portal}/{objectTypeId}/{id}/timeline",
+      "universal_url": null,
+      "needs": [
+        "portal",
+        "objectTypeId",
+        "id"
+      ],
+      "menu_path": "No menu; built URL",
+      "skill": "hubspot-api",
+      "docs_query": "crm embed record timeline",
+      "sources": [
+        "https://developers.hubspot.com/docs/api-reference/latest/crm/embed"
+      ],
+      "confidence": "documented",
+      "notes": "Official format app.hubspot.com/embed/{hubId}/{objectType}/{recordId}/{view}; swap timeline for workflows, sequences, properties or meetings. Contacts, companies, deals and tickets only. The user must be logged in. The doc only shows the app.hubspot.com host."
+    },
+    {
+      "key": "custom_object_index",
+      "title": "Custom object index",
+      "url": "https://{host}/contacts/{portal}/objects/{objectTypeId}/views/all/list",
+      "universal_url": null,
+      "needs": [
+        "portal",
+        "objectTypeId"
+      ],
+      "menu_path": "CRM > (custom object name)",
+      "skill": "hubspot-crm",
+      "docs_query": "custom objects index schema",
+      "sources": [
+        "https://developers.hubspot.com/docs/api-reference/latest/crm/understanding-the-crm",
+        "https://knowledge.hubspot.com/object-settings/create-custom-objects"
+      ],
+      "confidence": "inferred",
+      "notes": "Custom objects use objectTypeId 2-{number} (Enterprise). Read it from the schemas API or from the index page URL. The path is inferred from the standard object pattern."
+    },
+    {
+      "key": "appointments",
+      "title": "Appointments index",
+      "url": "https://{host}/contacts/{portal}/objects/0-421/views/all/list",
+      "universal_url": "https://app.hubspot.com/l/contacts/objects/0-421/views/all/list",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "CRM > Appointments",
+      "skill": "hubspot-crm",
+      "docs_query": "appointments object index",
+      "sources": [
+        "https://knowledge.hubspot.com/records/view-and-filter-records",
+        "https://knowledge.hubspot.com/records/understand-objects"
+      ],
+      "confidence": "documented",
+      "notes": "Shows only after a Super Admin activates the object in the data model."
+    },
+    {
+      "key": "courses",
+      "title": "Courses index",
+      "url": "https://{host}/contacts/{portal}/objects/0-410/views/all/list",
+      "universal_url": "https://app.hubspot.com/l/contacts/objects/0-410",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "CRM > Courses",
+      "skill": "hubspot-crm",
+      "docs_query": "courses object index",
+      "sources": [
+        "https://knowledge.hubspot.com/records/view-and-filter-records"
+      ],
+      "confidence": "documented",
+      "notes": "Activate in the data model first."
+    },
+    {
+      "key": "listings",
+      "title": "Listings index",
+      "url": "https://{host}/contacts/{portal}/objects/0-420/views/all/list",
+      "universal_url": "https://app.hubspot.com/l/contacts/objects/0-420/views/all",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "CRM > Listings",
+      "skill": "hubspot-crm",
+      "docs_query": "listings object index",
+      "sources": [
+        "https://knowledge.hubspot.com/records/view-and-filter-records"
+      ],
+      "confidence": "documented",
+      "notes": "Activate in the data model first."
+    },
+    {
+      "key": "services",
+      "title": "Services index",
+      "url": "https://{host}/contacts/{portal}/objects/0-162/views/all/list",
+      "universal_url": "https://app.hubspot.com/l/contacts/objects/0-162/views/all/list",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "CRM > Services",
+      "skill": "hubspot-crm",
+      "docs_query": "services object index",
+      "sources": [
+        "https://knowledge.hubspot.com/records/view-and-filter-records"
+      ],
+      "confidence": "documented",
+      "notes": "Activate in the data model first."
+    },
+    {
+      "key": "projects",
+      "title": "Projects index (CRM object)",
+      "url": "https://{host}/contacts/{portal}/objects/0-970/views/all/list",
+      "universal_url": "https://app.hubspot.com/l/contacts/objects/0-970/views/all",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "CRM > Projects",
+      "skill": "hubspot-crm",
+      "docs_query": "projects object gantt view",
+      "sources": [
+        "https://knowledge.hubspot.com/records/view-and-filter-records",
+        "https://knowledge.hubspot.com/records/understand-and-use-projects-object"
+      ],
+      "confidence": "documented",
+      "notes": "Activate in the data model first. Has a gantt index view. Not the same as HubSpot Work projects or the onboarding Projects checklist in the account menu."
+    },
+    {
+      "key": "calls",
+      "title": "Calls index",
+      "url": "https://{host}/contacts/{portal}/objects/0-48/views/all/list",
+      "universal_url": "https://app.hubspot.com/l/contacts/objects/0-48",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "CRM > Calls",
+      "skill": "hubspot-sales",
+      "docs_query": "call index recordings",
+      "sources": [
+        "https://knowledge.hubspot.com/records/view-and-filter-records",
+        "https://knowledge.hubspot.com/calling/review-calls-in-the-call-index"
+      ],
+      "confidence": "documented",
+      "notes": "Calls are placed from the calling icon in the top bar or from a record."
+    },
+    {
+      "key": "marketing_events",
+      "title": "Marketing events index",
+      "url": "https://{host}/contacts/{portal}/objects/0-54/views/all",
+      "universal_url": "https://app.hubspot.com/l/contacts/objects/0-54/views/all",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Marketing > Events",
+      "skill": "hubspot-marketing",
+      "docs_query": "marketing events index",
+      "sources": [
+        "https://knowledge.hubspot.com/help-and-resources/a-guide-to-hubspots-navigation",
+        "https://knowledge.hubspot.com/integrations/use-marketing-events"
+      ],
+      "confidence": "documented",
+      "notes": "Marketing events can also be created inside Marketing Studio campaigns."
+    },
+    {
+      "key": "products",
+      "title": "Products library",
+      "url": "https://{host}/contacts/{portal}/objects/0-7/views/all",
+      "universal_url": "https://app.hubspot.com/l/contacts/objects/0-7/views/all",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "CRM > Products",
+      "skill": "hubspot-commerce",
+      "docs_query": "products library create product",
+      "sources": [
+        "https://knowledge.hubspot.com/products/create-and-manage-products"
+      ],
+      "confidence": "documented",
+      "notes": "Products become line items (0-8) when added to deals, quotes or invoices."
+    },
+    {
+      "key": "orders",
+      "title": "Orders index",
+      "url": "https://{host}/contacts/{portal}/objects/0-123/views/all/list",
+      "universal_url": "https://app.hubspot.com/l/contacts/objects/0-123",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "CRM > Orders",
+      "skill": "hubspot-commerce",
+      "docs_query": "orders create manage",
+      "sources": [
+        "https://knowledge.hubspot.com/products/create-and-manage-orders",
+        "https://knowledge.hubspot.com/help-and-resources/a-guide-to-hubspots-navigation"
+      ],
+      "confidence": "documented",
+      "notes": "Order pipelines live in Data Management > Data Model > Manage > Orders > All pipelines."
+    },
+    {
+      "key": "carts",
+      "title": "Carts index",
+      "url": "https://{host}/contacts/{portal}/objects/0-142/views/all/list",
+      "universal_url": null,
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "No menu item found in KB; open via the object index pattern",
+      "skill": "hubspot-commerce",
+      "docs_query": "carts object",
+      "sources": [
+        "https://developers.hubspot.com/docs/api-reference/latest/crm/understanding-the-crm",
+        "https://knowledge.hubspot.com/records/understand-objects"
+      ],
+      "confidence": "inferred",
+      "notes": "0-142 is in the official object table and KB lists an index page for carts, but no KB link or menu path was found. Usually filled by ecommerce integrations."
+    },
+    {
+      "key": "quotes",
+      "title": "Quotes index",
+      "url": "https://{host}/contacts/{portal}/objects/0-14",
+      "universal_url": "https://app.hubspot.com/l/contacts/objects/0-14",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Revenue > Quotes",
+      "skill": "hubspot-commerce",
+      "docs_query": "create and send quotes",
+      "sources": [
+        "https://knowledge.hubspot.com/quotes/create-and-send-quotes",
+        "https://knowledge.hubspot.com/quotes/manage-quotes"
+      ],
+      "confidence": "documented",
+      "notes": "Quotes can also be created from a deal record. Hover a quote and click Preview to act on it. Legacy quotes and the newer quotes differ; check which the account uses."
+    },
+    {
+      "key": "invoices",
+      "title": "Invoices index",
+      "url": "https://{host}/contacts/{portal}/objects/0-53",
+      "universal_url": "https://app.hubspot.com/l/contacts/objects/0-53",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Revenue > Invoices",
+      "skill": "hubspot-commerce",
+      "docs_query": "create invoices manage invoices",
+      "sources": [
+        "https://knowledge.hubspot.com/invoices/create-invoices",
+        "https://knowledge.hubspot.com/invoices/manage-invoices"
+      ],
+      "confidence": "documented",
+      "notes": "Statuses: Draft, Open, Paid and others. Saving an edit to an open invoice cancels a checkout in progress. View invoice reports is at the upper right."
+    },
+    {
+      "key": "payments",
+      "title": "Payments index",
+      "url": "https://{host}/contacts/{portal}/objects/0-101",
+      "universal_url": "https://app.hubspot.com/l/contacts/objects/0-101",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Revenue > Payments",
+      "skill": "hubspot-commerce",
+      "docs_query": "collect payments payments index",
+      "sources": [
+        "https://knowledge.hubspot.com/payments/collect-payments",
+        "https://knowledge.hubspot.com/payment-processing/set-up-payments"
+      ],
+      "confidence": "documented",
+      "notes": "Needs a payment processing option, taxes and fees set up first (see the payments setup article)."
+    },
+    {
+      "key": "subscriptions",
+      "title": "Subscriptions index (customer recurring billing)",
+      "url": "https://{host}/contacts/{portal}/objects/0-69/views/all/list",
+      "universal_url": "https://app.hubspot.com/l/contacts/objects/0-69/views/all/list",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Revenue > Subscriptions",
+      "skill": "hubspot-commerce",
+      "docs_query": "create subscriptions manage subscriptions",
+      "sources": [
+        "https://knowledge.hubspot.com/subscriptions/create-subscriptions",
+        "https://knowledge.hubspot.com/subscriptions/manage-subscriptions"
+      ],
+      "confidence": "documented",
+      "notes": "These are your customers subscriptions (object 0-69), not your own HubSpot plan (that is Account & Billing)."
+    },
+    {
+      "key": "contracts",
+      "title": "Contracts index",
+      "url": "https://{host}/contacts/{portal}/objects/0-721",
+      "universal_url": "https://app.hubspot.com/l/contacts/objects/0-721",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Revenue > Contracts",
+      "skill": "hubspot-commerce",
+      "docs_query": "view and manage contracts",
+      "sources": [
+        "https://knowledge.hubspot.com/contracts/view-and-manage-contracts",
+        "https://knowledge.hubspot.com/get-started/choose-how-to-accept-payments-from-your-buyers"
+      ],
+      "confidence": "documented",
+      "notes": "Needs a Revenue Hub subscription unless the account is in the Direct Create, Edit, and Renew HubSpot Contracts beta. 0-721 appears only in KB links, not in the developer object table; treat the ID as unconfirmed for the API."
+    },
+    {
+      "key": "payment_links",
+      "title": "Payment links",
+      "url": "https://{host}/payment-links/{portal}",
+      "universal_url": "https://app.hubspot.com/l/payment-links",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Revenue > Payment Links",
+      "skill": "hubspot-commerce",
+      "docs_query": "create payment links",
+      "sources": [
+        "https://knowledge.hubspot.com/payment-links/create-and-share-a-products-payment-link"
+      ],
+      "confidence": "documented",
+      "notes": "Payment links let buyers pay without a quote or invoice."
+    },
+    {
+      "key": "segments",
+      "title": "Segments (lists) index",
+      "url": "https://{host}/contacts/{portal}/objectLists",
+      "universal_url": "https://app.hubspot.com/l/contacts/objectLists",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "CRM > Segments",
+      "skill": "hubspot-crm",
+      "docs_query": "create segments active static lists",
+      "sources": [
+        "https://knowledge.hubspot.com/segments/create-active-or-static-lists",
+        "https://knowledge.hubspot.com/segments/edit-or-delete-lists"
+      ],
+      "confidence": "documented",
+      "notes": "Lists were renamed Segments. Create segment > Manually or with Breeze Assistant, then pick the object."
+    },
+    {
+      "key": "segment_detail",
+      "title": "Segment (list) details",
+      "url": "https://{host}/contacts/{portal}/objectLists/{id}",
+      "universal_url": null,
+      "needs": [
+        "portal",
+        "id"
+      ],
+      "menu_path": "CRM > Segments > click the segment name",
+      "skill": "hubspot-crm",
+      "docs_query": "segment details filters members",
+      "sources": [
+        "https://knowledge.hubspot.com/segments/analyze-individual-segment-performance"
+      ],
+      "confidence": "inferred",
+      "notes": "Inferred from the index path. {id} should be the segment ID used by the v3 Lists API; older legacy list IDs differ, so do not mix them."
+    },
+    {
+      "key": "inbox",
+      "title": "Conversations inbox",
+      "url": "https://{host}/live-messages/{portal}",
+      "universal_url": "https://app.hubspot.com/l/live-messages",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "CRM > Inbox",
+      "skill": "hubspot-service",
+      "docs_query": "conversations inbox",
+      "sources": [
+        "https://knowledge.hubspot.com/inbox/use-the-conversations-inbox",
+        "https://knowledge.hubspot.com/help-and-resources/a-guide-to-hubspots-navigation"
+      ],
+      "confidence": "documented",
+      "notes": "Switch inboxes from the dropdown at the top left. Help desk is a separate workspace under Service."
+    },
+    {
+      "key": "tasks",
+      "title": "Tasks",
+      "url": "https://{host}/tasks/{portal}",
+      "universal_url": "https://app.hubspot.com/l/tasks",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "CRM > Tasks",
+      "skill": "hubspot-sales",
+      "docs_query": "create tasks queues",
+      "sources": [
+        "https://knowledge.hubspot.com/tasks/create-tasks",
+        "https://knowledge.hubspot.com/help-and-resources/a-guide-to-hubspots-navigation"
+      ],
+      "confidence": "documented",
+      "notes": "Recurring tasks need an assigned Core, Sales or Service seat."
+    },
+    {
+      "key": "playbooks",
+      "title": "Playbooks",
+      "url": "https://{host}/playbooks/{portal}",
+      "universal_url": "https://app.hubspot.com/l/playbooks",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "CRM > Playbooks",
+      "skill": "hubspot-sales",
+      "docs_query": "use playbooks",
+      "sources": [
+        "https://knowledge.hubspot.com/playbooks/use-playbooks",
+        "https://knowledge.hubspot.com/help-and-resources/a-guide-to-hubspots-navigation"
+      ],
+      "confidence": "documented",
+      "notes": "The number of playbooks depends on the subscription."
+    },
+    {
+      "key": "message_templates",
+      "title": "Message templates (one-to-one email templates)",
+      "url": "https://{host}/templates/{portal}",
+      "universal_url": "https://app.hubspot.com/l/templates/",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "CRM > Message Templates (older articles: Templates)",
+      "skill": "hubspot-sales",
+      "docs_query": "sales email templates",
+      "sources": [
+        "https://knowledge.hubspot.com/templates/create-and-send-templates"
+      ],
+      "confidence": "documented",
+      "notes": "Marketing email templates are separate (Marketing > Email)."
+    },
+    {
+      "key": "snippets",
+      "title": "Snippets",
+      "url": "https://{host}/snippets/{portal}",
+      "universal_url": "https://app.hubspot.com/l/snippets",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "CRM > Snippets",
+      "skill": "hubspot-sales",
+      "docs_query": "snippets reusable text",
+      "sources": [
+        "https://knowledge.hubspot.com/conversations/use-snippets"
+      ],
+      "confidence": "documented",
+      "notes": "Short reusable text blocks for emails, chat and notes."
+    },
+    {
+      "key": "data_model",
+      "title": "Data model (objects, pipelines, associations, limits)",
+      "url": "https://{host}/data-model-intro/{portal}",
+      "universal_url": "https://app.hubspot.com/l/data-model-intro",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Data Management > Data Model",
+      "skill": "hubspot-crm",
+      "docs_query": "manage your data model",
+      "sources": [
+        "https://knowledge.hubspot.com/object-settings/set-up-and-customize-pipelines",
+        "https://knowledge.hubspot.com/data-management/manage-your-data-model"
+      ],
+      "confidence": "documented",
+      "notes": "Tabs seen in KB: Manage (pick an object to reach its pipelines and settings) and Limits (pipeline and definition limits). Optional objects such as projects are activated here."
+    },
+    {
+      "key": "pipelines_deals",
+      "title": "Deal pipelines and stages",
+      "url": "https://{host}/data-model-intro/{portal}",
+      "universal_url": "https://app.hubspot.com/l/data-model-intro",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Data Management > Data Model > Manage tab > Deals > Pipelines section > All pipelines",
+      "skill": "hubspot-crm",
+      "docs_query": "deal pipelines stages probability",
+      "sources": [
+        "https://knowledge.hubspot.com/object-settings/set-up-and-customize-pipelines",
+        "https://knowledge.hubspot.com/object-settings/set-up-pipeline-rules"
+      ],
+      "confidence": "documented",
+      "notes": "The url opens the data model; no direct pipeline editor URL is documented. In a pipeline: Actions (Rename, Manage access, Clone, Delete), Automate, Rules, Customize board and card view. Click Save (bottom left) after editing stages. Older KB used Settings > Objects > Deals > Pipelines."
+    },
+    {
+      "key": "pipelines_tickets",
+      "title": "Ticket pipelines and statuses",
+      "url": "https://{host}/data-model-intro/{portal}",
+      "universal_url": "https://app.hubspot.com/l/data-model-intro",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Data Management > Data Model > Manage tab > Tickets > Pipelines section > All pipelines",
+      "skill": "hubspot-service",
+      "docs_query": "ticket pipelines statuses",
+      "sources": [
+        "https://knowledge.hubspot.com/object-settings/set-up-and-customize-pipelines"
+      ],
+      "confidence": "documented",
+      "notes": "Same flow as deal pipelines. Custom pipeline limits: 0 free, 15 Starter, 100 Professional, 350 Enterprise (shared across objects)."
+    },
+    {
+      "key": "pipelines_other",
+      "title": "Pipelines for other objects (leads, orders, projects, services, appointments, courses, listings, tasks, users, custom objects)",
+      "url": "https://{host}/data-model-intro/{portal}",
+      "universal_url": "https://app.hubspot.com/l/data-model-intro",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Data Management > Data Model > Manage tab > (object) > Pipelines section > All pipelines",
+      "skill": "hubspot-crm",
+      "docs_query": "object pipelines leads orders custom objects",
+      "sources": [
+        "https://knowledge.hubspot.com/object-settings/set-up-and-customize-pipelines"
+      ],
+      "confidence": "documented",
+      "notes": "Lead pipelines need Professional or Enterprise; custom object pipelines need Enterprise. Tasks have one default pipeline only."
+    },
+    {
+      "key": "properties",
+      "title": "Properties (per object)",
+      "url": "https://{host}/property-settings/{portal}/properties?type={objectTypeId}",
+      "universal_url": null,
+      "needs": [
+        "portal",
+        "objectTypeId"
+      ],
+      "menu_path": "Settings (gear) > Properties (Data Management) > Select an object dropdown",
+      "skill": "hubspot-crm",
+      "docs_query": "create and edit properties",
+      "sources": [
+        "https://knowledge.hubspot.com/properties/create-and-edit-properties",
+        "https://community.hubspot.com/t/list-of-all-available-company-properties-in-api/44043"
+      ],
+      "confidence": "community",
+      "notes": "Menu documented; URL from a 2021 community post (may be stale). Create property opens a right panel; Edit more options opens the full editor; click Create or Save. Needs Edit property settings permission."
+    },
+    {
+      "key": "record_customization",
+      "title": "Record page customization (per object)",
+      "url": "https://{host}/settings/{portal}/objects/{objectTypeId}",
+      "universal_url": null,
+      "needs": [
+        "portal",
+        "objectTypeId"
+      ],
+      "menu_path": "Settings (gear) > Data Management > Objects > Select an object > Record Customization tab",
+      "skill": "hubspot-crm",
+      "docs_query": "customize records layout",
+      "sources": [
+        "https://knowledge.hubspot.com/object-settings/customize-records"
+      ],
+      "confidence": "inferred",
+      "notes": "URL inferred (no official page shows it). If the page heading does not match, open Settings (gear) and follow menu_path."
+    },
+    {
+      "key": "imports",
+      "title": "Imports (Data Integration)",
+      "url": "https://{host}/import/{portal}",
+      "universal_url": "https://app.hubspot.com/l/import",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Data Management > Data Integration > Import data (or Import button on any object index page)",
+      "skill": "hubspot-migration",
+      "docs_query": "import records objects file",
+      "sources": [
+        "https://knowledge.hubspot.com/import-and-export/import-objects",
+        "https://knowledge.hubspot.com/import-and-export/import-records-for-a-single-object"
+      ],
+      "confidence": "documented",
+      "notes": "Advanced imports (all objects) supports single or multiple files and association labels (Pro/Enterprise). Needs Import and Edit permissions. New accounts can use self-service transfer (Smart Transfer)."
+    },
+    {
+      "key": "exports_log",
+      "title": "Export log and large-export alerts",
+      "url": "https://{host}/settings/{portal}/import-and-export",
+      "universal_url": null,
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Settings (gear) > Data Management > Import & Export",
+      "skill": "hubspot-migration",
+      "docs_query": "export log view exports",
+      "sources": [
+        "https://knowledge.hubspot.com/import-and-export/view-a-log-of-your-users-exports-in-your-account"
+      ],
+      "confidence": "inferred",
+      "notes": "Menu documented; URL inferred. Exports start from the Export button on an object index. Files can be downloaded for 30 days. Super Admins see all users exports and can set a large-export notification threshold. Export approvals are under Settings > Approvals."
+    },
+    {
+      "key": "data_quality",
+      "title": "Data quality command center",
+      "url": "https://{host}/data-quality/{portal}",
+      "universal_url": "https://app.hubspot.com/l/data-quality",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Data Management > Data Quality",
+      "skill": "hubspot-crm",
+      "docs_query": "data quality tools formatting issues",
+      "sources": [
+        "https://knowledge.hubspot.com/data-management/use-data-quality-tools"
+      ],
+      "confidence": "documented",
+      "notes": "Some alerts and property insights need Data Hub Professional or Enterprise."
+    },
+    {
+      "key": "duplicates",
+      "title": "Manage duplicates (contacts and companies)",
+      "url": "https://{host}/data-quality/{portal}",
+      "universal_url": "https://app.hubspot.com/l/data-quality",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Data Management > Data Quality > Manage Duplicates tab",
+      "skill": "hubspot-crm",
+      "docs_query": "manage duplicate records merge",
+      "sources": [
+        "https://knowledge.hubspot.com/data-management/use-data-quality-tools",
+        "https://knowledge.hubspot.com/records/manage-duplicate-records"
+      ],
+      "confidence": "documented",
+      "notes": "Review merges a pair, Reject keeps both. Export duplicates and Review rejected duplicates are at the top right."
+    },
+    {
+      "key": "event_management",
+      "title": "Custom events (Event Management)",
+      "url": "https://{host}/events/{portal}/manage",
+      "universal_url": "https://app.hubspot.com/l/events/manage",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Data Management > Event Management",
+      "skill": "hubspot-reporting",
+      "docs_query": "create custom events event management",
+      "sources": [
+        "https://knowledge.hubspot.com/reports/create-custom-events",
+        "https://knowledge.hubspot.com/data-management/manage-custom-events-with-hubspot-event-health"
+      ],
+      "confidence": "documented",
+      "notes": "Create an event > Create custom event (visualizer, JavaScript or API). Analyze and Monitor tabs at the top. Called custom events in the navigation guide."
+    },
+    {
+      "key": "data_enrichment",
+      "title": "Data enrichment settings",
+      "url": "https://{host}/settings/{portal}/data-enrichment",
+      "universal_url": null,
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Settings (gear) > Data Management > Data Enrichment > Settings tab",
+      "skill": "hubspot-crm",
+      "docs_query": "data enrichment settings",
+      "sources": [
+        "https://knowledge.hubspot.com/records/manage-data-enrichment-settings"
+      ],
+      "confidence": "inferred",
+      "notes": "URL inferred (no official page shows it). If the page heading does not match, open Settings (gear) and follow menu_path."
+    },
+    {
+      "key": "data_studio",
+      "title": "Data Studio and datasets",
+      "url": "https://{host}/data-studio-home/{portal}",
+      "universal_url": "https://app.hubspot.com/l/data-studio-home",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Data Management > Data Studio (older KB: Data Management > Datasets)",
+      "skill": "hubspot-reporting",
+      "docs_query": "datasets data studio sync to crm",
+      "sources": [
+        "https://knowledge.hubspot.com/data-management/sync-data-to-hubspots-crm-in-data-studio",
+        "https://knowledge.hubspot.com/data-management/create-and-use-datasets"
+      ],
+      "confidence": "documented",
+      "notes": "Data Studio was still in beta when the KB was last updated. Dataset limits depend on the subscription."
+    },
+    {
+      "key": "marketing_email",
+      "title": "Marketing email dashboard",
+      "url": "https://{host}/email/{portal}/manage",
+      "universal_url": "https://app.hubspot.com/l/email/manage",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Marketing > Email",
+      "skill": "hubspot-marketing",
+      "docs_query": "create marketing emails",
+      "sources": [
+        "https://knowledge.hubspot.com/marketing-email/create-marketing-emails-in-the-drag-and-drop-email-editor",
+        "https://knowledge.hubspot.com/help-and-resources/a-guide-to-hubspots-navigation"
+      ],
+      "confidence": "documented",
+      "notes": "Sending needs Publish permission for marketing emails. The editor ends with Publish, Schedule or Send (Send now or Schedule for later) after the review step."
+    },
+    {
+      "key": "email_editor",
+      "title": "Marketing email editor (one email)",
+      "url": "https://{host}/email/{portal}/edit/{id}/content",
+      "universal_url": null,
+      "needs": [
+        "portal",
+        "id"
+      ],
+      "menu_path": "Marketing > Email > click the email name",
+      "skill": "hubspot-marketing",
+      "docs_query": "edit marketing email content design",
+      "sources": [
+        "https://knowledge.hubspot.com/marketing-email/create-marketing-emails-in-the-drag-and-drop-email-editor"
+      ],
+      "confidence": "inferred",
+      "notes": "Path inferred, not documented. {id} is the marketing email ID. Confirm the email name in the editor header before editing. The final step is Publish, Schedule or Send."
+    },
+    {
+      "key": "forms",
+      "title": "Forms",
+      "url": "https://{host}/forms/{portal}",
+      "universal_url": "https://app.hubspot.com/l/forms",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Marketing > Forms",
+      "skill": "hubspot-marketing",
+      "docs_query": "create forms",
+      "sources": [
+        "https://knowledge.hubspot.com/records/view-and-filter-records",
+        "https://knowledge.hubspot.com/forms/create-forms"
+      ],
+      "confidence": "documented",
+      "notes": "Forms can also be embedded in pages and pop-ups."
+    },
+    {
+      "key": "form_editor",
+      "title": "Form editor (one form)",
+      "url": "https://{host}/forms/{portal}/editor/{id}/edit/form",
+      "universal_url": null,
+      "needs": [
+        "portal",
+        "id"
+      ],
+      "menu_path": "Marketing > Forms > click the form name",
+      "skill": "hubspot-marketing",
+      "docs_query": "form editor fields options",
+      "sources": [
+        "https://knowledge.hubspot.com/forms/create-forms"
+      ],
+      "confidence": "inferred",
+      "notes": "Path inferred. {id} is the form GUID used by the Forms API, which shows in the editor URL."
+    },
+    {
+      "key": "campaigns",
+      "title": "Campaigns (being replaced by Marketing Studio)",
+      "url": "https://{host}/marketing/{portal}/campaigns",
+      "universal_url": "https://app.hubspot.com/l/marketing/campaigns",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "More > Marketing > Campaigns",
+      "skill": "hubspot-marketing",
+      "docs_query": "create campaigns campaign assets",
+      "sources": [
+        "https://knowledge.hubspot.com/campaigns/create-campaigns",
+        "https://knowledge.hubspot.com/campaigns/create-and-add-marketing-events-in-marketing-studio"
+      ],
+      "confidence": "documented",
+      "notes": "KB: the campaigns tool is sunset on February 1, 2027 and existing campaigns move to Marketing Studio (Marketing > Marketing Studio, no documented direct URL). Needs Campaign or Super Admin permission."
+    },
+    {
+      "key": "ads",
+      "title": "Ads",
+      "url": "https://{host}/ads/{portal}",
+      "universal_url": "https://app.hubspot.com/l/ads",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Marketing > Ads",
+      "skill": "hubspot-marketing",
+      "docs_query": "ads tool connect ad accounts",
+      "sources": [
+        "https://knowledge.hubspot.com/ads/connect-and-set-up-your-ad-accounts-in-hubspot",
+        "https://knowledge.hubspot.com/ads/connect-your-tiktok-ad-account-to-hubspot"
+      ],
+      "confidence": "documented",
+      "notes": "Connecting ad accounts happens in Settings (gear) > Marketing > Ads > Accounts tab > Connect account (opens a provider pop-up the user may need to finish)."
+    },
+    {
+      "key": "social",
+      "title": "Social",
+      "url": "https://{host}/social/{portal}",
+      "universal_url": "https://app.hubspot.com/l/social",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Marketing > Social",
+      "skill": "hubspot-marketing",
+      "docs_query": "create publish social posts",
+      "sources": [
+        "https://knowledge.hubspot.com/social/review-your-published-social-posts",
+        "https://knowledge.hubspot.com/social/connect-your-social-media-accounts-to-hubspot"
+      ],
+      "confidence": "documented",
+      "notes": "Connect accounts in Settings (gear) > Marketing > Social > Connect accounts (provider sign-in)."
+    },
+    {
+      "key": "ctas",
+      "title": "CTAs",
+      "url": "https://{host}/calls-to-action/{portal}",
+      "universal_url": "https://app.hubspot.com/l/calls-to-action",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Marketing > CTAs",
+      "skill": "hubspot-marketing",
+      "docs_query": "create calls to action",
+      "sources": [
+        "https://knowledge.hubspot.com/ctas/create-calls-to-action"
+      ],
+      "confidence": "documented",
+      "notes": "Create > Pop-ups tab or Embeds and Buttons tab."
+    },
+    {
+      "key": "sms",
+      "title": "SMS",
+      "url": "https://{host}/sms/{portal}/views/all",
+      "universal_url": "https://app.hubspot.com/l/sms/views/all",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Marketing > SMS",
+      "skill": "hubspot-marketing",
+      "docs_query": "create send sms messages",
+      "sources": [
+        "https://knowledge.hubspot.com/sms/create-and-send-sms-messages",
+        "https://knowledge.hubspot.com/sms/set-up-sms-messaging"
+      ],
+      "confidence": "documented",
+      "notes": "Needs a registered and approved SMS number; SMS setup needs Marketing Hub Professional or Enterprise."
+    },
+    {
+      "key": "buyer_intent",
+      "title": "Buyer intent",
+      "url": "https://{host}/buyer-intent/{portal}",
+      "universal_url": "https://app.hubspot.com/l/buyer-intent",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Marketing > Buyer Intent",
+      "skill": "hubspot-marketing",
+      "docs_query": "buyer intent signals visitors",
+      "sources": [
+        "https://knowledge.hubspot.com/reports/use-buyer-intent",
+        "https://knowledge.hubspot.com/reports/use-intent-signals"
+      ],
+      "confidence": "documented",
+      "notes": "Tabs include Visitors, Signals and Configuration. Uses HubSpot Credits (purchased or included in a seat plan)."
+    },
+    {
+      "key": "lead_scoring",
+      "title": "Lead scoring",
+      "url": "https://{host}/lead-scoring/{portal}",
+      "universal_url": "https://app.hubspot.com/l/lead-scoring",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Marketing > Lead Scoring",
+      "skill": "hubspot-marketing",
+      "docs_query": "lead scoring tool scores",
+      "sources": [
+        "https://knowledge.hubspot.com/scoring/understand-the-lead-scoring-tool",
+        "https://knowledge.hubspot.com/help-and-resources/a-guide-to-hubspots-navigation"
+      ],
+      "confidence": "documented",
+      "notes": "Professional or Enterprise for most scoring features."
+    },
+    {
+      "key": "journeys",
+      "title": "Journeys (BETA)",
+      "url": "https://{host}/journeys/{portal}",
+      "universal_url": null,
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Marketing > Journeys",
+      "skill": "hubspot-workflows",
+      "docs_query": "use journey automation",
+      "sources": [
+        "https://knowledge.hubspot.com/workflows/use-journeys",
+        "https://knowledge.hubspot.com/help-and-resources/a-guide-to-hubspots-navigation"
+      ],
+      "confidence": "inferred",
+      "notes": "Menu documented (beta); no documented URL, path is a guess, so prefer the menu. Each user can create up to 10 journeys. Create journey > Start from scratch, Use a template or Guided setup."
+    },
+    {
+      "key": "aeo",
+      "title": "AEO (answer engine optimization)",
+      "url": "https://{host}/ai-visibility/{portal}",
+      "universal_url": "https://app.hubspot.com/l/ai-visibility/",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "More > Marketing > AEO",
+      "skill": "hubspot-marketing",
+      "docs_query": "aeo ai visibility recommendations",
+      "sources": [
+        "https://knowledge.hubspot.com/seo/review-and-manage-aeo-recommendations",
+        "https://knowledge.hubspot.com/seo/manage-aeo-settings",
+        "https://knowledge.hubspot.com/seo/set-up-and-analyze-ai-visibility"
+      ],
+      "confidence": "documented",
+      "notes": "Needs Marketing Hub Professional or Enterprise. Settings icon at the upper right; Recommendations tab."
+    },
+    {
+      "key": "seo",
+      "title": "SEO (topics and recommendations)",
+      "url": "https://{host}/content-strategy/{portal}/recommendations",
+      "universal_url": "https://app.hubspot.com/l/content-strategy/recommendations",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Marketing > SEO",
+      "skill": "hubspot-marketing",
+      "docs_query": "seo recommendations topic clusters",
+      "sources": [
+        "https://knowledge.hubspot.com/seo/create-topics-for-your-seo-strategy"
+      ],
+      "confidence": "documented",
+      "notes": "The SEO KB article says Marketing > SEO; the navigation guide groups SEO with Content. Topic Clusters is a tab here."
+    },
+    {
+      "key": "website_pages",
+      "title": "Website pages",
+      "url": "https://{host}/page-ui/{portal}/management/pages/site/all",
+      "universal_url": "https://app.hubspot.com/l/page-ui/management/pages/site/all",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "More > Content > Website Pages",
+      "skill": "hubspot-cms",
+      "docs_query": "create customize website pages",
+      "sources": [
+        "https://knowledge.hubspot.com/website-and-landing-pages/create-and-customize-pages",
+        "https://knowledge.hubspot.com/website-and-landing-pages/create-and-customize-pages-in-the-new-editor"
+      ],
+      "confidence": "documented",
+      "notes": "Create dropdown: Create with AI or Create from scratch (new editor, beta in some accounts)."
+    },
+    {
+      "key": "landing_pages",
+      "title": "Landing pages",
+      "url": "https://{host}/page-ui/{portal}/management/pages/landing/all",
+      "universal_url": "https://app.hubspot.com/l/page-ui/management/pages/landing/all",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "More > Content > Landing Pages",
+      "skill": "hubspot-cms",
+      "docs_query": "create customize landing pages",
+      "sources": [
+        "https://knowledge.hubspot.com/website-and-landing-pages/create-and-customize-pages",
+        "https://knowledge.hubspot.com/website-and-landing-pages/create-and-customize-pages-in-the-new-editor"
+      ],
+      "confidence": "documented",
+      "notes": "Same editor as website pages; landing pages can clone an existing page as a starting point."
+    },
+    {
+      "key": "page_editor",
+      "title": "Page editor (one page)",
+      "url": "https://{host}/pages/{portal}/editor/{id}/content",
+      "universal_url": null,
+      "needs": [
+        "portal",
+        "id"
+      ],
+      "menu_path": "Content > Website Pages or Landing Pages > click the page name",
+      "skill": "hubspot-cms",
+      "docs_query": "page editor content sections",
+      "sources": [
+        "https://knowledge.hubspot.com/website-and-landing-pages/create-and-customize-pages-in-the-new-editor"
+      ],
+      "confidence": "inferred",
+      "notes": "Path inferred. Two editors exist in 2026 (classic and the new editor). Mobile preview only allows resizing."
+    },
+    {
+      "key": "blog",
+      "title": "Blog posts",
+      "url": "https://{host}/blog/{portal}/manage",
+      "universal_url": "https://app.hubspot.com/l/blog/manage",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "More > Content > Blog",
+      "skill": "hubspot-cms",
+      "docs_query": "create publish blog posts",
+      "sources": [
+        "https://knowledge.hubspot.com/blog/create-and-publish-blog-posts",
+        "https://knowledge.hubspot.com/blog/generate-blog-posts-using-ai-assistants"
+      ],
+      "confidence": "documented",
+      "notes": "Blog settings (create a new blog, templates, URLs) are under Settings > Content > Blog."
+    },
+    {
+      "key": "blog_settings",
+      "title": "Blog settings",
+      "url": "https://{host}/settings/{portal}/website/blogs/default",
+      "universal_url": "https://app.hubspot.com/settings/l/website/blogs/default",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Settings (gear) > Content > Blog",
+      "skill": "hubspot-cms",
+      "docs_query": "blog settings create a new blog",
+      "sources": [
+        "https://knowledge.hubspot.com/blog/create-a-new-blog",
+        "https://knowledge.hubspot.com/blog/manage-your-blog-template-and-settings"
+      ],
+      "confidence": "documented",
+      "notes": "The KB link has an unusual form (settings/l/...). The direct url swaps l for the Hub ID (inferred). Current view section: first dropdown > Create new blog."
+    },
+    {
+      "key": "design_manager",
+      "title": "Design manager",
+      "url": "https://{host}/design-manager/{portal}",
+      "universal_url": "https://app.hubspot.com/l/design-manager",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "More > Content > Design Manager (also Development > Design manager)",
+      "skill": "hubspot-cms",
+      "docs_query": "design manager modules templates",
+      "sources": [
+        "https://knowledge.hubspot.com/design-manager/a-quick-tour-of-the-design-manager",
+        "https://knowledge.hubspot.com/design-manager/create-and-edit-modules"
+      ],
+      "confidence": "documented",
+      "notes": "Email modules need Marketing Hub Professional or Enterprise."
+    },
+    {
+      "key": "hubdb",
+      "title": "HubDB",
+      "url": "https://{host}/hubdb/{portal}",
+      "universal_url": "https://app.hubspot.com/l/hubdb",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "More > Content > HubDB",
+      "skill": "hubspot-cms",
+      "docs_query": "hubdb tables rows columns",
+      "sources": [
+        "https://knowledge.hubspot.com/website-and-landing-pages/create-and-hubdb-tables"
+      ],
+      "confidence": "documented",
+      "notes": "Create table needs a label and a name; the name cannot change after the table is published."
+    },
+    {
+      "key": "files",
+      "title": "Files",
+      "url": "https://{host}/files/{portal}",
+      "universal_url": "https://app.hubspot.com/l/files",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "More > Content > Files",
+      "skill": "hubspot-cms",
+      "docs_query": "upload files hubspot content",
+      "sources": [
+        "https://knowledge.hubspot.com/files/upload-files-to-use-in-your-hubspot-content"
+      ],
+      "confidence": "documented",
+      "notes": "Files tool for images, documents and videos used in content."
+    },
+    {
+      "key": "domains",
+      "title": "Domains & URLs (web hosting)",
+      "url": "https://{host}/settings/{portal}/domains",
+      "universal_url": "https://app.hubspot.com/shortlink/domains",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Settings (gear) > Content > Domains & URLs > Web Hosting tab",
+      "skill": "hubspot-cms",
+      "docs_query": "connect a domain to hubspot",
+      "sources": [
+        "https://knowledge.hubspot.com/domains-and-urls/connect-a-domain-to-hubspot",
+        "https://developers.hubspot.com/docs/cms/best-practices/testing-staging-performance/reverse-proxies/setup"
+      ],
+      "confidence": "documented",
+      "notes": "The shortlink appears in the developer docs; the direct url is inferred. Connect hosting domain needs DNS access. Older docs say Website > Domains & URLs."
+    },
+    {
+      "key": "email_sending_domain",
+      "title": "Email sending domains (authentication)",
+      "url": "https://{host}/settings/{portal}/domains",
+      "universal_url": "https://app.hubspot.com/shortlink/domains",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Settings (gear) > Content > Domains & URLs > Email Sending tab",
+      "skill": "hubspot-admin",
+      "docs_query": "email authentication sending domain dkim spf dmarc",
+      "sources": [
+        "https://knowledge.hubspot.com/marketing-email/manage-email-authentication-in-hubspot"
+      ],
+      "confidence": "documented",
+      "notes": "Connect sending domain: DKIM needs two CNAME records, SPF and DMARC one TXT record each. Use a subdomain that is not used for hosting content. DNS can take up to 48 hours."
+    },
+    {
+      "key": "knowledge_base",
+      "title": "Knowledge base",
+      "url": "https://{host}/knowledge/{portal}",
+      "universal_url": "https://app.hubspot.com/l/knowledge",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "More > Service > Knowledge Base",
+      "skill": "hubspot-service",
+      "docs_query": "create knowledge base articles",
+      "sources": [
+        "https://knowledge.hubspot.com/knowledge-base/create-a-knowledge-base",
+        "https://knowledge.hubspot.com/knowledge-base/create-and-customize-knowledge-base-articles"
+      ],
+      "confidence": "documented",
+      "notes": "Knowledge base articles and settings for the help center."
+    },
+    {
+      "key": "customer_portal",
+      "title": "Customer portal",
+      "url": "https://{host}/settings/{portal}/customer-portal",
+      "universal_url": "https://app.hubspot.com/l/settings/customer-portal",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "More > Service > Customer Portal",
+      "skill": "hubspot-service",
+      "docs_query": "set up customer portal support portal",
+      "sources": [
+        "https://knowledge.hubspot.com/inbox/set-up-a-support-portal",
+        "https://knowledge.hubspot.com/inbox/manage-support-portal-settings"
+      ],
+      "confidence": "documented",
+      "notes": "First visit shows Get Started. The link opens a settings page."
+    },
+    {
+      "key": "workflows",
+      "title": "Workflows (legacy workflows tool)",
+      "url": "https://{host}/workflows/{portal}",
+      "universal_url": "https://app.hubspot.com/l/workflows",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "More > Automation > Workflows",
+      "skill": "hubspot-workflows",
+      "docs_query": "create workflows enrollment triggers actions",
+      "sources": [
+        "https://knowledge.hubspot.com/workflows/create-workflows"
+      ],
+      "confidence": "documented",
+      "notes": "Late-2026 KB calls this tool legacy workflows; new workflows are also built in Agents > Agent Hub > Workflows tab. Create workflow > From scratch, With AI or From template. Needs Edit permission to build and Publish permission to turn on."
+    },
+    {
+      "key": "workflow_editor",
+      "title": "Workflow editor (one workflow)",
+      "url": "https://{host}/workflows/{portal}/platform/flow/{id}/edit",
+      "universal_url": null,
+      "needs": [
+        "portal",
+        "id"
+      ],
+      "menu_path": "Automation > Workflows > click the workflow name",
+      "skill": "hubspot-workflows",
+      "docs_query": "workflow editor review and publish",
+      "sources": [
+        "https://community.hubspot.com/t/new-workflow-id-in-url/18193",
+        "https://knowledge.hubspot.com/workflows/create-workflows"
+      ],
+      "confidence": "community",
+      "notes": "URL from a community thread; {id} is the flow ID used by the automation (flows) API. Older form: /workflows/{portal}/flow/{id}/edit. To go live: Review and publish (upper right) > Next (or Skip to turn on) > Turn on legacy workflow. Settings and Edit > Edit enrollment trigger are at the top left; undo and redo icons at the top left."
+    },
+    {
+      "key": "agent_hub_workflows",
+      "title": "Workflows in Agent Hub",
+      "url": "https://{host}/agent-hub/{portal}",
+      "universal_url": "https://app.hubspot.com/l/agent-hub",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Agents > Agent Hub > Workflows tab",
+      "skill": "hubspot-workflows",
+      "docs_query": "build workflows in agent hub breeze assistant",
+      "sources": [
+        "https://knowledge.hubspot.com/workflows/build-workflows-using-breeze-assistant-in-agent-hub",
+        "https://knowledge.hubspot.com/workflows/choose-your-workflow-actions-in-agent-hub"
+      ],
+      "confidence": "documented",
+      "notes": "The url opens Agent Hub; click the Workflows tab. In the builder, the AI icon at the bottom opens Breeze Assistant to add triggers and actions. Needs Workflows or Super Admin permission."
+    },
+    {
+      "key": "sequences",
+      "title": "Sequences",
+      "url": "https://{host}/sequences/{portal}",
+      "universal_url": "https://app.hubspot.com/l/sequences",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Sales > Sequences",
+      "skill": "hubspot-sales",
+      "docs_query": "create edit sequences enroll",
+      "sources": [
+        "https://knowledge.hubspot.com/help-and-resources/a-guide-to-hubspots-navigation"
+      ],
+      "confidence": "documented",
+      "notes": "Sequence emails send from a connected personal inbox (Settings > General > Email)."
+    },
+    {
+      "key": "sales_workspace",
+      "title": "Sales workspace",
+      "url": "https://{host}/prospecting/{portal}",
+      "universal_url": "https://app.hubspot.com/l/prospecting",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "More > Sales > Sales Workspace",
+      "skill": "hubspot-sales",
+      "docs_query": "sales workspace tasks records schedule",
+      "sources": [
+        "https://knowledge.hubspot.com/prospecting/manage-companies-in-the-sales-workspace",
+        "https://knowledge.hubspot.com/sales-workspace/manage-sales-activities-in-the-updated-sales-workspace"
+      ],
+      "confidence": "documented",
+      "notes": "Tabs: Summary, records (for example Leads), tasks, schedule and analytics. Super Admins choose which record tabs appear."
+    },
+    {
+      "key": "target_accounts",
+      "title": "Target accounts",
+      "url": "https://{host}/target-accounts/{portal}/view/all",
+      "universal_url": "https://app.hubspot.com/l/target-accounts/view/all",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "More > Sales > Target Accounts",
+      "skill": "hubspot-sales",
+      "docs_query": "target accounts index",
+      "sources": [
+        "https://knowledge.hubspot.com/prospecting/use-the-target-accounts-index-page",
+        "https://knowledge.hubspot.com/records/use-target-accounts"
+      ],
+      "confidence": "documented",
+      "notes": "Choose target accounts sets the Target account company property to True."
+    },
+    {
+      "key": "prospecting_agent",
+      "title": "Prospecting agent",
+      "url": "https://{host}/prospecting-agent-ui/{portal}",
+      "universal_url": "https://app.hubspot.com/l/prospecting-agent-ui",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "More > Sales > Prospecting Agent",
+      "skill": "hubspot-ai",
+      "docs_query": "prospecting agent plays",
+      "sources": [
+        "https://knowledge.hubspot.com/prospecting/configure-prospecting-agent",
+        "https://knowledge.hubspot.com/prospecting/use-the-prospecting-agent"
+      ],
+      "confidence": "documented",
+      "notes": "Create play (top right) defines audience, context, outreach, guardrails and automation."
+    },
+    {
+      "key": "documents",
+      "title": "Documents",
+      "url": "https://{host}/documents/{portal}",
+      "universal_url": "https://app.hubspot.com/l/documents",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "More > Sales > Documents",
+      "skill": "hubspot-sales",
+      "docs_query": "upload share documents",
+      "sources": [
+        "https://knowledge.hubspot.com/documents/use-documents"
+      ],
+      "confidence": "documented",
+      "notes": "Upload document (top right); share by link or insert in templates and deal plans."
+    },
+    {
+      "key": "meetings",
+      "title": "Meetings scheduler",
+      "url": "https://{host}/meetings/{portal}",
+      "universal_url": "https://app.hubspot.com/l/meetings",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Sales > Meetings Scheduler",
+      "skill": "hubspot-sales",
+      "docs_query": "meetings scheduling pages",
+      "sources": [
+        "https://knowledge.hubspot.com/meetings-tool/share-scheduling-pages",
+        "https://knowledge.hubspot.com/help-and-resources/a-guide-to-hubspots-navigation"
+      ],
+      "confidence": "documented",
+      "notes": "Scheduling pages and meeting links."
+    },
+    {
+      "key": "forecast",
+      "title": "Forecast",
+      "url": "https://{host}/forecasting/{portal}",
+      "universal_url": "https://app.hubspot.com/l/forecasting",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Sales > Forecast",
+      "skill": "hubspot-sales",
+      "docs_query": "forecast tool goals",
+      "sources": [
+        "https://knowledge.hubspot.com/forecast/use-the-forecast-tool"
+      ],
+      "confidence": "documented",
+      "notes": "Paid Sales Hub tiers; confirm the tier in the KB before promising it."
+    },
+    {
+      "key": "calling_settings",
+      "title": "Calling settings (call setup)",
+      "url": "https://{host}/settings/{portal}/calling",
+      "universal_url": null,
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Settings (gear) > Calling > Call Setup (Call Configurations tab)",
+      "skill": "hubspot-sales",
+      "docs_query": "call settings phone numbers recording",
+      "sources": [
+        "https://knowledge.hubspot.com/calling/manage-call-settings-and-preferences",
+        "https://knowledge.hubspot.com/calling/calling-frequently-asked-questions"
+      ],
+      "confidence": "inferred",
+      "notes": "URL inferred (no official page shows it). If the page heading does not match, open Settings (gear) and follow menu_path. Transcription needs an assigned Sales or Service seat."
+    },
+    {
+      "key": "connected_email",
+      "title": "Connected personal email (inbox connection)",
+      "url": "https://{host}/settings/{portal}/user-preferences/email",
+      "universal_url": null,
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Settings (gear) > General > Email tab > Connect email account",
+      "skill": "hubspot-sales",
+      "docs_query": "connect personal email inbox",
+      "sources": [
+        "https://knowledge.hubspot.com/connected-email/connect-your-inbox-to-hubspot"
+      ],
+      "confidence": "inferred",
+      "notes": "URL inferred (no official page shows it). If the page heading does not match, open Settings (gear) and follow menu_path. Connecting Gmail or Outlook opens a provider sign-in that the user must complete."
+    },
+    {
+      "key": "help_desk",
+      "title": "Help desk workspace",
+      "url": "https://{host}/help-desk/{portal}",
+      "universal_url": "https://app.hubspot.com/l/help-desk",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "More > Service > Help Desk",
+      "skill": "hubspot-service",
+      "docs_query": "help desk workspace tickets",
+      "sources": [
+        "https://knowledge.hubspot.com/help-desk/overview-of-the-help-desk-workspace",
+        "https://knowledge.hubspot.com/help-desk/organize-teams-and-views-in-help-desk"
+      ],
+      "confidence": "documented",
+      "notes": "Agent workspace for tickets and conversations; channels are connected in settings."
+    },
+    {
+      "key": "customer_agent",
+      "title": "Customer agent",
+      "url": "https://{host}/customer-agent/{portal}",
+      "universal_url": "https://app.hubspot.com/l/customer-agent",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "More > Service > Customer Agent",
+      "skill": "hubspot-ai",
+      "docs_query": "set up customer agent",
+      "sources": [
+        "https://knowledge.hubspot.com/customer-agent/set-up-the-customer-agent",
+        "https://knowledge.hubspot.com/customer-agent/deploy-the-customer-agent-to-channels"
+      ],
+      "confidence": "documented",
+      "notes": "Needs an assigned paid seat; uses HubSpot Credits. Continue to agent setup > content sources > Create, then test and deploy to channels."
+    },
+    {
+      "key": "chatflows",
+      "title": "Chatflows (live chat and bots)",
+      "url": "https://{host}/chatflows/{portal}",
+      "universal_url": "https://app.hubspot.com/l/chatflows",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "More > Service > Chatflows",
+      "skill": "hubspot-service",
+      "docs_query": "create live chat chatflow bot",
+      "sources": [
+        "https://knowledge.hubspot.com/chatflows/create-a-live-chat",
+        "https://knowledge.hubspot.com/chatflows/create-and-customize-a-mobile-chatflow"
+      ],
+      "confidence": "documented",
+      "notes": "Editor tabs include Chatflow and Display."
+    },
+    {
+      "key": "feedback_surveys",
+      "title": "Feedback surveys",
+      "url": "https://{host}/feedback/{portal}/dashboard/manage/surveys/views/all",
+      "universal_url": "https://app.hubspot.com/l/feedback/dashboard/manage/surveys/views/all",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "More > Service > Feedback Surveys",
+      "skill": "hubspot-service",
+      "docs_query": "create feedback surveys csat nps",
+      "sources": [
+        "https://knowledge.hubspot.com/customer-feedback/create-and-send-customer-satisfaction-surveys",
+        "https://knowledge.hubspot.com/customer-feedback/create-a-custom-survey"
+      ],
+      "confidence": "documented",
+      "notes": "Create survey (upper right); responses are feedback submissions (0-19)."
+    },
+    {
+      "key": "reports_list",
+      "title": "Reports list",
+      "url": "https://{host}/reports-list/{portal}",
+      "universal_url": "https://app.hubspot.com/l/reports-list",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "More > Reporting > Reports",
+      "skill": "hubspot-reporting",
+      "docs_query": "reports list report library",
+      "sources": [
+        "https://knowledge.hubspot.com/reports/create-reports-with-the-custom-report-builder",
+        "https://knowledge.hubspot.com/reports/use-a-report-from-the-report-library"
+      ],
+      "confidence": "documented",
+      "notes": "Starting point for the report builder, attribution reports and analytics tools."
+    },
+    {
+      "key": "dashboards",
+      "title": "Dashboards",
+      "url": "https://{host}/reports-dashboard/{portal}",
+      "universal_url": "https://app.hubspot.com/l/reports-dashboard",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "More > Reporting > Dashboards",
+      "skill": "hubspot-reporting",
+      "docs_query": "create manage dashboards",
+      "sources": [
+        "https://knowledge.hubspot.com/dashboards/manage-your-dashboards",
+        "https://knowledge.hubspot.com/reports/use-the-updated-report-viewer-and-dashboards"
+      ],
+      "confidence": "documented",
+      "notes": "Create dashboard (upper right) opens the dashboard library (templates or blank)."
+    },
+    {
+      "key": "report_builder",
+      "title": "Custom report builder",
+      "url": "https://{host}/reports-list/{portal}",
+      "universal_url": "https://app.hubspot.com/l/reports-list",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Reporting > Reports > down arrow next to Create report > Custom report",
+      "skill": "hubspot-reporting",
+      "docs_query": "custom report builder data sources",
+      "sources": [
+        "https://knowledge.hubspot.com/reports/create-reports-with-the-custom-report-builder"
+      ],
+      "confidence": "documented",
+      "notes": "The url opens the reports list; the builder has no documented direct URL. Left sidebar tabs include Filter, Style and Breeze. Save report when done. Needs Create/own and Edit report permissions."
+    },
+    {
+      "key": "attribution_reports",
+      "title": "Attribution reports",
+      "url": "https://{host}/reports-list/{portal}",
+      "universal_url": "https://app.hubspot.com/l/reports-list",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Reporting > Reports > Create report > Attribution report (or Template report library)",
+      "skill": "hubspot-reporting",
+      "docs_query": "attribution reports models",
+      "sources": [
+        "https://knowledge.hubspot.com/reports/create-attribution-reports",
+        "https://knowledge.hubspot.com/reports/understand-attribution-reporting"
+      ],
+      "confidence": "documented",
+      "notes": "Report names changed: Deal Create, Contact Create, Deal Revenue and Order Revenue Attribution."
+    },
+    {
+      "key": "traffic_analytics",
+      "title": "Web traffic analytics",
+      "url": "https://{host}/reports-list/{portal}",
+      "universal_url": "https://app.hubspot.com/l/reports-list",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Reporting > Reports > left sidebar Marketing > Web traffic analysis",
+      "skill": "hubspot-reporting",
+      "docs_query": "traffic analytics sources pages",
+      "sources": [
+        "https://knowledge.hubspot.com/reports/analyze-your-site-traffic-with-the-traffic-analytics-tool"
+      ],
+      "confidence": "documented",
+      "notes": "Needs the tracking code on the site."
+    },
+    {
+      "key": "agent_hub",
+      "title": "Agent Hub (Breeze agents)",
+      "url": "https://{host}/agent-hub/{portal}",
+      "universal_url": "https://app.hubspot.com/l/agent-hub",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Agents > Agent Hub",
+      "skill": "hubspot-ai",
+      "docs_query": "agent hub agents activate manage",
+      "sources": [
+        "https://knowledge.hubspot.com/ai/understand-breeze",
+        "https://knowledge.hubspot.com/ai/when-to-use-ai-agents-or-workflows"
+      ],
+      "confidence": "documented",
+      "notes": "Intro tab shows the agentic customer journey (Manage or Activate per agent). Also a shortlink: app.hubspot.com/shortlink/agent-hub/manage-agents/intro. AI context for agents is managed here. Agent Inbox sits in the same Agents menu (no documented URL). Some HubSpot-built agents need Professional or Enterprise."
+    },
+    {
+      "key": "agent_builder",
+      "title": "Agent builder (create a custom agent)",
+      "url": "https://{host}/agent-hub/{portal}",
+      "universal_url": "https://app.hubspot.com/l/agent-hub",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Agents > Agent Hub > Create dropdown (upper right) > Agent",
+      "skill": "hubspot-ai",
+      "docs_query": "create customize agents agent builder",
+      "sources": [
+        "https://knowledge.hubspot.com/ai/create-and-customize-agents-in-the-agent-builder"
+      ],
+      "confidence": "documented",
+      "notes": "The builder covers instructions, actions, knowledge and inputs. Agents that publish content need the matching Edit and Publish permissions."
+    },
+    {
+      "key": "breeze_assistant",
+      "title": "Breeze Assistant panel (opens on top of any page)",
+      "url": "https://{host}/contacts/{portal}/objects/0-3/views/all/board?openBreezeAssistant=true",
+      "universal_url": "https://app.hubspot.com/l/contacts/objects/0-3/views/all/board?openBreezeAssistant=true",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Breeze Assistant button in the top navigation bar",
+      "skill": "hubspot-ai",
+      "docs_query": "use breeze assistant prompts",
+      "sources": [
+        "https://knowledge.hubspot.com/ai/use-breeze-assistant",
+        "https://knowledge.hubspot.com/get-started/set-up-your-account"
+      ],
+      "confidence": "documented",
+      "notes": "KB uses ?openBreezeAssistant=true on the deals board; adding it to other pages is inferred. AI features must be on in the account AI settings."
+    },
+    {
+      "key": "users_teams",
+      "title": "Users & Teams",
+      "url": "https://{host}/settings/{portal}/users",
+      "universal_url": null,
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Settings (gear) > Users & Teams",
+      "skill": "hubspot-admin",
+      "docs_query": "add and update hubspot users seats permissions",
+      "sources": [
+        "https://knowledge.hubspot.com/account-management/add-hubspot-users",
+        "https://knowledge.hubspot.com/user-management/remove-hubspot-users"
+      ],
+      "confidence": "inferred",
+      "notes": "URL inferred (no official page shows it). If the page heading does not match, open Settings (gear) and follow menu_path. Add users > Create new opens a right panel (email, seats, permissions, teams). Users must be deactivated before removal; HubSpot Support cannot remove users."
+    },
+    {
+      "key": "permission_sets",
+      "title": "Permission sets",
+      "url": "https://{host}/settings/{portal}/users",
+      "universal_url": null,
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Settings (gear) > Users & Teams > Permission Sets tab",
+      "skill": "hubspot-admin",
+      "docs_query": "create permission sets",
+      "sources": [
+        "https://knowledge.hubspot.com/user-management/create-permission-sets",
+        "https://knowledge.hubspot.com/user-management/hubspot-user-permissions-guide"
+      ],
+      "confidence": "inferred",
+      "notes": "URL inferred (no official page shows it). If the page heading does not match, open Settings (gear) and follow menu_path. Create Permission Set (upper right) > Access, Review and Users tabs. Show internal role names toggle helps map permissions."
+    },
+    {
+      "key": "account_defaults",
+      "title": "Account defaults",
+      "url": "https://{host}/settings/{portal}/account-defaults",
+      "universal_url": null,
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Settings (gear) > Account Defaults",
+      "skill": "hubspot-admin",
+      "docs_query": "account defaults name time zone",
+      "sources": [
+        "https://knowledge.hubspot.com/help-and-resources/a-guide-to-hubspots-navigation",
+        "https://knowledge.hubspot.com/account-management/add-and-edit-your-account-currencies"
+      ],
+      "confidence": "inferred",
+      "notes": "URL inferred (no official page shows it). If the page heading does not match, open Settings (gear) and follow menu_path. The data-centers KB page also points to a Data Hosting tab here (see data_hosting)."
+    },
+    {
+      "key": "currencies",
+      "title": "Currencies (multi-currency)",
+      "url": "https://{host}/settings/{portal}/account-defaults",
+      "universal_url": null,
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Settings (gear) > Account Defaults > Currency tab",
+      "skill": "hubspot-admin",
+      "docs_query": "add and edit account currencies exchange rates",
+      "sources": [
+        "https://knowledge.hubspot.com/account-management/add-and-edit-your-account-currencies"
+      ],
+      "confidence": "inferred",
+      "notes": "URL inferred (no official page shows it). If the page heading does not match, open Settings (gear) and follow menu_path."
+    },
+    {
+      "key": "audit_log",
+      "title": "Audit logs (account activity)",
+      "url": "https://{host}/settings/{portal}/audit-logs",
+      "universal_url": null,
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Settings (gear) > Account Management > Audit Log",
+      "skill": "hubspot-admin",
+      "docs_query": "view and export account activity history audit log",
+      "sources": [
+        "https://knowledge.hubspot.com/account-management/view-and-export-account-activity-history"
+      ],
+      "confidence": "inferred",
+      "notes": "URL inferred (no official page shows it). If the page heading does not match, open Settings (gear) and follow menu_path. Super Admin only. Views: All Logs, Login History, Security Activity (last 30 days); Summarize uses Breeze."
+    },
+    {
+      "key": "sandboxes",
+      "title": "Sandboxes",
+      "url": "https://{host}/settings/{portal}/sandboxes",
+      "universal_url": null,
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Settings (gear) > Account Management > Sandboxes",
+      "skill": "hubspot-admin",
+      "docs_query": "create sandbox deploy to production",
+      "sources": [
+        "https://knowledge.hubspot.com/account-management/deploy-sandbox-changes-to-production",
+        "https://knowledge.hubspot.com/account-management/set-up-a-hubspot-standard-sandbox-account",
+        "https://community.hubspot.com/t/what-is-the-domain-and-url-path-for-sandbox-accounts/85782"
+      ],
+      "confidence": "inferred",
+      "notes": "URL inferred (no official page shows it). If the page heading does not match, open Settings (gear) and follow menu_path. Create sandbox (standard sandbox; deploy to production only works with new standard sandboxes). A sandbox is its own account with its own Hub ID and the same URL structure, so switch accounts and check the Hub ID before editing. Up to 200,000 records per object."
+    },
+    {
+      "key": "privacy_consent",
+      "title": "Privacy & Consent (cookie banners)",
+      "url": "https://{host}/settings/{portal}/privacy-and-consent",
+      "universal_url": null,
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Settings (gear) > Privacy & Consent > Cookies tab",
+      "skill": "hubspot-admin",
+      "docs_query": "consent banner cookies privacy",
+      "sources": [
+        "https://knowledge.hubspot.com/privacy-and-consent/set-up-a-consent-banner-with-the-new-editor",
+        "https://knowledge.hubspot.com/privacy-and-consent/customize-your-consent-banner-with-the-new-editor"
+      ],
+      "confidence": "inferred",
+      "notes": "URL inferred (no official page shows it). If the page heading does not match, open Settings (gear) and follow menu_path. KB: if the Cookies page is blank, turn off cookie-blocking extensions or use an incognito window. The migration FAQ also places a Data Hosting tab here."
+    },
+    {
+      "key": "subscription_types",
+      "title": "Email subscription types",
+      "url": "https://{host}/settings/{portal}/marketing/email",
+      "universal_url": null,
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Settings (gear) > Marketing > Email > Subscription Types tab",
+      "skill": "hubspot-marketing",
+      "docs_query": "set up email subscription types",
+      "sources": [
+        "https://knowledge.hubspot.com/marketing-email/set-up-email-subscription-types",
+        "https://knowledge.hubspot.com/marketing-email/review-actively-used-subscription-types"
+      ],
+      "confidence": "inferred",
+      "notes": "URL inferred (no official page shows it). If the page heading does not match, open Settings (gear) and follow menu_path. Create subscription type (top right); Visibility Rules tab for segment-based rules; archive from the Actions menu."
+    },
+    {
+      "key": "tracking_code",
+      "title": "Tracking code",
+      "url": "https://{host}/settings/{portal}/analytics-and-tracking",
+      "universal_url": null,
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Settings (gear) > Tracking & Analytics > Tracking Code",
+      "skill": "hubspot-admin",
+      "docs_query": "install hubspot tracking code",
+      "sources": [
+        "https://knowledge.hubspot.com/reports/install-the-hubspot-tracking-code"
+      ],
+      "confidence": "inferred",
+      "notes": "URL inferred (no official page shows it). If the page heading does not match, open Settings (gear) and follow menu_path."
+    },
+    {
+      "key": "connected_apps",
+      "title": "Connected apps",
+      "url": "https://{host}/connected-apps/{portal}/installed",
+      "universal_url": "https://app.hubspot.com/l/connected-apps/installed",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Settings (gear) > Integrations > Connected Apps",
+      "skill": "hubspot-admin",
+      "docs_query": "connected apps data sync integrations",
+      "sources": [
+        "https://knowledge.hubspot.com/integrations/connect-and-use-hubspot-data-sync",
+        "https://knowledge.hubspot.com/integrations/manage-your-connected-apps"
+      ],
+      "confidence": "documented",
+      "notes": "Data sync apps are configured here after install. Installing apps (Marketplace icon in the top bar) and OAuth consent may need the user."
+    },
+    {
+      "key": "data_hosting",
+      "title": "Data hosting location (data center)",
+      "url": "https://{host}/account-and-billing/{portal}",
+      "universal_url": "https://app.hubspot.com/l/account-and-billing",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Account name > Account & Billing (bottom left, with subscriptions); KB also cites Settings > Account Defaults > Data Hosting tab and Settings > Privacy & Consent > Data Hosting tab",
+      "skill": "hubspot-migration",
+      "docs_query": "data hosting location data center migrate",
+      "sources": [
+        "https://community.hubspot.com/t/checking-hosting-location-for-free-account/91986",
+        "https://knowledge.hubspot.com/account/hubspot-cloud-infrastructure-and-data-hosting-frequently-asked-questions",
+        "https://community.hubspot.com/t/account-app-eu1-hubspot-com/47230"
+      ],
+      "confidence": "community",
+      "notes": "Sources disagree on where the tab lives. Faster check: the host in the address bar (app-eu1 = EU, Germany AWS region) or the Account Information API uiDomain and dataHostingLocation fields."
+    },
+    {
+      "key": "dev_overview",
+      "title": "Development overview",
+      "url": "https://{host}/developer-overview/{portal}",
+      "universal_url": null,
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Development (main navigation) > Overview",
+      "skill": "hubspot-api",
+      "docs_query": "development overview api usage projects",
+      "sources": [
+        "https://developers.hubspot.com/docs/getting-started/developer-overview"
+      ],
+      "confidence": "inferred",
+      "notes": "Menu documented; URL inferred. Sidebar: Overview, Projects, Legacy apps, Design manager, Monitoring, Keys, Domain, App listings. Legacy developer accounts were migrated to standard accounts on March 9, 2026, so this lives inside the normal account."
+    },
+    {
+      "key": "dev_projects",
+      "title": "Developer projects",
+      "url": "https://{host}/developer-projects/{portal}",
+      "universal_url": null,
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Development > Projects > click a project name",
+      "skill": "hubspot-api",
+      "docs_query": "developer projects apps build deploy",
+      "sources": [
+        "https://developers.hubspot.com/docs/getting-started/developer-overview",
+        "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot"
+      ],
+      "confidence": "inferred",
+      "notes": "Menu documented; URL inferred (one docs page reportedly spells it developer_projects). Project page: Details (build and deploy history), Settings tab (auto-deploy, delete app)."
+    },
+    {
+      "key": "legacy_apps",
+      "title": "Legacy apps (private and public)",
+      "url": "https://{host}/private-apps/{portal}",
+      "universal_url": null,
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Development > Legacy apps",
+      "skill": "hubspot-api",
+      "docs_query": "legacy private apps access token",
+      "sources": [
+        "https://developers.hubspot.com/docs/apps/legacy-apps/private-apps/overview",
+        "https://developers.hubspot.com/docs/apps/legacy-apps/public-apps/overview"
+      ],
+      "confidence": "inferred",
+      "notes": "Menu documented; URL inferred."
+    },
+    {
+      "key": "service_keys",
+      "title": "Service keys",
+      "url": "https://{host}/developer-overview/{portal}",
+      "universal_url": null,
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Development > Keys > Service keys",
+      "skill": "hubspot-api",
+      "docs_query": "account service keys create",
+      "sources": [
+        "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/account-service-keys"
+      ],
+      "confidence": "inferred",
+      "notes": "Menu documented; URL inferred (opens Development, then use the sidebar). Create service key is at the top right. Treat the key as a secret: store it in the vault, never in chat."
+    },
+    {
+      "key": "personal_access_key",
+      "title": "Personal access key (CLI) and developer API key",
+      "url": "https://{host}/developer-overview/{portal}",
+      "universal_url": null,
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Development > Keys > Personal access key (or Developer API key)",
+      "skill": "hubspot-api",
+      "docs_query": "personal access key hubspot cli",
+      "sources": [
+        "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot"
+      ],
+      "confidence": "inferred",
+      "notes": "Menu documented; URL inferred. A personal access key is tied to one user and one account and is used by the HubSpot CLI."
+    },
+    {
+      "key": "mcp_connectors",
+      "title": "MCP connectors (MCP auth apps)",
+      "url": "https://{host}/mcp-auth-apps/{portal}",
+      "universal_url": "https://app.hubspot.com/l/mcp-auth-apps/",
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Development > MCP Connectors",
+      "skill": "hubspot-api",
+      "docs_query": "create custom mcp connector remote mcp server",
+      "sources": [
+        "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-a-custom-mcp-connector",
+        "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server",
+        "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/remote-mcp-server-tools"
+      ],
+      "confidence": "documented",
+      "notes": "The universal link is shown in the official custom MCP connector doc. Create MCP connector (upper right): name, description, OAuth redirect URL, icon. Users who install a connector grant its scopes and must re-install when scopes change."
+    },
+    {
+      "key": "dev_monitoring",
+      "title": "Monitoring (API usage and logs)",
+      "url": "https://{host}/developer-overview/{portal}",
+      "universal_url": null,
+      "needs": [
+        "portal"
+      ],
+      "menu_path": "Development > Monitoring",
+      "skill": "hubspot-api",
+      "docs_query": "api usage logging monitoring apps",
+      "sources": [
+        "https://developers.hubspot.com/docs/getting-started/developer-overview"
+      ],
+      "confidence": "inferred",
+      "notes": "Menu documented; URL inferred."
+    }
+  ]
+}

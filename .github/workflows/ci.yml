@@ -1,0 +1,45 @@
+name: Verify toolkit
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, python: '3.9'}
+          - {os: ubuntu-latest, python: '3.12'}
+          - {os: macos-latest, python: '3.12'}
+          - {os: windows-latest, python: '3.12'}
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install into a throwaway home (what an agent runs)
+        shell: bash
+        run: HSHUB_INSTALL_HOME="$RUNNER_TEMP/home" python install.py
+      - name: Offline tests
+        run: python -m unittest discover -s tests -v
+      - name: MCP smoke test
+        shell: bash
+        run: |
+          printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18"}}' '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | python hshub.py mcp | python -c "import json,sys; r=[json.loads(l) for l in sys.stdin]; assert len(r[1]['result']['tools'])>=11; print('MCP ok')"
+  stock-mac:
+    # The Python that ships with macOS (3.9), on a clean PATH: what a non-technical user's Mac has.
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install and test with /usr/bin/python3
+        env:
+          PATH: /usr/bin:/bin:/usr/sbin:/sbin
+        run: |
+          /usr/bin/python3 --version
+          HSHUB_INSTALL_HOME="$RUNNER_TEMP/home" ./install.sh
+          ls "$RUNNER_TEMP/home/.claude/skills"
+          /usr/bin/python3 -m unittest discover -s tests
+          ./hshub docs search "deduplicate contacts" --limit 2

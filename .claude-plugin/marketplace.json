@@ -1,0 +1,7 @@
+{
+  "name": "hubspot-super-hub",
+  "owner": { "name": "jbellsolutions" },
+  "plugins": [
+    { "name": "hubspot-super-hub", "source": "./", "description": "HubSpot operator skills, CLI, MCP and documentation", "version": "0.2.0" }
+  ]
+}

@@ -1,0 +1,1890 @@
+[
+  {
+    "videoId": "JuE9HWY8gTg",
+    "url": "https://www.youtube.com/watch?v=JuE9HWY8gTg",
+    "title": "HubSpot Workflows: The COMPLETE Guide (2024)",
+    "channel": "HubSpot",
+    "published": "2024-03-29",
+    "durationSeconds": 1145,
+    "views": 88785,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "workflows",
+      "enrollment triggers",
+      "goals",
+      "suppression",
+      "testing",
+      "action logs"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Official HubSpot walkthrough of the legacy workflows tool: triggers, actions, execution timing, goals, suppression lists, unenrollment from other workflows and testing. Recorded before the Agent Hub workflow builder, so menus and the canvas differ from the Dec 2026 default builder.",
+    "takeaways": [
+      "Set a workflow goal so contacts leave once they convert.",
+      "Use suppression lists and the option to remove contacts from other workflows when they enroll.",
+      "Limit actions to business days and times.",
+      "Preview with a real contact and check action logs for errors before trusting a workflow."
+    ],
+    "timestamps": [
+      {
+        "t": "08:01",
+        "note": "Execution timing: run actions on set days and times"
+      },
+      {
+        "t": "08:35",
+        "note": "Workflow goals and goal conversion"
+      },
+      {
+        "t": "10:30",
+        "note": "Action logs and error alerts"
+      },
+      {
+        "t": "12:00",
+        "note": "Unenroll from other workflows"
+      },
+      {
+        "t": "13:06",
+        "note": "Suppression lists"
+      },
+      {
+        "t": "16:00",
+        "note": "Preview and test with a contact"
+      }
+    ],
+    "credibility": "Official HubSpot channel, high views. Legacy editor UI (2024); concepts still valid.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "fpGsm7GTNQw",
+    "url": "https://www.youtube.com/watch?v=fpGsm7GTNQw",
+    "title": "The Complete Guide to Marketing Automation with HubSpot",
+    "channel": "HubSpot Academy",
+    "published": "2025-02-17",
+    "durationSeconds": 480,
+    "views": 14208,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "marketing automation",
+      "forms",
+      "workflow templates",
+      "nurture"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "HubSpot Academy builds a simple automated nurture: a form that captures first name, a workflow started from a template, and the first email, then lists automation best practices.",
+    "takeaways": [
+      "Collect first name on the form so emails can be personalized.",
+      "Start from a workflow template when the scenario matches.",
+      "Keep automation simple and personalized."
+    ],
+    "timestamps": [
+      {
+        "t": "02:35",
+        "note": "Add and require a first name field"
+      },
+      {
+        "t": "03:45",
+        "note": "Create a workflow from a template"
+      },
+      {
+        "t": "05:27",
+        "note": "Add the first email to the workflow"
+      },
+      {
+        "t": "06:29",
+        "note": "Automation best practices"
+      }
+    ],
+    "credibility": "Official HubSpot Academy content.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "sjAkl8pwLgg",
+    "url": "https://www.youtube.com/watch?v=sjAkl8pwLgg",
+    "title": "How to do Lead Nurturing with Marketing Automation on HubSpot",
+    "channel": "HubSpot Academy",
+    "published": "2024-09-12",
+    "durationSeconds": 479,
+    "views": 9814,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "lead nurturing",
+      "workflow goals",
+      "delays",
+      "buyer journey"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "HubSpot Academy explains the lead management process and builds a stage-based nurture with spaced emails and a measurable goal set before launch.",
+    "takeaways": [
+      "Define a measurable nurture goal (example: 15 percent of leads convert within 3 months).",
+      "Write one email per buyer journey stage with a clear CTA.",
+      "Space emails with delays.",
+      "Set the workflow goal before turning the nurture on."
+    ],
+    "timestamps": [
+      {
+        "t": "00:36",
+        "note": "Five parts of lead management"
+      },
+      {
+        "t": "01:50",
+        "note": "Nurture strategy and goal"
+      },
+      {
+        "t": "05:10",
+        "note": "Adding 7-day delays"
+      },
+      {
+        "t": "06:10",
+        "note": "Setting the workflow goal"
+      }
+    ],
+    "credibility": "Official HubSpot Academy content.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "dKSO4DTuYeY",
+    "url": "https://www.youtube.com/watch?v=dKSO4DTuYeY",
+    "title": "Create your first HubSpot workflow: HubSpot automation workflow tutorial for beginners",
+    "channel": "On The Fuze I HubSpot Experts",
+    "published": "2025-11-21",
+    "durationSeconds": 1332,
+    "views": 29457,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "workflows basics",
+      "goals",
+      "naming conventions",
+      "troubleshooting enrollment"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Beginner tutorial on the parts of a workflow (trigger, actions, goal) with a closed-won handoff example, common mistakes and how to troubleshoot contacts that do not enroll.",
+    "takeaways": [
+      "Every workflow needs a trigger, actions and a goal that defines when to stop.",
+      "Use a goal such as lifecycle stage equals customer to exit nurtures.",
+      "Pick the right workflow object type and name workflows clearly.",
+      "Check enrollment history and re-enrollment settings when records do not enroll."
+    ],
+    "timestamps": [
+      {
+        "t": "01:54",
+        "note": "The goal defines success and when to stop"
+      },
+      {
+        "t": "06:20",
+        "note": "Closed-won handoff workflow"
+      },
+      {
+        "t": "12:41",
+        "note": "Goal: lifecycle stage equals customer"
+      },
+      {
+        "t": "15:50",
+        "note": "Workflow type and naming conventions"
+      },
+      {
+        "t": "19:00",
+        "note": "Mistake: forgetting time zones"
+      },
+      {
+        "t": "19:52",
+        "note": "Troubleshooting enrollment"
+      }
+    ],
+    "credibility": "HubSpot partner agency (self-described elite partner), high views, 2025 legacy editor UI.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "TsCX1yuK9I8",
+    "url": "https://www.youtube.com/watch?v=TsCX1yuK9I8",
+    "title": "The Complete Guide to Building HubSpot Workflows From Scratch",
+    "channel": "HubSpot Hacks",
+    "published": "2026-07-20",
+    "durationSeconds": 1729,
+    "views": 2497,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "workflows",
+      "re-enrollment",
+      "branches",
+      "AI actions",
+      "HubSpot Credits",
+      "error handling",
+      "go to action"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Detailed July 2026 build of workflows from scratch: naming conventions, trigger and re-enrollment limits, branches, AI actions that use credits, error branches, go-to actions, execution windows and Enterprise anomaly alerts.",
+    "takeaways": [
+      "Name every workflow with a consistent convention.",
+      "Cross-object association triggers cannot be used for re-enrollment.",
+      "AI actions marked with a link icon use HubSpot Credits.",
+      "Use the none-met branch as an Error step that alerts an admin.",
+      "Enrolling existing records can push many contacts into email steps at once."
+    ],
+    "timestamps": [
+      {
+        "t": "02:05",
+        "note": "Naming conventions"
+      },
+      {
+        "t": "09:06",
+        "note": "Re-enrollment limits for association triggers"
+      },
+      {
+        "t": "11:30",
+        "note": "AI actions and credits"
+      },
+      {
+        "t": "18:27",
+        "note": "Error branch for none-met"
+      },
+      {
+        "t": "22:33",
+        "note": "Action logs"
+      },
+      {
+        "t": "22:45",
+        "note": "Execution days, hours and pause dates"
+      },
+      {
+        "t": "23:25",
+        "note": "Enterprise workflow issue and enrollment alerts"
+      },
+      {
+        "t": "24:37",
+        "note": "Warning on enrolling existing contacts"
+      },
+      {
+        "t": "26:40",
+        "note": "Go to action"
+      }
+    ],
+    "credibility": "HubSpot Hacks is run by the agency Simple Strat (per its descriptions); current 2026 UI; original transcript track was Arabic, English track read.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "fRmzKKpuhxQ",
+    "url": "https://www.youtube.com/watch?v=fRmzKKpuhxQ",
+    "title": "7 Must Have HubSpot Workflows for Sales",
+    "channel": "HubSpot Hacks",
+    "published": "2024-07-17",
+    "durationSeconds": 1043,
+    "views": 12138,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "sales workflows",
+      "lead rotation",
+      "internal notifications",
+      "deal creation",
+      "deal hygiene"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Seven sales workflows: rotate new leads, alert owners on high-intent page views, create deals when meetings are booked, flag open deals with no next activity, and closed-won follow-ups for payments and quotes.",
+    "takeaways": [
+      "Rotate leads to a team so staffing changes need no workflow edits.",
+      "Create an immediate task when an owned contact views the pricing page.",
+      "Meeting links count as form submissions and can trigger deal creation.",
+      "Use Next activity date to find open deals with no next step."
+    ],
+    "timestamps": [
+      {
+        "t": "02:11",
+        "note": "Rotate record to owner"
+      },
+      {
+        "t": "04:25",
+        "note": "High-intent page alert"
+      },
+      {
+        "t": "06:35",
+        "note": "Meeting links count as form submissions"
+      },
+      {
+        "t": "08:31",
+        "note": "Open deals missing next activity"
+      },
+      {
+        "t": "13:08",
+        "note": "Closed-won workflows for payments and quotes"
+      }
+    ],
+    "credibility": "HubSpot Hacks (Simple Strat); July 2024 legacy editor UI.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "vW65jPIBXZ4",
+    "url": "https://www.youtube.com/watch?v=vW65jPIBXZ4",
+    "title": "HubSpot Automation & Workflow FAQs: Sequences vs Workflows, Lead Routing & Spam Prevention",
+    "channel": "The Gist - HubSpot Strategists",
+    "published": "2026-03-09",
+    "durationSeconds": 781,
+    "views": 421,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "automation FAQ",
+      "sequences vs workflows",
+      "lead routing",
+      "follow-up emails"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "CJ Mau answers common automation questions, including lead routing before follow-up and when to use a sequence versus a workflow.",
+    "takeaways": [
+      "Assign the owner first, then send the follow-up.",
+      "Automated follow-up emails need Marketing Hub Professional or Enterprise.",
+      "Sequences send one-to-one emails and stop on reply or booking; workflows send designed emails at a set rate.",
+      "The video says automatic sequence enrollment needs Enterprise; verify for the account."
+    ],
+    "timestamps": [
+      {
+        "t": "01:08",
+        "note": "Follow-up and owner assignment"
+      },
+      {
+        "t": "07:32",
+        "note": "Workflow vs sequence"
+      },
+      {
+        "t": "08:10",
+        "note": "Sequence enrollment"
+      },
+      {
+        "t": "08:49",
+        "note": "Sequences stop on reply or meeting"
+      }
+    ],
+    "credibility": "The Gist, founded by CJ Mau; HubSpot strategy channel; 2026 recording.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "ODQxoGG3CC4",
+    "url": "https://www.youtube.com/watch?v=ODQxoGG3CC4",
+    "title": "HubSpot CRM Tutorial: How to Create HubSpot Workflows in 2027",
+    "channel": "Matt Stefan | Hubjoy",
+    "published": "2026-09-14",
+    "durationSeconds": 2257,
+    "views": 1790,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "workflows",
+      "triggers",
+      "run-once stamps",
+      "lead routing",
+      "custom code"
+    ],
+    "level": "advanced",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Practitioner tutorial on building workflows that run reliably: choosing event versus filter triggers, stamping properties so workflows run once, routing and follow-up, and catching custom code errors.",
+    "takeaways": [
+      "Use property-changed event triggers when timing matters; filter triggers with re-enrollment are checked periodically.",
+      "Stamp a First contacted property and require it to be unknown to run once.",
+      "Branch on custom code output to catch errors."
+    ],
+    "timestamps": [
+      {
+        "t": "02:49",
+        "note": "Filter vs event triggers"
+      },
+      {
+        "t": "06:05",
+        "note": "First contacted stamp"
+      },
+      {
+        "t": "19:17",
+        "note": "Custom code error branch"
+      }
+    ],
+    "credibility": "Independent consultant (Hubjoy); Sep 2026 recording. Description promotes audits and templates; links not opened.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "j1kb5hEZen0",
+    "url": "https://www.youtube.com/watch?v=j1kb5hEZen0",
+    "title": "Optimization: Things Every HubSpot Admins Needs to Know | UNBOUND 2026 | HubSpot Live",
+    "channel": "HubSpot Live",
+    "published": "2026-10-28",
+    "durationSeconds": 2682,
+    "views": 544,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "segments",
+      "Agent Hub",
+      "workflows vs agents",
+      "portal optimization"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Kyle Jepson of HubSpot Academy at UNBOUND 2026 on optimizing a portal: segment building with per-filter counts, static segments as snapshots, and the shift from record-centric workflows to process thinking with agents.",
+    "takeaways": [
+      "Each filter in a segment shows how many records match; remove filters that add nothing.",
+      "Static segments are snapshots until you edit them.",
+      "Workflows repeat the same steps; agents figure out the steps.",
+      "Design processes, not just records moving through workflows."
+    ],
+    "timestamps": [
+      {
+        "t": "05:54",
+        "note": "Per-filter record counts in segments"
+      },
+      {
+        "t": "06:42",
+        "note": "Static segments are snapshots"
+      },
+      {
+        "t": "29:31",
+        "note": "Workflows vs agents"
+      },
+      {
+        "t": "31:53",
+        "note": "Build processes, not record flows"
+      }
+    ],
+    "credibility": "Official HubSpot Live recording of an UNBOUND 2026 session by a HubSpot Academy instructor.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "nc0vUcHg0lA",
+    "url": "https://www.youtube.com/watch?v=nc0vUcHg0lA",
+    "title": "How to Automate Lifecycle Stages using HubSpot Workflows",
+    "channel": "ClearPivot",
+    "published": "2025-10-06",
+    "durationSeconds": 212,
+    "views": 277,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "lifecycle stages",
+      "form triggers",
+      "edit record"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Short tutorial that sets a lifecycle stage automatically when a form is submitted, using a form event trigger and an Edit record action, with naming and testing tips.",
+    "takeaways": [
+      "Use the form submission event as the trigger.",
+      "Use Edit record to set lifecycle stage.",
+      "Name workflows by exactly what they do.",
+      "Use the test option to see affected records before turning on."
+    ],
+    "timestamps": [
+      {
+        "t": "00:50",
+        "note": "Descriptive workflow name"
+      },
+      {
+        "t": "01:26",
+        "note": "Form submission event trigger"
+      },
+      {
+        "t": "02:10",
+        "note": "Edit record: lifecycle stage"
+      },
+      {
+        "t": "02:38",
+        "note": "Test before turning on"
+      }
+    ],
+    "credibility": "HubSpot agency ClearPivot; correct, current mechanics.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "JfEc7kqVXao",
+    "url": "https://www.youtube.com/watch?v=JfEc7kqVXao",
+    "title": "Lifecycle Stages + Lead Statuses should be 100% automated",
+    "channel": "HubSpot Data Analytics by MergeYourData",
+    "published": "2025-02-14",
+    "durationSeconds": 397,
+    "views": 665,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "lifecycle stages",
+      "lead status",
+      "automation"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Dan Saavedra argues lifecycle stages and lead statuses should be automated nearly all the time, with lifecycle stages moving forward only and lead status showing where someone is in the sales process.",
+    "takeaways": [
+      "Automate lifecycle and lead status 90 percent or more of the time.",
+      "Lifecycle stages are designed to move forward only.",
+      "Use lead status (or the leads object) for back-and-forth sales states."
+    ],
+    "timestamps": [
+      {
+        "t": "00:33",
+        "note": "Automate 90 percent plus"
+      },
+      {
+        "t": "00:56",
+        "note": "Lifecycle stages only move forward"
+      },
+      {
+        "t": "01:22",
+        "note": "Use lead status instead of resetting stages"
+      },
+      {
+        "t": "02:10",
+        "note": "Leads object or lead status"
+      }
+    ],
+    "credibility": "MergeYourData, HubSpot data consultancy; opinion matches HubSpot KB on forward-only lifecycle.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "-xAhD02yxJ4",
+    "url": "https://www.youtube.com/watch?v=-xAhD02yxJ4",
+    "title": "Stop Creating Deals by Hand: Automate It with HubSpot Workflows",
+    "channel": "HubSpot Hacks",
+    "published": "2025-09-03",
+    "durationSeconds": 605,
+    "views": 776,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "deal automation",
+      "meetings",
+      "duplicate prevention"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Shows how to create deals automatically when a meeting is booked, using meeting types and a guard that blocks enrollment when the contact already has an open deal.",
+    "takeaways": [
+      "Create deals from booked meetings instead of by hand.",
+      "Use meeting types to target the right meetings.",
+      "Block enrollment when an associated deal is open, or allow it when the contact has no associated deals."
+    ],
+    "timestamps": [
+      {
+        "t": "00:01",
+        "note": "Use case: deal on meeting booked"
+      },
+      {
+        "t": "00:50",
+        "note": "Meeting types in settings"
+      },
+      {
+        "t": "03:10",
+        "note": "Open-deal guard in the trigger"
+      },
+      {
+        "t": "04:20",
+        "note": "Number of associated deals is unknown"
+      }
+    ],
+    "credibility": "HubSpot Hacks (Simple Strat); Sep 2025.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "sz3z_3ZiToI",
+    "url": "https://www.youtube.com/watch?v=sz3z_3ZiToI",
+    "title": "Post-Service Automation in HubSpot: Review, Reactivate, Repeat",
+    "channel": "HubSpot Excellence",
+    "published": "2025-11-18",
+    "durationSeconds": 608,
+    "views": 131,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "post-service automation",
+      "feedback surveys",
+      "reviews",
+      "reactivation"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Part of a field-service series: when a job reaches a completed, awaiting review stage, send a satisfaction survey, ask happy customers for a Google review, follow up with unhappy ones, and segment respondents for repeat business.",
+    "takeaways": [
+      "Add a pipeline stage that triggers post-service follow-up.",
+      "Send a CSAT survey by email (Service Hub feature).",
+      "Route happy customers to a Google review link and unhappy ones to follow-up questions.",
+      "Build a segment from survey responses for reactivation."
+    ],
+    "timestamps": [
+      {
+        "t": "01:00",
+        "note": "Pipeline stage completed, awaiting review"
+      },
+      {
+        "t": "01:29",
+        "note": "Creating a feedback survey"
+      },
+      {
+        "t": "03:08",
+        "note": "Follow-up questions for unhappy customers"
+      },
+      {
+        "t": "03:54",
+        "note": "Google review link"
+      },
+      {
+        "t": "08:24",
+        "note": "Segment by survey response"
+      }
+    ],
+    "credibility": "HubSpot Excellence (Jasper, certified HubSpot consultant); directly relevant to installers.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "ZKZT1QwGR8I",
+    "url": "https://www.youtube.com/watch?v=ZKZT1QwGR8I",
+    "title": "HubSpot Lead Scoring Explained: Setup, Thresholds, and Sales Handoff",
+    "channel": "HubSpot Hacks",
+    "published": "2026-07-06",
+    "durationSeconds": 960,
+    "views": 1767,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "lead scoring",
+      "fit vs engagement",
+      "score limits",
+      "negative points"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Walkthrough of the current lead scoring tool: engagement, fit and combined scores, property and event groups, score limits, negative points and handoff thresholds.",
+    "takeaways": [
+      "Combined scores set limits for property groups and event groups.",
+      "Start with a -100 to 100 range for a first score.",
+      "Use property groups such as demographics and location.",
+      "Subtract points for disqualifiers."
+    ],
+    "timestamps": [
+      {
+        "t": "01:13",
+        "note": "Score types"
+      },
+      {
+        "t": "02:13",
+        "note": "Combined score limits"
+      },
+      {
+        "t": "02:52",
+        "note": "Recommended starting range"
+      },
+      {
+        "t": "04:32",
+        "note": "Location property group"
+      },
+      {
+        "t": "05:39",
+        "note": "Adding and subtracting points"
+      }
+    ],
+    "credibility": "HubSpot Hacks (Simple Strat); Jul 2026, current tool.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "K2LUHYj0WSQ",
+    "url": "https://www.youtube.com/watch?v=K2LUHYj0WSQ",
+    "title": "2026 HubSpot Lead Scoring Tutorial: How to create lead scoring in HubSpot",
+    "channel": "On The Fuze I HubSpot Experts",
+    "published": "2026-03-03",
+    "durationSeconds": 783,
+    "views": 5135,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "lead scoring",
+      "fit vs engagement",
+      "routing"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Explains splitting lead scores into fit and engagement and using a two-by-two to route leads: sales now, nurture, automate, or clean up.",
+    "takeaways": [
+      "Fit measures match to ICP; engagement measures buying signals.",
+      "High fit and high engagement go to sales immediately.",
+      "High fit and low engagement go to nurture.",
+      "Statistics quoted in the intro are uncited; do not reuse them."
+    ],
+    "timestamps": [
+      {
+        "t": "01:12",
+        "note": "Uncited improvement and response-time claims"
+      },
+      {
+        "t": "02:33",
+        "note": "Fit score definition"
+      },
+      {
+        "t": "03:20",
+        "note": "Two-by-two segmentation"
+      },
+      {
+        "t": "04:10",
+        "note": "Low fit, low engagement cleanup"
+      }
+    ],
+    "credibility": "On The Fuze (self-described elite partner); Mar 2026; framework sound, numbers unverified.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "WilDbJzwqLg",
+    "url": "https://www.youtube.com/watch?v=WilDbJzwqLg",
+    "title": "How To Use Hubspot's New Lead Scoring Tool",
+    "channel": "Weidert Group, Inc",
+    "published": "2025-07-24",
+    "durationSeconds": 325,
+    "views": 256,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "lead scoring",
+      "decay",
+      "legacy score sunset"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Short guide to the new lead scoring tool that replaced score properties: fit vs engagement scores, event groups with limits, and decay to keep intent fresh.",
+    "takeaways": [
+      "Legacy score properties were replaced by the lead scoring tool.",
+      "Fit scores use attributes; engagement scores use actions.",
+      "Prefer decay over hard timeframes for engagement."
+    ],
+    "timestamps": [
+      {
+        "t": "00:07",
+        "note": "Legacy score sunset"
+      },
+      {
+        "t": "00:40",
+        "note": "Fit vs engagement"
+      },
+      {
+        "t": "00:58",
+        "note": "Event group and score limit"
+      },
+      {
+        "t": "02:46",
+        "note": "Decay option"
+      }
+    ],
+    "credibility": "Weidert Group, long-standing HubSpot agency; Jul 2025.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "1puVrT7jqwQ",
+    "url": "https://www.youtube.com/watch?v=1puVrT7jqwQ",
+    "title": "HubSpot Email Marketing Tutorial 2026: Setup, Automation & Reporting | HubSpot Excellence",
+    "channel": "HubSpot Excellence",
+    "published": "2025-09-02",
+    "durationSeconds": 2051,
+    "views": 8411,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "marketing email",
+      "subscription types",
+      "personalization",
+      "sending domains",
+      "tracking"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Step-by-step email marketing setup and automation tutorial: email settings, personalization defaults, subscription types and preferences pages, tracking, sending domains, and attaching subscription types to forms.",
+    "takeaways": [
+      "Set contact property defaults for personalization tokens.",
+      "Describe each subscription type clearly.",
+      "Keep tracking settings on.",
+      "Attach subscription types to sign-up forms."
+    ],
+    "timestamps": [
+      {
+        "t": "02:31",
+        "note": "Personalization defaults"
+      },
+      {
+        "t": "02:54",
+        "note": "Subscription preferences pages"
+      },
+      {
+        "t": "03:14",
+        "note": "Subscription types"
+      },
+      {
+        "t": "04:16",
+        "note": "Email sending domains"
+      },
+      {
+        "t": "05:14",
+        "note": "Subscription types on forms"
+      }
+    ],
+    "credibility": "HubSpot Excellence (certified HubSpot consultant); Sep 2025, titled 2026.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "JpEbNr4wiQs",
+    "url": "https://www.youtube.com/watch?v=JpEbNr4wiQs",
+    "title": "Optimize Your Marketing Emails in HubSpot | Strategic HubSpot Tutorial",
+    "channel": "The Gist - HubSpot Strategists",
+    "published": "2025-04-28",
+    "durationSeconds": 532,
+    "views": 484,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "marketing email",
+      "editor",
+      "saved sections",
+      "send settings"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "CJ Mau shows how to build and optimize marketing emails in the drag-and-drop editor, including saved sections and the send settings that matter.",
+    "takeaways": [
+      "Use suppression on sends.",
+      "Build with drag-and-drop sections and save reusable sections.",
+      "Set from address, subject line, preview text and subscription type deliberately."
+    ],
+    "timestamps": [
+      {
+        "t": "00:38",
+        "note": "Example send with suppression"
+      },
+      {
+        "t": "02:36",
+        "note": "Drag-and-drop sections"
+      },
+      {
+        "t": "03:42",
+        "note": "Saving a section"
+      },
+      {
+        "t": "07:32",
+        "note": "From, subject, preview text, subscription type"
+      }
+    ],
+    "credibility": "The Gist (CJ Mau); Apr 2025; editor look changed again in Nov 2026.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "GRVmC56BAhY",
+    "url": "https://www.youtube.com/watch?v=GRVmC56BAhY",
+    "title": "How to Set Up a Newsletter Subscription System in HubSpot | Strategic HubSpot Tutorial",
+    "channel": "The Gist - HubSpot Strategists",
+    "published": "2025-03-10",
+    "durationSeconds": 439,
+    "views": 2980,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "newsletter",
+      "subscription types",
+      "segmentation",
+      "welcome nurture"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Builds a simple newsletter subscription system: a dedicated subscription type, a sign-up form, persona-based segmentation and an optional short welcome nurture before the monthly send.",
+    "takeaways": [
+      "Create a subscription type for the newsletter; every marketing email needs one.",
+      "Preferences pages list subscription types for recipients.",
+      "Segment by persona for occasional tailored sends.",
+      "Add a short welcome nurture for new subscribers."
+    ],
+    "timestamps": [
+      {
+        "t": "00:46",
+        "note": "Create the subscription type"
+      },
+      {
+        "t": "01:04",
+        "note": "Manage preferences behavior"
+      },
+      {
+        "t": "02:51",
+        "note": "Persona segmentation"
+      },
+      {
+        "t": "06:19",
+        "note": "Welcome nurture idea"
+      }
+    ],
+    "credibility": "The Gist (CJ Mau), Strategic HubSpot Tutorial series; Mar 2025.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "TT3BAy5LtQY",
+    "url": "https://www.youtube.com/watch?v=TT3BAy5LtQY",
+    "title": "Email List Decay: The Silent Growth Killer | UNBOUND 2026 | HubSpot Live",
+    "channel": "HubSpot Live",
+    "published": "2026-10-09",
+    "durationSeconds": 2239,
+    "views": 538,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "deliverability",
+      "list decay",
+      "validation"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "UNBOUND 2026 session by an email validation vendor on how email lists decay over time and why delivered rate is not inbox placement.",
+    "takeaways": [
+      "Delivered does not mean inboxed.",
+      "Lists decay every year; validate old lists before sending.",
+      "Statistics are vendor claims."
+    ],
+    "timestamps": [
+      {
+        "t": "08:52",
+        "note": "Delivered rate vs reality"
+      },
+      {
+        "t": "10:03",
+        "note": "Decay is real"
+      },
+      {
+        "t": "10:26",
+        "note": "Claim: 28 percent of lists go bad each year"
+      }
+    ],
+    "credibility": "Recorded by HubSpot Live at UNBOUND 2026; speaker is from ZeroBounce (vendor view).",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "4IEH21UN0lA",
+    "url": "https://www.youtube.com/watch?v=4IEH21UN0lA",
+    "title": "How To Improve Email Deliverability in HubSpot",
+    "channel": "Neighbourhood Co.",
+    "published": "2024-02-13",
+    "durationSeconds": 544,
+    "views": 862,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "deliverability",
+      "bounces",
+      "sender reputation"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Explains how bounces and unengaged sends hurt sender reputation and how to use HubSpot bounce tools to list and remove hard-bounced contacts.",
+    "takeaways": [
+      "Sending to non-existent addresses damages reputation.",
+      "Build a list of hard-bounced contacts.",
+      "Remove hard bounces from the CRM so they stop hurting deliverability."
+    ],
+    "timestamps": [
+      {
+        "t": "00:54",
+        "note": "Reputation and spam signals"
+      },
+      {
+        "t": "01:35",
+        "note": "Email bounce tools"
+      },
+      {
+        "t": "01:53",
+        "note": "Hard bounce list"
+      },
+      {
+        "t": "02:32",
+        "note": "Removing hard bounces"
+      }
+    ],
+    "credibility": "Neighbourhood (self-described Diamond HubSpot partner, Australia); Feb 2024.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "qp78o4bZn8w",
+    "url": "https://www.youtube.com/watch?v=qp78o4bZn8w",
+    "title": "HubSpot's New Nurture Agent | Unbound 26",
+    "channel": "HubSpot Excellence",
+    "published": "2026-09-17",
+    "durationSeconds": 124,
+    "views": 466,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "nurture agent",
+      "AI personalization",
+      "A/B testing",
+      "loan applications",
+      "win-back"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Short UNBOUND 2026 interview on the new nurture agent, which rewrites automated emails per contact from CRM data, shows its reasoning per run, and has built-in A/B testing against the original email.",
+    "takeaways": [
+      "The agent rewrites subject and body using available data, email intent and target CTA.",
+      "Preview real agent runs and the reasoning behind them.",
+      "Set the percentage of contacts that get the rewritten email and compare results.",
+      "Named use cases: loan applications, customer win-back, educational content."
+    ],
+    "timestamps": [
+      {
+        "t": "00:07",
+        "note": "What the nurture agent does"
+      },
+      {
+        "t": "00:57",
+        "note": "Built-in A/B testing"
+      },
+      {
+        "t": "01:24",
+        "note": "Loan applications use case"
+      },
+      {
+        "t": "01:28",
+        "note": "Customer win-back"
+      },
+      {
+        "t": "01:39",
+        "note": "Educational content"
+      }
+    ],
+    "credibility": "HubSpot Excellence interviewing HubSpot staff at UNBOUND 2026; product claims are HubSpot marketing.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "5RNtNAGau8k",
+    "url": "https://www.youtube.com/watch?v=5RNtNAGau8k",
+    "title": "[2026] HubSpot Beginner's Tutorial: Create and Customize Forms",
+    "channel": "On The Fuze I HubSpot Experts",
+    "published": "2025-04-09",
+    "durationSeconds": 408,
+    "views": 2258,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "forms",
+      "fields",
+      "styling",
+      "embedding"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Beginner tutorial for creating and customizing a HubSpot form: templates, adding and requiring fields, CAPTCHA, styling and the three ways to publish.",
+    "takeaways": [
+      "Start from a standard template when new.",
+      "Make key fields required.",
+      "Add CAPTCHA to reduce spam.",
+      "Publish on a HubSpot page, by embed code or as a shareable link."
+    ],
+    "timestamps": [
+      {
+        "t": "00:33",
+        "note": "Create form"
+      },
+      {
+        "t": "01:31",
+        "note": "Adding fields"
+      },
+      {
+        "t": "02:19",
+        "note": "Required fields and CAPTCHA"
+      },
+      {
+        "t": "04:25",
+        "note": "Style tab"
+      },
+      {
+        "t": "05:36",
+        "note": "Publishing options"
+      }
+    ],
+    "credibility": "On The Fuze; Apr 2025 (titled 2026); progressive fields not covered, which suits the updated editor.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "jX6dRH-gNDg",
+    "url": "https://www.youtube.com/watch?v=jX6dRH-gNDg",
+    "title": "How to Use HubSpot’s CTA Tool for Popups, Banners & Slide-Ins | Convert Website Visitors Fast",
+    "channel": "Yodelpop Marketing",
+    "published": "2025-07-09",
+    "durationSeconds": 910,
+    "views": 533,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "CTAs",
+      "pop-ups",
+      "forms",
+      "newsletter growth"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Builds a pop-up CTA with an embedded form in the current CTA tool, including creating the form inside the pop-up tool and naming it for a newsletter offer.",
+    "takeaways": [
+      "Find the CTA tool under Marketing, CTAs.",
+      "Drag a form module into a pop-up.",
+      "Create the form directly in the pop-up tool and open the full editor if needed."
+    ],
+    "timestamps": [
+      {
+        "t": "00:34",
+        "note": "CTA tool and pop-up type"
+      },
+      {
+        "t": "01:19",
+        "note": "Form module in a pop-up"
+      },
+      {
+        "t": "01:38",
+        "note": "Create a form inside the tool"
+      },
+      {
+        "t": "03:47",
+        "note": "Naming the pop-up for a newsletter"
+      }
+    ],
+    "credibility": "Yodelpop Marketing agency; Jul 2025; matches KB that legacy pop-up forms are sunset.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "DG2Ow8TT450",
+    "url": "https://www.youtube.com/watch?v=DG2Ow8TT450",
+    "title": "HubSpot Marketing: How To Create a Landing Page on HubSpot step-by-step",
+    "channel": "On The Fuze I HubSpot Experts",
+    "published": "2026-05-28",
+    "durationSeconds": 1714,
+    "views": 2403,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "landing pages",
+      "themes",
+      "AI page generation",
+      "forms",
+      "thank-you pages",
+      "page speed"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "End-to-end lead magnet landing page build with theme and brand kit, AI generation, form placement, delivery automation, publishing and the four most common landing page mistakes.",
+    "takeaways": [
+      "Use the active theme tied to your brand kit and a single-column template.",
+      "Place the form above the fold on desktop and under the hero on mobile.",
+      "Automate asset delivery on form submission.",
+      "One CTA, no navigation, fast mobile load, and a real thank-you page strategy."
+    ],
+    "timestamps": [
+      {
+        "t": "04:46",
+        "note": "Theme and brand kit"
+      },
+      {
+        "t": "05:48",
+        "note": "Generate with AI prompt"
+      },
+      {
+        "t": "08:29",
+        "note": "Adaptive testing and global theme styles"
+      },
+      {
+        "t": "10:48",
+        "note": "Form placement"
+      },
+      {
+        "t": "14:17",
+        "note": "Delivery automation"
+      },
+      {
+        "t": "24:59",
+        "note": "Four landing page mistakes"
+      },
+      {
+        "t": "26:39",
+        "note": "Thank-you page strategy"
+      }
+    ],
+    "credibility": "On The Fuze; May 2026; statistics in the video are uncited.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "VdeusSBqs8c",
+    "url": "https://www.youtube.com/watch?v=VdeusSBqs8c",
+    "title": "How to Create Personalized Landing Pages in HubSpot Using Smart Content",
+    "channel": "HubSpot Hacks",
+    "published": "2026-10-23",
+    "durationSeconds": 575,
+    "views": 329,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "smart content",
+      "landing pages",
+      "personalization"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Shows how one landing page URL can display different content by segment, lifecycle stage, country or device using smart rules, with previews on desktop and mobile.",
+    "takeaways": [
+      "Smart rules can use segment membership, lifecycle stage, country and device.",
+      "Preview as different visitors and on mobile.",
+      "Always design a strong default version."
+    ],
+    "timestamps": [
+      {
+        "t": "00:05",
+        "note": "Same URL, different experiences"
+      },
+      {
+        "t": "00:55",
+        "note": "Data you can personalize on"
+      },
+      {
+        "t": "04:46",
+        "note": "Desktop and mobile preview"
+      },
+      {
+        "t": "05:22",
+        "note": "Adding smart rules"
+      },
+      {
+        "t": "05:50",
+        "note": "Lifecycle stage rule example"
+      }
+    ],
+    "credibility": "HubSpot Hacks (Simple Strat); Oct 2026.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "ru0uQ3c9lkQ",
+    "url": "https://www.youtube.com/watch?v=ru0uQ3c9lkQ",
+    "title": "The Official HubSpot Content Hub Tutorial",
+    "channel": "HubSpot Academy",
+    "published": "2024-12-06",
+    "durationSeconds": 853,
+    "views": 8600,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "Content Hub",
+      "brand voice",
+      "content remix",
+      "content agent",
+      "approvals",
+      "blog"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Official tour of Content Hub AI features: brand voice per channel, AI blog drafting with keywords, remixing one asset into several formats, content agent page generation and approvals.",
+    "takeaways": [
+      "Set a brand voice and choose which channels use it.",
+      "Add keywords when generating posts and review the outline.",
+      "Remix one asset into up to six formats.",
+      "Use approvals before publishing."
+    ],
+    "timestamps": [
+      {
+        "t": "02:06",
+        "note": "Brand voice per channel"
+      },
+      {
+        "t": "03:34",
+        "note": "Blog generation with keywords"
+      },
+      {
+        "t": "06:11",
+        "note": "Content remix"
+      },
+      {
+        "t": "08:14",
+        "note": "Content agent landing page"
+      },
+      {
+        "t": "10:17",
+        "note": "Approvals"
+      }
+    ],
+    "credibility": "Official HubSpot Academy; Dec 2024, before the Sept 2026 page editor.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "g2lIhzMTFow",
+    "url": "https://www.youtube.com/watch?v=g2lIhzMTFow",
+    "title": "HubSpot Content Hub Explained (2026): CMS, AI Content, SEO & Personalization",
+    "channel": "The Gist - HubSpot Strategists",
+    "published": "2026-01-26",
+    "durationSeconds": 458,
+    "views": 1089,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "Content Hub",
+      "CMS",
+      "SEO",
+      "topic clusters",
+      "HubDB",
+      "design manager"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "CJ Mau explains what Content Hub includes in 2026: hosting or keeping an external site with HubSpot landing pages on a subdomain, content embeds for WordPress, HubDB, AI content, SEO recommendations and topic clusters.",
+    "takeaways": [
+      "You can keep your site elsewhere and use a subdomain for HubSpot landing pages.",
+      "HubSpot content can be embedded on WordPress.",
+      "AI drafts need human editing.",
+      "Use SEO recommendations and topic clusters."
+    ],
+    "timestamps": [
+      {
+        "t": "01:43",
+        "note": "Subdomain for landing pages"
+      },
+      {
+        "t": "03:38",
+        "note": "Content embeds on WordPress"
+      },
+      {
+        "t": "05:11",
+        "note": "Editing AI output"
+      },
+      {
+        "t": "05:26",
+        "note": "SEO recommendations and topic clusters"
+      },
+      {
+        "t": "06:14",
+        "note": "Design manager for developers"
+      }
+    ],
+    "credibility": "The Gist (CJ Mau); Jan 2026.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "KdSXVkS1tvs",
+    "url": "https://www.youtube.com/watch?v=KdSXVkS1tvs",
+    "title": "Answer Engine Optimization (AEO): How to Show Up in ChatGPT & Perplexity",
+    "channel": "HubSpot Academy",
+    "published": "2026-07-17",
+    "durationSeconds": 3465,
+    "views": 781,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "AEO",
+      "AI visibility",
+      "content strategy"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "HubSpot Academy session on answer engine optimization: how AI answers cite brands, where citations come from, and how HubSpot AEO turns visibility gaps into content and amplification tasks.",
+    "takeaways": [
+      "Answer engines give one answer with a few recommended brands.",
+      "Citations come largely from third-party sources such as Reddit and YouTube.",
+      "HubSpot claims a brand site is under 8 percent of citations.",
+      "Close gaps with content, then amplify off-site."
+    ],
+    "timestamps": [
+      {
+        "t": "05:19",
+        "note": "Single answers replace blue links"
+      },
+      {
+        "t": "06:42",
+        "note": "Where citations come from"
+      },
+      {
+        "t": "07:01",
+        "note": "Own site share of citations"
+      },
+      {
+        "t": "07:42",
+        "note": "Recommendation to content to amplification"
+      },
+      {
+        "t": "08:27",
+        "note": "AEO definition"
+      }
+    ],
+    "credibility": "Official HubSpot Academy; Jul 2026.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "w9Z1I31TYcM",
+    "url": "https://www.youtube.com/watch?v=w9Z1I31TYcM",
+    "title": "A guide to help AI talk about your business with HubSpot’s AEO Tool",
+    "channel": "HubSpot Excellence",
+    "published": "2026-04-27",
+    "durationSeconds": 1004,
+    "views": 503,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "AEO",
+      "HubSpot AEO tool",
+      "competitors",
+      "share of voice"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Walkthrough of setting up HubSpot AEO tracking: answer engines covered, audience and competitor setup, and the metrics that matter beyond mentions.",
+    "takeaways": [
+      "Track sentiment, share of voice, competitive position and citation sources.",
+      "Setup researches audience and competitors for you.",
+      "Engine coverage changes over time; check which engines are tracked."
+    ],
+    "timestamps": [
+      {
+        "t": "01:08",
+        "note": "Answer engines covered at recording time"
+      },
+      {
+        "t": "03:47",
+        "note": "Sentiment and share of voice"
+      },
+      {
+        "t": "04:02",
+        "note": "Citation sources"
+      },
+      {
+        "t": "06:14",
+        "note": "Audience and competitor setup"
+      }
+    ],
+    "credibility": "HubSpot Excellence; Apr 2026.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "DUAxT7RNGZ4",
+    "url": "https://www.youtube.com/watch?v=DUAxT7RNGZ4",
+    "title": "Use HubSpot Marketing Campaigns to Track ROI and Prove What’s Working | Strategic HubSpot Tutorial",
+    "channel": "The Gist - HubSpot Strategists",
+    "published": "2025-10-20",
+    "durationSeconds": 584,
+    "views": 2036,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "campaigns",
+      "asset association",
+      "budgets",
+      "ROI"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Shows how a HubSpot campaign tracks views, contacts, influenced contacts, customers and revenue, and how to associate assets and set budgets. Uses the legacy campaigns tool, which HubSpot sunsets on 1 Feb 2027 in favor of Marketing Studio.",
+    "takeaways": [
+      "Campaign notes are internal documentation and do not change attribution.",
+      "Associate every asset with the campaign when you create it.",
+      "Track budget and activity on the campaign."
+    ],
+    "timestamps": [
+      {
+        "t": "02:30",
+        "note": "What campaigns report"
+      },
+      {
+        "t": "03:11",
+        "note": "Notes are internal documentation"
+      },
+      {
+        "t": "05:07",
+        "note": "Associate assets"
+      },
+      {
+        "t": "06:58",
+        "note": "Budgets and activity"
+      }
+    ],
+    "credibility": "The Gist (CJ Mau); Oct 2025; legacy campaigns screens.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "iIaB-6KkQYE",
+    "url": "https://www.youtube.com/watch?v=iIaB-6KkQYE",
+    "title": "Beyond First Touch: Multi-Touch Attribution @ the HubSpot Admin HUG",
+    "channel": "HubSpot Admin HUG",
+    "published": "2026-02-03",
+    "durationSeconds": 3715,
+    "views": 1306,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "attribution",
+      "multi-touch",
+      "interactions",
+      "reporting strategy"
+    ],
+    "level": "advanced",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Admin HUG session on going beyond first and last touch: what counts as an interaction, choosing a model your team can maintain, and reading attribution as correlation.",
+    "takeaways": [
+      "Attribution shows correlation, not causation.",
+      "Build a model that matches your resources.",
+      "Interactions include ads, social, sales touches and more.",
+      "Note: the Dec 2026 KB replaces U- and W-shaped models with Empirical."
+    ],
+    "timestamps": [
+      {
+        "t": "12:52",
+        "note": "Correlation vs causation"
+      },
+      {
+        "t": "14:42",
+        "note": "Model sized to resources"
+      },
+      {
+        "t": "15:18",
+        "note": "What an interaction is"
+      },
+      {
+        "t": "16:14",
+        "note": "Linear and W-shaped models"
+      }
+    ],
+    "credibility": "Official HubSpot Admin HUG with hosts Kyle Jepson and D Ana Guiloff and guest Ryan Gunn; Feb 2026.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "IhC1jPyx9Vw",
+    "url": "https://www.youtube.com/watch?v=IhC1jPyx9Vw",
+    "title": "Q1 Attribution Reporting | HubSpot User Group '26",
+    "channel": "Neighbourhood Co.",
+    "published": "2026-01-21",
+    "durationSeconds": 2767,
+    "views": 645,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "attribution",
+      "models",
+      "reporting for executives"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "HubSpot User Group session on attribution reporting: choosing a model before building reports, starting with linear, and when U-shaped or time decay fit better.",
+    "takeaways": [
+      "Decide the attribution model before building reports.",
+      "Start with linear if unsure.",
+      "Time decay suits longer sales cycles.",
+      "Check the model list: the Dec 2026 KB replaces U-shaped with Empirical."
+    ],
+    "timestamps": [
+      {
+        "t": "03:41",
+        "note": "Choose a model first"
+      },
+      {
+        "t": "04:27",
+        "note": "Start with linear"
+      },
+      {
+        "t": "05:41",
+        "note": "Why linear is the default"
+      },
+      {
+        "t": "09:38",
+        "note": "U-shaped"
+      },
+      {
+        "t": "10:34",
+        "note": "Time decay for long cycles"
+      }
+    ],
+    "credibility": "Neighbourhood (self-described Diamond HubSpot partner, Australia); Jan 2026.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "EWOb_F8SYDQ",
+    "url": "https://www.youtube.com/watch?v=EWOb_F8SYDQ",
+    "title": "313 HubShots Episode: Mastering the HubSpot Ads Tool",
+    "channel": "HubShots Show",
+    "published": "2025-07-31",
+    "durationSeconds": 2416,
+    "views": 1849,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "ads tool",
+      "attribution",
+      "pixels",
+      "lead sync",
+      "reporting gotchas"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Podcast episode on getting real value from the HubSpot ads tool: tying conversions to people and deals, setting up pixels and lead syncing, and reporting gotchas with renamed lifecycle stages and boosted posts.",
+    "takeaways": [
+      "Platforms can double count conversions; HubSpot shows the actual contact.",
+      "Set up pixels and lead syncing; both are often missed.",
+      "The ads Customers column counts only the default Customer stage.",
+      "Boosted organic posts can show as organic and look like zero ROI."
+    ],
+    "timestamps": [
+      {
+        "t": "02:55",
+        "note": "Platform double counting"
+      },
+      {
+        "t": "05:45",
+        "note": "Ads tool is for reporting and attribution"
+      },
+      {
+        "t": "06:12",
+        "note": "Pixels and lead syncing"
+      },
+      {
+        "t": "33:01",
+        "note": "Customers column zero after renaming"
+      },
+      {
+        "t": "34:28",
+        "note": "Boosted posts gotcha"
+      }
+    ],
+    "credibility": "HubShots, long-running HubSpot podcast (Ian Jacob and Craig Bailey); Jul 2025.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "z9CM5CrwbD8",
+    "url": "https://www.youtube.com/watch?v=z9CM5CrwbD8",
+    "title": "Setting Up HubSpot CRM For Ads: Connect Ad Spend To Closed Deals (Google, Meta, LinkedIn)",
+    "channel": "On The Fuze I HubSpot Experts",
+    "published": "2026-06-30",
+    "durationSeconds": 809,
+    "views": 1093,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "ads tracking",
+      "auto-tracking",
+      "audiences",
+      "suppression",
+      "UTMs"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Setup guide for connecting ad spend to closed deals: auto-tracking, UTMs, CRM audiences in both directions, audience size minimums and testing the tracking end to end.",
+    "takeaways": [
+      "Auto-tracking is the key toggle; the video says it is off by default, the HubSpot KB says on, so check it.",
+      "Use CRM segments for targeting and suppression audiences.",
+      "Plan for minimum matched audience sizes and a 24 to 48 hour delay.",
+      "Do not add manual UTMs when auto-tracking is on."
+    ],
+    "timestamps": [
+      {
+        "t": "04:20",
+        "note": "Auto-tracking toggle"
+      },
+      {
+        "t": "07:41",
+        "note": "Push CRM segments as audiences"
+      },
+      {
+        "t": "08:14",
+        "note": "Suppression audiences"
+      },
+      {
+        "t": "08:54",
+        "note": "Minimum audience sizes"
+      },
+      {
+        "t": "09:54",
+        "note": "No manual UTMs with auto-tracking"
+      }
+    ],
+    "credibility": "On The Fuze; Jun 2026; one claim conflicts with the KB (flagged).",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "I2HLZGDrjdU",
+    "url": "https://www.youtube.com/watch?v=I2HLZGDrjdU",
+    "title": "How to design a chatbot chatflow in hubspot: 2026 tutorial for beginners",
+    "channel": "On The Fuze I HubSpot Experts",
+    "published": "2026-07-19",
+    "durationSeconds": 834,
+    "views": 595,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "chatflows",
+      "bots",
+      "live chat",
+      "consent"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Beginner guide to designing HubSpot chatflows: live chat vs rule-based bots vs AI, three chatflows every business needs, Pro-only branching, consent and availability settings, and post-launch review.",
+    "takeaways": [
+      "Run separate lead qualification, after-hours and support FAQ chatflows.",
+      "If/then branching needs Professional or Enterprise.",
+      "Keep consent toggles on for GDPR or CCPA visitors.",
+      "Sketch the conversation first and read transcripts monthly."
+    ],
+    "timestamps": [
+      {
+        "t": "01:04",
+        "note": "Live agent vs bot"
+      },
+      {
+        "t": "03:23",
+        "note": "Three chatflows"
+      },
+      {
+        "t": "08:25",
+        "note": "If/then branching is Pro+"
+      },
+      {
+        "t": "09:21",
+        "note": "Consent and availability"
+      },
+      {
+        "t": "10:09",
+        "note": "Sketch first"
+      },
+      {
+        "t": "11:07",
+        "note": "Read transcripts monthly"
+      }
+    ],
+    "credibility": "On The Fuze; Jul 2026.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "shC-N3SneHo",
+    "url": "https://www.youtube.com/watch?v=shC-N3SneHo",
+    "title": "HubSpot Customer Agent Tutorial: Train, Test, and Deploy an AI Support Agent",
+    "channel": "HubSpot Hacks",
+    "published": "2026-10-30",
+    "durationSeconds": 1047,
+    "views": 534,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "customer agent",
+      "AI support",
+      "HubSpot Credits",
+      "knowledge sources"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Tutorial on setting up the customer agent: requirements and credit use, knowledge sources, channels (chat, email, phone), handoff to humans and testing before deployment.",
+    "takeaways": [
+      "Requires Professional or Enterprise and consumes credits only when it resolves a conversation.",
+      "Train it on knowledge base articles, website and landing pages.",
+      "Works across chat, email and voice.",
+      "Define, train and test before deploying."
+    ],
+    "timestamps": [
+      {
+        "t": "01:09",
+        "note": "Tier and credit use"
+      },
+      {
+        "t": "01:25",
+        "note": "Service, Customer agent"
+      },
+      {
+        "t": "02:21",
+        "note": "Knowledge sources"
+      },
+      {
+        "t": "03:23",
+        "note": "Channels"
+      },
+      {
+        "t": "03:47",
+        "note": "Test before deploy"
+      }
+    ],
+    "credibility": "HubSpot Hacks (Simple Strat); Oct 2026; credit model matches HubSpot KB.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "fu3YQivFwdY",
+    "url": "https://www.youtube.com/watch?v=fu3YQivFwdY",
+    "title": "HubSpot Marketing Contacts Explained⎪HubSpot Marketing Hub Masterclass #3",
+    "channel": "On The Fuze I HubSpot Experts",
+    "published": "2025-06-25",
+    "durationSeconds": 584,
+    "views": 1111,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "marketing contacts",
+      "contact management",
+      "billing"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Masterclass episode on managing contacts in Marketing Hub, including how contacts are added and the difference between marketing and non-marketing contacts.",
+    "takeaways": [
+      "Contacts arrive by manual creation, import, forms and integrations.",
+      "Marketing contacts are the ones you reach with marketing tools and pay for.",
+      "Non-marketing contacts are unlimited and free."
+    ],
+    "timestamps": [
+      {
+        "t": "02:08",
+        "note": "How contacts get into the CRM"
+      },
+      {
+        "t": "02:44",
+        "note": "Marketing vs non-marketing"
+      },
+      {
+        "t": "03:10",
+        "note": "Non-marketing contacts are unlimited"
+      }
+    ],
+    "credibility": "On The Fuze; Jun 2025; billing details should be checked against the Nov 2026 KB.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "-cKqb4CVzyE",
+    "url": "https://www.youtube.com/watch?v=-cKqb4CVzyE",
+    "title": "HubSpot Admin Essentials: Core Features Every Admin Should Master | INBOUND 2025",
+    "channel": "HubSpot",
+    "published": "2025-10-07",
+    "durationSeconds": 2728,
+    "views": 3794,
+    "area": "marketing-automation-cms",
+    "topics": [
+      "admin essentials",
+      "Smart CRM",
+      "limits",
+      "views",
+      "properties"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "INBOUND 2025 session by Kyle Jepson on the admin features every HubSpot admin should master, including Smart CRM unlocking Professional workflows and custom reports, the limits page, and team-specific views.",
+    "takeaways": [
+      "Smart CRM Professional gives workflows and the custom report builder without buying a full hub.",
+      "Check the limits page before you hit object or association caps.",
+      "Set default views per team."
+    ],
+    "timestamps": [
+      {
+        "t": "00:01",
+        "note": "Session intro"
+      },
+      {
+        "t": "03:40",
+        "note": "Smart CRM and Professional features"
+      },
+      {
+        "t": "05:03",
+        "note": "Limits page"
+      },
+      {
+        "t": "10:06",
+        "note": "Custom views per team"
+      }
+    ],
+    "credibility": "Official HubSpot channel, INBOUND 2025, presented by a HubSpot Academy instructor.",
+    "checked": "2026-12-28"
+  }
+]

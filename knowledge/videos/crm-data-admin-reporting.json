@@ -1,0 +1,1987 @@
+[
+  {
+    "videoId": "-cKqb4CVzyE",
+    "url": "https://www.youtube.com/watch?v=-cKqb4CVzyE",
+    "title": "HubSpot Admin Essentials: Core Features Every Admin Should Master | INBOUND 2025",
+    "channel": "HubSpot",
+    "published": "2025-10-07",
+    "durationSeconds": 2728,
+    "views": 3794,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "data-model",
+      "data-quality",
+      "enrichment",
+      "credits",
+      "saved-views",
+      "record-customization",
+      "pricing-packaging"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Kyle Jepson opens with the INBOUND 2025 packaging changes that matter to admins (Operations Hub renamed Data Hub, data quality and enrichment on all paid tiers, credit limits, standalone Smart CRM tiers), then tours the core admin surfaces: the data model overview with its Limits and Analysis tabs, index page views and record page customization.",
+    "takeaways": [
+      "Operations Hub is now Data Hub; the data quality dashboard is available on any paid subscription and enriching contacts and companies no longer consumes credits",
+      "Admins can set a credit limit that pauses every credit-consuming tool when reached",
+      "Standalone Smart CRM Professional and Enterprise unlock workflows, custom reports, custom objects and sandboxes without buying Sales or Marketing Hub",
+      "Check the data model Limits tab quarterly and the Analysis tab weekly or monthly; spikes usually mean a runaway import, integration or workflow",
+      "Index pages offer board views for any object, a report view built on a saved table, and calendar views by any date property",
+      "Record pages can have team-specific layouts depending on subscription"
+    ],
+    "timestamps": [
+      {
+        "t": "01:27",
+        "note": "Operations Hub is now Data Hub"
+      },
+      {
+        "t": "02:00",
+        "note": "Enrichment included, data quality dashboard on all paid tiers"
+      },
+      {
+        "t": "03:00",
+        "note": "Pay as you go credits and admin credit limits"
+      },
+      {
+        "t": "03:31",
+        "note": "Standalone Smart CRM pricing for workflows, custom objects, sandboxes"
+      },
+      {
+        "t": "05:01",
+        "note": "Data model Limits and Analysis tabs"
+      },
+      {
+        "t": "07:00",
+        "note": "Saved views and board view for contacts and companies"
+      },
+      {
+        "t": "08:01",
+        "note": "Report view and calendar view on index pages"
+      },
+      {
+        "t": "09:00",
+        "note": "Record page layout and team views"
+      }
+    ],
+    "credibility": "Official HubSpot INBOUND 2025 session by Kyle Jepson, HubSpot Academy professor and evangelist, co-host of the HubSpot Admin HUG.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "mwtGIepbACM",
+    "url": "https://www.youtube.com/watch?v=mwtGIepbACM",
+    "title": "How to Set Up HubSpot CRM for the First Time (2026 Beginner Guide)",
+    "channel": "HubSpot Academy",
+    "published": "2026-07-10",
+    "durationSeconds": 6241,
+    "views": 11427,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "crm-setup",
+      "objects",
+      "properties",
+      "imports",
+      "views",
+      "record-customization"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "A 104-minute HubSpot Academy live training that sets up a CRM from scratch: objects and records, custom properties, importing data, customizing index pages, record layouts and creation forms, connecting the inbox and building a first dashboard.",
+    "takeaways": [
+      "Contacts, companies, deals and tickets each hold records; custom properties hold business-specific data",
+      "Choose Smart Transfer, an integration or an import depending on where the data lives; Smart Transfer audits data during migration",
+      "Quick import covers one object; advanced import maps contacts, companies and deals together with the same flow and more mapping",
+      "Decide marketing contact status during the import; it can be changed later",
+      "Customize index page columns, record layout and the creation form so users see the right fields first"
+    ],
+    "timestamps": [
+      {
+        "t": "09:08",
+        "note": "Agenda: properties, import, layouts, inbox, dashboard"
+      },
+      {
+        "t": "13:42",
+        "note": "Objects and records explained"
+      },
+      {
+        "t": "23:04",
+        "note": "Smart Transfer vs integration vs import"
+      },
+      {
+        "t": "50:59",
+        "note": "Quick import vs advanced import"
+      },
+      {
+        "t": "53:29",
+        "note": "Marketing contact setting at import"
+      },
+      {
+        "t": "59:07",
+        "note": "Customizing the index page"
+      }
+    ],
+    "credibility": "Official HubSpot Academy live training (2026) led by Academy professor Ashley Massicott.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "Wrofb4JOIiY",
+    "url": "https://www.youtube.com/watch?v=Wrofb4JOIiY",
+    "title": "How to Manage Leads and Personalize Prospecting with HubSpot Sales Hub",
+    "channel": "HubSpot Academy",
+    "published": "2024-12-06",
+    "durationSeconds": 1188,
+    "views": 46229,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "lead-object",
+      "lead-stages",
+      "sales-workspace",
+      "prospecting"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "HubSpot Academy walkthrough of lead management: how leads relate to contacts and companies, working leads in the sales workspace, moving them through lead stages, qualifying, configuring lead pipelines and using sequences.",
+    "takeaways": [
+      "Not all contacts are leads and not all leads are contacts; leads are their own records associated with contacts or companies",
+      "The sales workspace is the rep's one-stop shop for prospecting and lead management",
+      "Lead stage moves from Attempting to Connected as engagement happens, and reps qualify from the stage control",
+      "Lead pipelines and their stages are configured in pipeline settings",
+      "Sequences automate prospecting follow-up from the same workspace"
+    ],
+    "timestamps": [
+      {
+        "t": "00:53",
+        "note": "Not all contacts are leads, not all leads are contacts"
+      },
+      {
+        "t": "02:20",
+        "note": "Sales workspace as the prospecting home"
+      },
+      {
+        "t": "07:20",
+        "note": "Lead stage from Attempting to Connected, then Qualify"
+      },
+      {
+        "t": "11:30",
+        "note": "Lead pipeline stages in settings"
+      },
+      {
+        "t": "14:47",
+        "note": "Sequences for prospecting"
+      }
+    ],
+    "credibility": "Official HubSpot Academy \"How to HubSpot\" tutorial (Dec 2024).",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "BP6YCHjqonQ",
+    "url": "https://www.youtube.com/watch?v=BP6YCHjqonQ",
+    "title": "Data Enrichment and Buyer Intent: More context for better outcomes",
+    "channel": "HubSpot Academy",
+    "published": "2026-03-03",
+    "durationSeconds": 412,
+    "views": 704,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "enrichment",
+      "data-quality",
+      "buyer-intent"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Kyle Jepson shows the 2026 enrichment improvements (more EU coverage, enrichment even with limited data, more company news and intent signals) and the per-property controls that decide whether enrichment fills, overwrites or skips values.",
+    "takeaways": [
+      "Enrichment now runs on records with limited data, for example inferring a company from a domain or a name from an email",
+      "Coverage improved for EU contacts: job titles, company details and location",
+      "Company records surface news and intent signals such as funding, acquisitions and hiring",
+      "Settings > Data Management > Data enrichment > Mapping: per property choose fill empty only, fill and overwrite, or do not fill"
+    ],
+    "timestamps": [
+      {
+        "t": "01:00",
+        "note": "New data sources and EU coverage"
+      },
+      {
+        "t": "01:30",
+        "note": "Enrichment with limited data"
+      },
+      {
+        "t": "02:04",
+        "note": "Company news and intent signals"
+      },
+      {
+        "t": "03:04",
+        "note": "Controls: mapping tab and overwrite options"
+      }
+    ],
+    "credibility": "Official HubSpot Academy video presented by Kyle Jepson (March 2026).",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "cQ2DYQH5HdI",
+    "url": "https://www.youtube.com/watch?v=cQ2DYQH5HdI",
+    "title": "How to Build a Custom Marketing Dashboard in HubSpot",
+    "channel": "HubSpot Academy",
+    "published": "2025-07-15",
+    "durationSeconds": 400,
+    "views": 4027,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "dashboards",
+      "marketing-analytics",
+      "utm",
+      "custom-reports"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "HubSpot Academy tutorial that builds a custom marketing dashboard: reviewing traffic in marketing analytics, setting up campaigns and UTM parameters, and building form conversion reports filtered to specific forms.",
+    "takeaways": [
+      "Start in Reporting > Reports > Marketing analytics to understand traffic sources",
+      "Use campaigns and UTM parameters so traffic is attributed correctly",
+      "Build form conversion rate reports with advanced filters on the specific form",
+      "Combine the reports into one dashboard for the marketing team"
+    ],
+    "timestamps": [
+      {
+        "t": "00:16",
+        "note": "Preview of the finished dashboard"
+      },
+      {
+        "t": "00:52",
+        "note": "Marketing analytics as the starting point"
+      },
+      {
+        "t": "01:20",
+        "note": "Campaigns and UTM parameters"
+      },
+      {
+        "t": "05:37",
+        "note": "Form conversion report with filters"
+      }
+    ],
+    "credibility": "Official HubSpot Academy tutorial (July 2025); marketing-focused, relevant to Marketing Hub users.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "-4o0PgZMQ28",
+    "url": "https://www.youtube.com/watch?v=-4o0PgZMQ28",
+    "title": "How to Create Accurate Sales Forecasts in 2024",
+    "channel": "HubSpot",
+    "published": "2024-07-29",
+    "durationSeconds": 805,
+    "views": 10003,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "forecasting",
+      "goals",
+      "pipelines",
+      "weighted-pipeline"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "HubSpot explains how to produce accurate sales forecasts: forecast categories versus stage probabilities, setting goals for goal attainment reports, using submitted forecasts from reps and teams, and reading weighted pipeline.",
+    "takeaways": [
+      "Forecast category is a more advanced alternative to stage probability for forecasting",
+      "Set goals in HubSpot first; goal attainment reports are weak without them",
+      "Watch pipeline and close date filters; the gap report shows distance between goal and closed won",
+      "Submitted forecasts by reps and teams create accountability",
+      "Weighted pipeline multiplies open deal amounts by probability or forecast category percentages"
+    ],
+    "timestamps": [
+      {
+        "t": "01:58",
+        "note": "Forecast category option"
+      },
+      {
+        "t": "02:54",
+        "note": "Goals required for goal attainment"
+      },
+      {
+        "t": "03:33",
+        "note": "Pipeline and close date filters, gap report"
+      },
+      {
+        "t": "03:56",
+        "note": "Rep and team submitted forecasts"
+      },
+      {
+        "t": "07:07",
+        "note": "Weighted pipeline"
+      }
+    ],
+    "credibility": "Official HubSpot channel tutorial (July 2024); 2024-era UI, logic still current.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "NPd2RnwrABs",
+    "url": "https://www.youtube.com/watch?v=NPd2RnwrABs",
+    "title": "Introducing Sales Workspace | HubSpot Spotlight",
+    "channel": "HubSpot",
+    "published": "2025-04-10",
+    "durationSeconds": 140,
+    "views": 7263,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "sales-workspace",
+      "leads",
+      "deals",
+      "ai-prioritization"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "A two-minute HubSpot Spotlight introducing the sales workspace: AI-surfaced next actions, a lead view where reps email, call or enroll in sequences without leaving the page, a deals view with predictive deal score and AI summaries, and a Target Accounts tab.",
+    "takeaways": [
+      "The sales workspace surfaces intelligence-driven priorities on leads and deals",
+      "Reps can email, call and start sequences from the lead view",
+      "The deals view shows predictive deal score and one-click AI summaries",
+      "Target Accounts gathers account research when an account is assigned"
+    ],
+    "timestamps": [
+      {
+        "t": "00:40",
+        "note": "AI-identified actions on deals"
+      },
+      {
+        "t": "01:13",
+        "note": "Lead view: email, call, sequence"
+      },
+      {
+        "t": "01:27",
+        "note": "Predictive deal score"
+      },
+      {
+        "t": "01:50",
+        "note": "Target Accounts tab"
+      }
+    ],
+    "credibility": "Official HubSpot product Spotlight (April 2025).",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "stHi2AXQUH0",
+    "url": "https://www.youtube.com/watch?v=stHi2AXQUH0",
+    "title": "Data Studio | HubSpot Spotlight Fall 2025",
+    "channel": "HubSpot",
+    "published": "2025-09-18",
+    "durationSeconds": 93,
+    "views": 2100,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "data-studio",
+      "datasets",
+      "data-quality",
+      "external-data"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Short HubSpot Spotlight on Data Studio: bringing external apps, warehouses and spreadsheets into datasets, blending them with Smart CRM data, using datasets in segments, automation and reports, and the AI data quality tools in Data Hub.",
+    "takeaways": [
+      "Connect Google Sheets and Excel 365 files so datasets update automatically",
+      "Use datasets to power segments, automation and reports, or sync combined data into the CRM",
+      "Data Hub AI tools find duplicates, fix formatting and fill missing contact information",
+      "A consolidated data quality overview alerts you to issues early"
+    ],
+    "timestamps": [
+      {
+        "t": "00:15",
+        "note": "Spreadsheets as live data sources"
+      },
+      {
+        "t": "00:31",
+        "note": "Datasets power segments, automation and reports"
+      },
+      {
+        "t": "00:55",
+        "note": "AI deduplication and formatting fixes"
+      }
+    ],
+    "credibility": "Official HubSpot Spotlight (Fall 2025); product marketing, so pair with the Data Studio KB for limits and tiers.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "dRAc_YMGDPw",
+    "url": "https://www.youtube.com/watch?v=dRAc_YMGDPw",
+    "title": "A Day in the Life: Using HubSpot Sales Workspace | 2026",
+    "channel": "HubSpot Hacks",
+    "published": "2026-05-04",
+    "durationSeconds": 476,
+    "views": 3389,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "sales-workspace",
+      "saved-views",
+      "rep-workflow",
+      "stalled-deals"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "HubSpot Hacks walks through a sales rep's day in the 2026 sales workspace: bookmarks, the Summary tab of tasks due, outreach activity tied to sequences, stalled deal settings and working leads and deals tabs.",
+    "takeaways": [
+      "The sales workspace needs a Sales Hub Professional or Enterprise seat",
+      "Bookmark the workspace and the tools you open daily",
+      "Start on the Summary tab and batch calls, then emails, to stay in flow",
+      "Stalled deal settings default to 14 days without activity",
+      "Outreach activity is tied to sequences, so due steps show up in one place"
+    ],
+    "timestamps": [
+      {
+        "t": "00:00",
+        "note": "Seat requirement for sales workspace"
+      },
+      {
+        "t": "00:42",
+        "note": "Bookmarks in the navigation"
+      },
+      {
+        "t": "01:09",
+        "note": "Summary tab: tasks due today"
+      },
+      {
+        "t": "01:48",
+        "note": "Outreach activity from sequences"
+      },
+      {
+        "t": "02:34",
+        "note": "Stalled deal settings (14 days default)"
+      }
+    ],
+    "credibility": "HubSpot Hacks, an unofficial tutorial series by Simple Strat (self-described HubSpot partner); current 2026 UI.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "3DnsnvzQlfY",
+    "url": "https://www.youtube.com/watch?v=3DnsnvzQlfY",
+    "title": "Inside Data Hub: Democratizing Data in the AI Era | INBOUND 2025",
+    "channel": "HubSpot",
+    "published": "2025-10-13",
+    "durationSeconds": 1714,
+    "views": 1809,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "data-hub",
+      "data-studio",
+      "data-quality",
+      "data-sync",
+      "warehouses"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Matt Sornson, HubSpot GM for Operations Hub and Breeze Intelligence, presents the reimagined Data Hub at INBOUND 2025: why AI needs clean data, Data Studio, data quality, enterprise data sync and warehouse connectors, plus audience Q&A on custom duplicate rules and roadmap.",
+    "takeaways": [
+      "AI agents need clean, accurate data even more than sales teams do",
+      "Data quality covers cleanliness, deduplication and enrichment in one place",
+      "Warehouse sources supported: Snowflake, BigQuery and S3",
+      "Data sync is the enterprise-grade connector layer for ingesting external data",
+      "Custom duplicate rules let you define what a duplicate is, which fields merge and the logic between them"
+    ],
+    "timestamps": [
+      {
+        "t": "01:55",
+        "note": "AI needs clean data"
+      },
+      {
+        "t": "07:15",
+        "note": "Clean, dedupe, enrich"
+      },
+      {
+        "t": "08:34",
+        "note": "Data Studio and data quality demo"
+      },
+      {
+        "t": "09:38",
+        "note": "Snowflake, BigQuery, S3"
+      },
+      {
+        "t": "13:53",
+        "note": "Data sync connectors"
+      },
+      {
+        "t": "23:00",
+        "note": "Custom duplicate rules (Q&A)"
+      }
+    ],
+    "credibility": "Official HubSpot INBOUND 2025 session by the product GM responsible for Data Hub.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "f_ZEL7j_P_I",
+    "url": "https://www.youtube.com/watch?v=f_ZEL7j_P_I",
+    "title": "Inside Smart CRM: How Unified Data Unlocks Growth | INBOUND 2025",
+    "channel": "HubSpot",
+    "published": "2025-09-15",
+    "durationSeconds": 1795,
+    "views": 2560,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "smart-crm",
+      "data-model",
+      "associations",
+      "property-validation",
+      "governance"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "HubSpot product and engineering leaders (Katherine Man, Jared Williams, Jeff Vincent) discuss Smart CRM at INBOUND 2025: flexible objects and associations with labels, record customization, property validation, and how data model and governance decisions shape AI use cases.",
+    "takeaways": [
+      "Flexible associations and association labels are central to the unified CRM",
+      "Property validation lets you define acceptable and unacceptable values regardless of who writes them",
+      "Review your most important properties regularly and run automation to keep them high quality",
+      "Data model and governance decisions determine how well AI and agents can use the CRM"
+    ],
+    "timestamps": [
+      {
+        "t": "00:58",
+        "note": "Objects, flexible associations, association labels"
+      },
+      {
+        "t": "07:05",
+        "note": "Property validation rules"
+      },
+      {
+        "t": "08:12",
+        "note": "Keeping key properties high quality"
+      },
+      {
+        "t": "11:06",
+        "note": "Data model and governance thinking"
+      }
+    ],
+    "credibility": "Official HubSpot INBOUND 2025 product panel (group product manager, EVP engineering, product lead).",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "3QMkpeEIooU",
+    "url": "https://www.youtube.com/watch?v=3QMkpeEIooU",
+    "title": "HubSpot's Data Model",
+    "channel": "HubSpot Admin HUG",
+    "published": "2025-05-21",
+    "durationSeconds": 3419,
+    "views": 1482,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "data-model",
+      "object-library",
+      "custom-objects",
+      "association-labels",
+      "limits",
+      "api"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Maggie Mirsky, HubSpot product lead for the data model, demos the object library (appointments, courses, listings, services available to every tier), custom object support, association label creation, the data model Limits and Analysis tabs, and answers admin and API questions.",
+    "takeaways": [
+      "Appointments, courses, listings and services (released 2024) can be activated on any tier or hub from the object library",
+      "Use the object detail view to see default properties before activating",
+      "Association labels can be created quickly from the data model",
+      "The Limits view shows usage for records, associations, properties, association labels and pipelines",
+      "In API calls, use the fully qualified name or objectTypeId so HubSpot-created objects do not clash with custom objects of the same name"
+    ],
+    "timestamps": [
+      {
+        "t": "01:44",
+        "note": "Object library: four objects for everyone"
+      },
+      {
+        "t": "02:20",
+        "note": "Where activated and custom objects are supported"
+      },
+      {
+        "t": "09:52",
+        "note": "Creating an association label"
+      },
+      {
+        "t": "15:32",
+        "note": "Limits and Analysis tabs"
+      },
+      {
+        "t": "48:28",
+        "note": "Use fully qualified names or object type IDs in API calls"
+      }
+    ],
+    "credibility": "Official: HubSpot Admin HUG session with HubSpot's data model product lead (May 2025).",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "05Omhc1PVkE",
+    "url": "https://www.youtube.com/watch?v=05Omhc1PVkE",
+    "title": "HubSpot Properties: New Features + Admin Q&A | UNBOUND Rebound @ the HubSpot Admin HUG",
+    "channel": "HubSpot Admin HUG",
+    "published": "2026-10-19",
+    "durationSeconds": 3560,
+    "views": 333,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "properties",
+      "calculation-properties",
+      "conditional-logic",
+      "data-entry-instructions",
+      "smart-data-capture",
+      "required-properties"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "HubSpot's properties team (Sam Swindell and Taha Vasowalla) demo the 2026 property updates with D'Ana Guiloff and Kyle Jepson: calculation properties with dropdown outputs, IFS and COALESCE, URL link text, file properties, multi-condition rules in beta, pipeline stage required fields and data entry instructions used by agents.",
+    "takeaways": [
+      "Calculation properties can now output an enumeration (dropdown) value",
+      "New conditional functions simplify formulas that used to need nested logic",
+      "Smart data capture can update records automatically or with approval and carries a credit charge",
+      "Multi-condition property rules were in beta and expected to reach general availability soon",
+      "Pipeline stage required fields were in beta and may reach Starter",
+      "Data entry instructions guide reps and are used by HubSpot agents when they update records"
+    ],
+    "timestamps": [
+      {
+        "t": "06:28",
+        "note": "Enumeration outputs for calculations"
+      },
+      {
+        "t": "07:46",
+        "note": "Complex conditionals"
+      },
+      {
+        "t": "14:22",
+        "note": "Smart data capture and credit charges"
+      },
+      {
+        "t": "15:30",
+        "note": "File properties and multi-condition logic (beta)"
+      },
+      {
+        "t": "16:19",
+        "note": "Pipeline stage required fields, maybe Starter+ (beta)"
+      },
+      {
+        "t": "17:48",
+        "note": "Data entry instructions for reps and agents"
+      }
+    ],
+    "credibility": "Official: HubSpot product team at the HubSpot Admin HUG UNBOUND Rebound (October 2026).",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "wR4oF1KzYaw",
+    "url": "https://www.youtube.com/watch?v=wR4oF1KzYaw",
+    "title": "HubSpot Reporting Overhaul @ the HubSpot Admin HUG",
+    "channel": "HubSpot Admin HUG",
+    "published": "2026-08-28",
+    "durationSeconds": 3553,
+    "views": 927,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "reporting",
+      "unified-report-builder",
+      "custom-report-builder",
+      "dashboards",
+      "ai-reporting"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Sarib Haroon, HubSpot product manager for report creation, previews the unified report builder: one front door instead of choosing between builders, templates, AI in reporting, improved filters, multiple sorts, easier calculations and dashboard color themes, entering private beta in late August 2026.",
+    "takeaways": [
+      "HubSpot is merging the single object builder, custom report builder and AI report creation into a unified report builder",
+      "Goal: one front door so admins do not have to pick the right builder first",
+      "Investment areas: complexity, functionality (formulas, data bucketing) and performance of the custom report builder",
+      "Templates and guidance address the overwhelm of journey and attribution reports",
+      "Private beta began the week after the session; expect UI changes through 2027"
+    ],
+    "timestamps": [
+      {
+        "t": "00:48",
+        "note": "Teams behind report creation and visualization"
+      },
+      {
+        "t": "01:33",
+        "note": "Unified report builder private beta"
+      },
+      {
+        "t": "03:33",
+        "note": "Formulas, data bucketing, performance"
+      },
+      {
+        "t": "07:23",
+        "note": "Templates, journey and attribution overwhelm"
+      },
+      {
+        "t": "09:15",
+        "note": "One front door"
+      }
+    ],
+    "credibility": "Official: HubSpot Admin HUG session with the HubSpot product manager for reporting (August 2026).",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "pozBsQ9az3M",
+    "url": "https://www.youtube.com/watch?v=pozBsQ9az3M",
+    "title": "HubSpot Account Cleanup: What Stays & What Goes? @ the HubSpot Admin HUG",
+    "channel": "HubSpot Admin HUG",
+    "published": "2026-08-20",
+    "durationSeconds": 3627,
+    "views": 325,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "account-cleanup",
+      "data-quality",
+      "duplicates",
+      "governance",
+      "workflows"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "D'Ana Guiloff and guest Ryan DiPetta cover what to clean up in a HubSpot portal and what to leave alone: the data quality dashboard and weekly digest, duplicate assets, low-use properties, automated archiving with workflows, and the Enterprise account cleanup tool with a 90-day revert.",
+    "takeaways": [
+      "Renaming and refoldering assets rarely delivers ROI; focus on data and measurement",
+      "Duplicate workflows and lists that nobody can find are a common and costly problem",
+      "The data quality dashboard lives under Data Management; turn on the weekly digest",
+      "Use data quality tools to find low-use and low fill-rate properties",
+      "Account cleanup is an Enterprise feature and cleaned assets can be reverted for up to 90 days",
+      "Not every data quality feature is available on every tier"
+    ],
+    "timestamps": [
+      {
+        "t": "04:54",
+        "note": "Renaming and folders: low ROI"
+      },
+      {
+        "t": "05:31",
+        "note": "Account cleanup is Enterprise"
+      },
+      {
+        "t": "07:37",
+        "note": "Duplicate workflows and lists"
+      },
+      {
+        "t": "11:35",
+        "note": "Data quality dashboard and permissions"
+      },
+      {
+        "t": "12:20",
+        "note": "Weekly data quality digest"
+      },
+      {
+        "t": "20:28",
+        "note": "Revert cleanup for up to 90 days"
+      }
+    ],
+    "credibility": "Official HubSpot Admin HUG session (August 2026) hosted by D'Ana Guiloff.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "_xsGDuBqfec",
+    "url": "https://www.youtube.com/watch?v=_xsGDuBqfec",
+    "title": "Personalized Navigation + Admin Controls @ the HubSpot Admin HUG",
+    "channel": "HubSpot Admin HUG",
+    "published": "2026-08-06",
+    "durationSeconds": 2479,
+    "views": 338,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "navigation",
+      "admin-controls",
+      "teams",
+      "change-management"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Senior product manager Amanda Baker shows personalized navigation (users organize their own menu) and the admin layer that lets admins build navigations from templates and assign them to teams or users, with previews and a switch to turn them on when ready.",
+    "takeaways": [
+      "Personalized navigation was live for Free and Starter, with a beta for Professional and Enterprise (August 2026)",
+      "Admins can build navigations from templates and assign them to teams or users",
+      "A user assignment overrides the team assignment",
+      "Super Admins cannot be assigned a navigation and keep full access",
+      "Configure and preview first, communicate the change, then turn navigations on"
+    ],
+    "timestamps": [
+      {
+        "t": "05:34",
+        "note": "Personalized navigation availability"
+      },
+      {
+        "t": "06:11",
+        "note": "Admin customization and assignment"
+      },
+      {
+        "t": "08:38",
+        "note": "Templates for navigations"
+      },
+      {
+        "t": "09:02",
+        "note": "Assign to teams or users; Super Admin exception"
+      },
+      {
+        "t": "10:00",
+        "note": "Turn on when ready"
+      }
+    ],
+    "credibility": "Official: HubSpot Admin HUG session with HubSpot's senior product manager for navigation (August 2026).",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "smUE1r8F_CQ",
+    "url": "https://www.youtube.com/watch?v=smUE1r8F_CQ",
+    "title": "HubSpot Connector for Claude: Setup, Permissions + Admin Use Cases @ the HubSpot Admin HUG",
+    "channel": "HubSpot Admin HUG",
+    "published": "2026-10-26",
+    "durationSeconds": 2132,
+    "views": 751,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "ai-connectors",
+      "permissions",
+      "connected-apps",
+      "audit-logs",
+      "agent-governance"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Lina Ochman from Anthropic and HubSpot's Kyle Jepson and D'Ana Guiloff cover the HubSpot connector for Claude: what it can see, how individual and organization installs work, admin control over connected app access, and admin use cases.",
+    "takeaways": [
+      "The connector only sees what the connecting user's HubSpot permissions allow",
+      "Super Admins (and app marketplace permission holders) control whether HubSpot can be connected",
+      "Connector actions are traceable in HubSpot audit logs, attributed to the user and the connector",
+      "Admins manage per-scope access in Settings > Integrations > Connected apps > Manage access"
+    ],
+    "timestamps": [
+      {
+        "t": "12:01",
+        "note": "What the connector can see: your permissions only"
+      },
+      {
+        "t": "13:00",
+        "note": "Admin permission to connect, audit log attribution"
+      },
+      {
+        "t": "18:00",
+        "note": "Individual vs organization connection"
+      },
+      {
+        "t": "19:00",
+        "note": "Connected apps: manage access toggles"
+      }
+    ],
+    "credibility": "Official HubSpot Admin HUG session (October 2026) with an Anthropic presenter; data-handling claims are Anthropic's own statements.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "tfUuanqMFq4",
+    "url": "https://www.youtube.com/watch?v=tfUuanqMFq4",
+    "title": "Attribution Reporting @ the HubSpot Admin HUG",
+    "channel": "HubSpot Admin HUG",
+    "published": "2026-09-03",
+    "durationSeconds": 3699,
+    "views": 480,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "attribution",
+      "reporting",
+      "marketing-reporting"
+    ],
+    "level": "advanced",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Justin Kim, HubSpot marketing reporting product manager, explains contacts created, deals created and deal amount attribution, the nine attribution models built on interaction positions, a portal-specific data-driven model, and which tiers get new models first.",
+    "takeaways": [
+      "Contacts created attribution is the renamed contact attribution and is the top-of-funnel lens",
+      "Revenue attribution answers which activities generated revenue, for budget decisions",
+      "HubSpot offers nine attribution models built on interaction positions",
+      "A data-driven model is custom to each portal's data, unlike rule-based models",
+      "New attribution models were going to Enterprise first while credits pricing is piloted"
+    ],
+    "timestamps": [
+      {
+        "t": "06:54",
+        "note": "Why revenue attribution matters"
+      },
+      {
+        "t": "07:38",
+        "note": "Contacts created attribution (formerly contact attribution)"
+      },
+      {
+        "t": "10:01",
+        "note": "Nine models and interaction positions"
+      },
+      {
+        "t": "25:55",
+        "note": "Data-driven model custom to your portal"
+      },
+      {
+        "t": "48:44",
+        "note": "Enterprise first for new models"
+      }
+    ],
+    "credibility": "Official: HubSpot Admin HUG with the HubSpot product manager for marketing reporting (September 2026).",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "yRGtODimby0",
+    "url": "https://www.youtube.com/watch?v=yRGtODimby0",
+    "title": "Supercharge Your HubSpot Reporting with Datasets",
+    "channel": "HubSpot Admin HUG",
+    "published": "2025-01-21",
+    "durationSeconds": 3222,
+    "views": 1219,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "datasets",
+      "reporting",
+      "calculations",
+      "kpis"
+    ],
+    "level": "advanced",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "David Benson (COO, Traction AI) shows what datasets can do that custom reports cannot: pre-built governed fields, row and summary functions across record types, and KPI recipes, with Q&A on availability.",
+    "takeaways": [
+      "Datasets let you pre-build the fields people report on, so every report uses the same definitions",
+      "Row and summary functions reach across record types, beyond calculated properties",
+      "Start with single-object reports, then move to datasets for cross-object comparisons",
+      "Availability depends on tier; templated connections on standard records were more widely available than full dataset functions"
+    ],
+    "timestamps": [
+      {
+        "t": "00:46",
+        "note": "Row and summary functions"
+      },
+      {
+        "t": "02:25",
+        "note": "Pre-built fields"
+      },
+      {
+        "t": "03:50",
+        "note": "Functions across records vs calculated properties"
+      },
+      {
+        "t": "47:59",
+        "note": "Start with single-object reports"
+      },
+      {
+        "t": "51:11",
+        "note": "Tier availability Q&A"
+      }
+    ],
+    "credibility": "HubSpot Admin HUG session (January 2025) presented by a partner COO; official community channel.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "8-ePBepOQsE",
+    "url": "https://www.youtube.com/watch?v=8-ePBepOQsE",
+    "title": "Optimize Your Sales Pipeline Configuration | Strategic HubSpot Tutorial",
+    "channel": "The Gist - HubSpot Strategists",
+    "published": "2025-03-31",
+    "durationSeconds": 857,
+    "views": 8442,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "deal-pipelines",
+      "stage-definitions",
+      "probabilities",
+      "conditional-stage-properties",
+      "reporting"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "The Gist shows how to configure a deal pipeline that actually works: stages with internal definitions and probabilities, required and conditional stage properties, and a pipeline designed to drive reporting and remove manual work.",
+    "takeaways": [
+      "A pipeline should show where you succeed and fall short and eliminate manual tasks",
+      "Set stage probabilities for weighted forecasts and write internal definitions for each stage at the same time",
+      "Map which fields are required to enter each stage",
+      "Use conditional stage properties to capture stage-specific information such as goals and engagement type"
+    ],
+    "timestamps": [
+      {
+        "t": "00:26",
+        "note": "Stages, deal tags and required properties"
+      },
+      {
+        "t": "01:27",
+        "note": "Pipeline as a reporting and efficiency tool"
+      },
+      {
+        "t": "03:26",
+        "note": "Probabilities and internal stage definitions"
+      },
+      {
+        "t": "05:29",
+        "note": "Visualizing required fields per stage"
+      },
+      {
+        "t": "10:44",
+        "note": "Conditional stage properties"
+      }
+    ],
+    "credibility": "The Gist (CJ Mauer), self-described certified HubSpot Solutions Partner; tier not verified. Practical, current UI.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "Q9bXDKgec_I",
+    "url": "https://www.youtube.com/watch?v=Q9bXDKgec_I",
+    "title": "HubSpot CRM Properties: How to Build a Better Data Model | Strategic HubSpot Tutorial",
+    "channel": "The Gist - HubSpot Strategists",
+    "published": "2026-08-17",
+    "durationSeconds": 792,
+    "views": 433,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "properties",
+      "property-groups",
+      "field-types",
+      "data-model"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "The Gist explains how to design properties for a better data model: grouping, choosing field types such as dropdowns versus text, unique values and edit permissions, and why default properties are locked.",
+    "takeaways": [
+      "Groups do not change how properties behave but keep a growing property list manageable",
+      "Use dropdown select for fixed options so data can be filtered and reported",
+      "The property editor can require unique values and restrict who edits a property",
+      "Field types can be changed later, but plan them up front",
+      "Many default properties are locked, which protects HubSpot-managed data"
+    ],
+    "timestamps": [
+      {
+        "t": "03:39",
+        "note": "Property groups"
+      },
+      {
+        "t": "04:44",
+        "note": "Dropdown select example"
+      },
+      {
+        "t": "06:01",
+        "note": "Unique values and edit access"
+      },
+      {
+        "t": "06:44",
+        "note": "Changing field type"
+      },
+      {
+        "t": "08:53",
+        "note": "Locked default properties"
+      }
+    ],
+    "credibility": "The Gist, self-described certified HubSpot Solutions Partner; tier not verified. August 2026 UI.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "i6-C1EmkU9s",
+    "url": "https://www.youtube.com/watch?v=i6-C1EmkU9s",
+    "title": "How to Manage Users and Teams in HubSpot | Strategic HubSpot Tutorial",
+    "channel": "The Gist - HubSpot Strategists",
+    "published": "2025-10-27",
+    "durationSeconds": 804,
+    "views": 1842,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "users",
+      "seats",
+      "permission-sets",
+      "teams"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "The Gist covers user and team management: seat assignment, permission sets saved as templates, invitations and deactivation, and organizing users into teams.",
+    "takeaways": [
+      "View-only seats are free and unlimited",
+      "Core seats can do most things but lack advanced hub tools",
+      "Think a role through once, save it as a permission set and reuse it",
+      "Deactivate users and manage invites from Users & Teams",
+      "Organize users into teams for visibility and reporting"
+    ],
+    "timestamps": [
+      {
+        "t": "00:06",
+        "note": "User and team management overview"
+      },
+      {
+        "t": "01:36",
+        "note": "Seat assignment: view-only vs core"
+      },
+      {
+        "t": "03:38",
+        "note": "Permission sets as templates"
+      },
+      {
+        "t": "08:25",
+        "note": "Invites, deactivation and teams"
+      }
+    ],
+    "credibility": "The Gist, self-described certified HubSpot Solutions Partner; tier not verified. Seat names predate the October 2026 GTM and Ops seats.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "AQRJb6rv5Vc",
+    "url": "https://www.youtube.com/watch?v=AQRJb6rv5Vc",
+    "title": "Build Sales Dashboards That Track Growth | Strategic HubSpot Tutorial",
+    "channel": "The Gist - HubSpot Strategists",
+    "published": "2025-07-28",
+    "durationSeconds": 869,
+    "views": 2997,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "dashboards",
+      "sales-reporting",
+      "custom-report-builder",
+      "goals"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "The Gist builds a sales performance dashboard: deciding which reports matter before building, starting with a closed deal overview and revenue versus goal, then using filters and the custom report builder.",
+    "takeaways": [
+      "Plan the strategy before building: the report builder is often not the report user",
+      "Start with a closed deal overview: number of deals closed and revenue",
+      "Show revenue against goal so progress is visible",
+      "Use report and dashboard filters to tailor views"
+    ],
+    "timestamps": [
+      {
+        "t": "00:52",
+        "note": "Strategy before building"
+      },
+      {
+        "t": "01:12",
+        "note": "Builder vs user of reports"
+      },
+      {
+        "t": "02:25",
+        "note": "Closed deal overview"
+      },
+      {
+        "t": "04:00",
+        "note": "Revenue vs goal"
+      },
+      {
+        "t": "08:45",
+        "note": "Filters"
+      }
+    ],
+    "credibility": "The Gist, self-described certified HubSpot Solutions Partner; tier not verified.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "mmmdmmv1bQA",
+    "url": "https://www.youtube.com/watch?v=mmmdmmv1bQA",
+    "title": "HubSpot Data Hub Explained (2026): Clean Data, AI Enrichment & CRM Automation",
+    "channel": "The Gist - HubSpot Strategists",
+    "published": "2026-02-02",
+    "durationSeconds": 497,
+    "views": 2114,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "data-hub",
+      "data-model",
+      "data-studio",
+      "data-quality",
+      "enrichment",
+      "object-library"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "The Gist explains Data Hub in 2026: how Operations Hub became Data Hub at INBOUND 2025, the data model view, activatable objects that do not need Enterprise, Data Studio datasets with external sources, data quality and enrichment.",
+    "takeaways": [
+      "Operations Hub tools were consolidated and renamed Data Hub at INBOUND 2025",
+      "Start with the data model to understand how objects relate",
+      "Projects, services, listings and similar objects can be activated without Enterprise; custom objects need Enterprise",
+      "Data Studio datasets let teams report on governed slices of data, including external sources",
+      "Data quality tools flag duplicates, formatting issues and enrichment gaps"
+    ],
+    "timestamps": [
+      {
+        "t": "01:02",
+        "note": "From Operations Hub to Data Hub; data model"
+      },
+      {
+        "t": "02:02",
+        "note": "Activatable objects and Data Studio"
+      },
+      {
+        "t": "03:00",
+        "note": "Data quality and enrichment"
+      }
+    ],
+    "credibility": "The Gist, self-described certified HubSpot Solutions Partner; tier not verified. February 2026.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "mYg8mQrp-Ek",
+    "url": "https://www.youtube.com/watch?v=mYg8mQrp-Ek",
+    "title": "How Custom Objects Unlock Real HubSpot Scale",
+    "channel": "Aptitude 8 - Build it better on HubSpot",
+    "published": "2025-03-31",
+    "durationSeconds": 1028,
+    "views": 374,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "data-model",
+      "custom-objects",
+      "enterprise",
+      "scalability"
+    ],
+    "level": "advanced",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Aptitude 8's Ryan Gunn and Bryan Byler discuss how enterprise teams should think about the HubSpot data model and custom objects: objects, associations, properties and activities as one structure, and why a well-structured model drives reporting and automation at scale.",
+    "takeaways": [
+      "Enterprise customers need a broader definition of the data model than typical customers",
+      "The data model is objects, associations, properties and the activities inside them",
+      "A well-structured data model drives scalability, better reporting and better workflow automation",
+      "Custom objects let regulated and complex industries reflect their real entities"
+    ],
+    "timestamps": [
+      {
+        "t": "00:24",
+        "note": "Data models and custom objects expand what is possible"
+      },
+      {
+        "t": "00:33",
+        "note": "Enterprise view of the data model"
+      },
+      {
+        "t": "01:57",
+        "note": "Objects, associations, properties, activities"
+      },
+      {
+        "t": "02:50",
+        "note": "Structure drives reporting and automation"
+      }
+    ],
+    "credibility": "Aptitude 8, HubSpot partner known for enterprise technical implementations (listing found on HubSpot Marketplace; tier not re-verified).",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "NK8k_s-wNkw",
+    "url": "https://www.youtube.com/watch?v=NK8k_s-wNkw",
+    "title": "Customize HubSpot…with Custom Objects: When to Build and How to Build",
+    "channel": "Kiwi Creative",
+    "published": "2024-07-12",
+    "durationSeconds": 892,
+    "views": 1555,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "custom-objects",
+      "data-model",
+      "associations",
+      "primary-display-property"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Kiwi Creative explains when custom objects make sense and how to build one: cases where standard objects cannot represent the relationships, planning the schema, and the primary display property as the unique identifier.",
+    "takeaways": [
+      "Build custom objects when associations are hard to model with default objects, such as many license keys to many users",
+      "Plan the schema before opening the wizard",
+      "The primary display property is the only property the wizard requires and acts as the unique identifier",
+      "The limits quoted (10 objects, 1 million records) are from 2024 and differ from the current catalog; check the account"
+    ],
+    "timestamps": [
+      {
+        "t": "00:16",
+        "note": "Enterprise custom object limits (2024 numbers, outdated)"
+      },
+      {
+        "t": "01:29",
+        "note": "When associations are hard with default objects"
+      },
+      {
+        "t": "03:24",
+        "note": "Creating the object from a planned schema"
+      },
+      {
+        "t": "03:56",
+        "note": "Primary display property as unique identifier"
+      }
+    ],
+    "credibility": "Kiwi Creative, HubSpot Diamond Solutions Partner (verified on HubSpot Marketplace). July 2024; limit figures outdated.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "doIUYCO0xUs",
+    "url": "https://www.youtube.com/watch?v=doIUYCO0xUs",
+    "title": "Decoding HubSpot's Lifecycle, Lead + Deal Stages",
+    "channel": "Kiwi Creative",
+    "published": "2025-08-04",
+    "durationSeconds": 714,
+    "views": 1442,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "lifecycle-stage",
+      "lead-stages",
+      "deal-stages",
+      "stage-automation"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Kiwi Creative decodes lifecycle stages, lead stages and deal stages: what each represents, where they live, why they do not automatically sync, and the built-in settings that can set or update stages.",
+    "takeaways": [
+      "Lifecycle stages describe who someone is to your organization; lead stages are a pre-pipeline process; deals have their own stages",
+      "An MQL lifecycle and a lead stage can both be true at once",
+      "The three stage types do not automatically sync; you decide which automation to turn on",
+      "There is a toggle to set lifecycle stage automatically on creation",
+      "The workflow sections inside pipeline settings are limited compared with full workflows"
+    ],
+    "timestamps": [
+      {
+        "t": "00:33",
+        "note": "What each stage type means"
+      },
+      {
+        "t": "01:03",
+        "note": "Lead stages as pre-pipeline"
+      },
+      {
+        "t": "01:25",
+        "note": "Stages do not sync automatically"
+      },
+      {
+        "t": "02:47",
+        "note": "Definitions refresher"
+      },
+      {
+        "t": "05:15",
+        "note": "Auto-set lifecycle stage toggle"
+      },
+      {
+        "t": "07:11",
+        "note": "Pipeline workflow section limits"
+      }
+    ],
+    "credibility": "Kiwi Creative, HubSpot Diamond Solutions Partner (verified on HubSpot Marketplace). August 2025.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "CNKeHTe1lYk",
+    "url": "https://www.youtube.com/watch?v=CNKeHTe1lYk",
+    "title": "HubSpot Lead Object Explained",
+    "channel": "Blend B2B - Growth Engineering Partner",
+    "published": "2025-05-29",
+    "durationSeconds": 1163,
+    "views": 9674,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "lead-object",
+      "lead-pipeline",
+      "sales-workspace",
+      "disqualification"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Blend B2B takes a close look at the Lead object: why lead status and deals were not enough, how leads associate to contacts or companies, keeping a history of disqualified attempts, the fixed default stages, and how reps work leads in the sales workspace.",
+    "takeaways": [
+      "Lead status, lifecycle and deals alone could not handle repeated qualification attempts",
+      "Most teams associate leads with contacts",
+      "A contact can keep a history of disqualified leads with reasons such as timing or budget",
+      "Default lead stages New, Attempting, Connected, Qualified and Disqualified are fixed; custom stages can be added",
+      "The workspace Leads tab hides qualified and disqualified leads by default"
+    ],
+    "timestamps": [
+      {
+        "t": "01:02",
+        "note": "Why lead status, lifecycle and deals were not enough"
+      },
+      {
+        "t": "01:53",
+        "note": "Associating leads with contacts"
+      },
+      {
+        "t": "02:20",
+        "note": "History of disqualified leads"
+      },
+      {
+        "t": "03:28",
+        "note": "Fixed default stages plus custom"
+      },
+      {
+        "t": "04:05",
+        "note": "Workspace leads tab defaults"
+      }
+    ],
+    "credibility": "Blend B2B, self-described growth engineering partner; tier not verified. Clear, current walkthrough (May 2025).",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "23lnLN2kdgU",
+    "url": "https://www.youtube.com/watch?v=23lnLN2kdgU",
+    "title": "Stop Using Deals Wrong: HubSpot’s New Leads Object Explained",
+    "channel": "Learn & Grow with SmartBug",
+    "published": "2025-11-21",
+    "durationSeconds": 1652,
+    "views": 78,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "lead-object",
+      "product-updates",
+      "workflows",
+      "reporting"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "SmartBug's monthly SmartTake explains that leads became a standard CRM object in late 2025, what a lead represents (a pre-deal opportunity), and why that improves automation and reporting, alongside other monthly updates.",
+    "takeaways": [
+      "Leads are now a standard CRM object",
+      "A lead is a pre-deal opportunity on a contact or company, useful to track repeated attempts over time",
+      "Standard object status means better workflows and reporting on leads",
+      "Stop creating deals for every inquiry"
+    ],
+    "timestamps": [
+      {
+        "t": "01:43",
+        "note": "Leads become a standard CRM object"
+      },
+      {
+        "t": "02:00",
+        "note": "Why tracking leads over time matters"
+      },
+      {
+        "t": "04:28",
+        "note": "Workflows and reports on leads"
+      }
+    ],
+    "credibility": "SmartBug Media, HubSpot Elite Solutions Partner (verified on HubSpot Marketplace). November 2025.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "jjbylNd_ePk",
+    "url": "https://www.youtube.com/watch?v=jjbylNd_ePk",
+    "title": "Exactly What We Do To Clean Up Your HubSpot in 30 Days or Less - MergeYourData",
+    "channel": "HubSpot Data Analytics by MergeYourData",
+    "published": "2026-02-05",
+    "durationSeconds": 866,
+    "views": 1658,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "portal-audit",
+      "data-cleanup",
+      "properties",
+      "ownership",
+      "lifecycle-stage"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "MergeYourData's Dan Saavedra walks through their 30-day HubSpot cleanup: common symptoms, an audit and planning week, contact and company cleanup with validated lifecycles, ownership fixes, and the typical outcomes.",
+    "takeaways": [
+      "Common symptoms: deactivated users owning active records, broken workflows, properties filled on under 5 percent of records",
+      "Validate lifecycle stages during contact cleanup",
+      "Fix ownership gaps and assignments left by deactivated users, and add follow-up notifications",
+      "Typical outcomes: deduplication, enrichment, 30 to 50 percent fewer properties, standard formats and naming, complete association mapping"
+    ],
+    "timestamps": [
+      {
+        "t": "01:56",
+        "note": "Symptoms: deactivated owners, broken automations"
+      },
+      {
+        "t": "02:23",
+        "note": "Properties filled under 5 percent"
+      },
+      {
+        "t": "04:36",
+        "note": "Lifecycle validation"
+      },
+      {
+        "t": "06:51",
+        "note": "Ownership gaps and notifications"
+      },
+      {
+        "t": "09:35",
+        "note": "Outcomes of a recent cleanup"
+      }
+    ],
+    "credibility": "MergeYourData, HubSpot data analytics consultancy; partner tier not verified. Opinionated but specific (February 2026).",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "JfEc7kqVXao",
+    "url": "https://www.youtube.com/watch?v=JfEc7kqVXao",
+    "title": "Lifecycle Stages + Lead Statuses should be 100% automated",
+    "channel": "HubSpot Data Analytics by MergeYourData",
+    "published": "2025-02-14",
+    "durationSeconds": 397,
+    "views": 665,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "lifecycle-stage",
+      "lead-status",
+      "automation"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "MergeYourData argues that lifecycle stages and lead statuses should be fully automated, that lifecycle stage should only move forward, and that cyclical status belongs in lead status or other status properties.",
+    "takeaways": [
+      "Automate lifecycle and lead status changes so reps do not do it by hand",
+      "Lifecycle stage is designed to move forward only; resetting it breaks analytics months later",
+      "Use lead status (or other status properties) for anything cyclical",
+      "Lead status can rotate within each lifecycle stage"
+    ],
+    "timestamps": [
+      {
+        "t": "00:00",
+        "note": "Why stages should be automated"
+      },
+      {
+        "t": "00:30",
+        "note": "Lifecycle only moves forward"
+      },
+      {
+        "t": "02:00",
+        "note": "Lead status cycles within lifecycle stages"
+      }
+    ],
+    "credibility": "MergeYourData, HubSpot data analytics consultancy; partner tier not verified. Consultant opinion (February 2025).",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "1qlkUrAcrIc",
+    "url": "https://www.youtube.com/watch?v=1qlkUrAcrIc",
+    "title": "How To Use Pipeline Rules and Required Properties in HubSpot",
+    "channel": "Neighbourhood Co.",
+    "published": "2024-04-09",
+    "durationSeconds": 487,
+    "views": 667,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "pipeline-rules",
+      "required-properties",
+      "deal-pipelines"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Neighbourhood walks through deal pipeline rules and required properties: where to find them, limiting deal creation to one stage, restricting skipped stages and backward moves, and when each rule helps or hurts.",
+    "takeaways": [
+      "Pipeline rules and required properties need Sales Hub Professional or Enterprise",
+      "Find them under Settings > Objects > Deals > pipeline",
+      "Limit deal creation to the first stage so early data collection is not skipped",
+      "Restrict skipping stages and moving deals backward to keep reps on process"
+    ],
+    "timestamps": [
+      {
+        "t": "00:16",
+        "note": "Deal rules and required properties"
+      },
+      {
+        "t": "01:30",
+        "note": "Limit deal creation to a single stage"
+      },
+      {
+        "t": "03:01",
+        "note": "Restrict skipping stages"
+      },
+      {
+        "t": "04:09",
+        "note": "Restrict moving backwards"
+      }
+    ],
+    "credibility": "Neighbourhood (Brisbane, Australia), HubSpot Diamond Solutions Partner (verified on HubSpot Marketplace). April 2024, early 2024 UI.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "-k2_K01R6Zo",
+    "url": "https://www.youtube.com/watch?v=-k2_K01R6Zo",
+    "title": "How to Use HubSpot's Breeze Data Agent",
+    "channel": "Neighbourhood Co.",
+    "published": "2025-11-18",
+    "durationSeconds": 374,
+    "views": 828,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "breeze-data-agent",
+      "smart-properties",
+      "ai",
+      "enrichment"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "Neighbourhood shows how to use the Breeze data agent: enabling AI settings and user access, the overview page, and creating smart properties from prompts that research websites or other properties, with caveats for B2C data.",
+    "takeaways": [
+      "Turn on AI settings at account and user level before using data agent",
+      "The data agent sits under Data management and was in beta; test for inaccuracies",
+      "Smart properties use AI prompts to fill a property from other properties, web research or the company website",
+      "Works best for B2B with company domains; B2C depends on the data you already have"
+    ],
+    "timestamps": [
+      {
+        "t": "00:04",
+        "note": "Enable AI settings and user access"
+      },
+      {
+        "t": "00:50",
+        "note": "Beta: test and scope for inaccuracies"
+      },
+      {
+        "t": "01:01",
+        "note": "Smart properties and B2B vs B2C"
+      },
+      {
+        "t": "02:00",
+        "note": "Create a smart property from a prompt"
+      }
+    ],
+    "credibility": "Neighbourhood (Brisbane, Australia), HubSpot Diamond Solutions Partner (verified). November 2025.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "eqjx8pioeVo",
+    "url": "https://www.youtube.com/watch?v=eqjx8pioeVo",
+    "title": "HubSpot Sales Hub: How to Create a Sales Pipeline in HubSpot (Most Teams Get This Wrong )",
+    "channel": "On The Fuze I HubSpot Experts",
+    "published": "2026-04-14",
+    "durationSeconds": 1258,
+    "views": 13816,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "deal-pipelines",
+      "stage-definitions",
+      "exit-criteria",
+      "sales-workspace"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "On The Fuze builds a sales pipeline step by step: lead versus deal, stage definitions as buyer milestones, past-tense stage names, probability benchmarks, the sales workspace and why loose exit criteria inflate pipeline.",
+    "takeaways": [
+      "Stages should be buyer milestones, not rep activities; Proposal sent tracks what the rep did",
+      "Name stages in the past tense with a confirmation phrase such as Discovery completed or Contract signed",
+      "Without clear exit criteria, deals pile up in a stage and inflate pipeline value",
+      "Separate lead qualification from deals"
+    ],
+    "timestamps": [
+      {
+        "t": "01:25",
+        "note": "Lead vs deal"
+      },
+      {
+        "t": "05:46",
+        "note": "Proposal sent is a weak stage"
+      },
+      {
+        "t": "06:51",
+        "note": "Past-tense stage names"
+      },
+      {
+        "t": "11:03",
+        "note": "Sales workspace"
+      },
+      {
+        "t": "17:53",
+        "note": "Loose entry and exit criteria inflate pipeline"
+      }
+    ],
+    "credibility": "On The Fuze, self-described HubSpot experts; tier not verified. April 2026. Description promotes downloads (not opened).",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "9h4XTJjUirU",
+    "url": "https://www.youtube.com/watch?v=9h4XTJjUirU",
+    "title": "HubSpot Segments replaced Lists: Understanding CRM Segmentation for Growing Businesses",
+    "channel": "On The Fuze I HubSpot Experts",
+    "published": "2026-07-14",
+    "durationSeconds": 743,
+    "views": 1042,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "segments",
+      "active-segments",
+      "static-segments",
+      "naming"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "On The Fuze explains HubSpot segments, the 2025 replacement for lists: active versus static segments, when to use each, and how to keep segments organized with folders.",
+    "takeaways": [
+      "HubSpot renamed lists to segments in 2025",
+      "Static segments are fixed at creation; active segments keep updating",
+      "Group segments into folders such as campaigns, data hygiene, suppression and a testing sandbox"
+    ],
+    "timestamps": [
+      {
+        "t": "00:29",
+        "note": "Lists renamed to segments in 2025"
+      },
+      {
+        "t": "01:02",
+        "note": "Static vs active analogy"
+      },
+      {
+        "t": "08:31",
+        "note": "Folders for campaigns, hygiene, suppression, sandbox"
+      }
+    ],
+    "credibility": "On The Fuze, self-described HubSpot experts; tier not verified. July 2026.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "XezaM3TkfL0",
+    "url": "https://www.youtube.com/watch?v=XezaM3TkfL0",
+    "title": "HubSpot Data Quality: A Complete Guide to Managing Duplicate Contacts",
+    "channel": "HubSpot Hacks",
+    "published": "2026-05-26",
+    "durationSeconds": 502,
+    "views": 1172,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "duplicates",
+      "merge",
+      "data-quality"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "HubSpot Hacks covers duplicate management end to end: automatic prevention by email and domain, finding duplicates in data quality, reviewing and merging or rejecting pairs, custom duplicate rules and monitoring new duplicates.",
+    "takeaways": [
+      "Basic duplicate tools are available on all hubs; automation needs Data Hub Professional or Enterprise",
+      "HubSpot blocks new contacts with an existing email and companies with an existing domain from forms and manual creation",
+      "Use Manage duplicates to review pairs; reject false matches",
+      "Pick the primary record by checking last activity before merging",
+      "Custom rules can detect duplicates beyond email and domain"
+    ],
+    "timestamps": [
+      {
+        "t": "00:38",
+        "note": "Available on all hubs; automation needs Data Hub Pro+"
+      },
+      {
+        "t": "01:07",
+        "note": "Email-based duplicate prevention"
+      },
+      {
+        "t": "01:25",
+        "note": "Domain-based prevention for companies"
+      },
+      {
+        "t": "02:22",
+        "note": "Manage duplicates"
+      },
+      {
+        "t": "03:23",
+        "note": "Choosing the primary record"
+      },
+      {
+        "t": "06:15",
+        "note": "Custom duplicate rules"
+      }
+    ],
+    "credibility": "HubSpot Hacks by Simple Strat (self-described HubSpot partner; unofficial series). May 2026 UI.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "UNH5MYH_Z4A",
+    "url": "https://www.youtube.com/watch?v=UNH5MYH_Z4A",
+    "title": "HubSpot Association Labels: The Fastest Way to Track Relationships",
+    "channel": "HubSpot Hacks",
+    "published": "2025-12-01",
+    "durationSeconds": 332,
+    "views": 1427,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "association-labels",
+      "data-model",
+      "associations"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "HubSpot Hacks shows how to create association labels in the data model, using examples such as billing contact and decision maker on deals, label limits per record, and paired labels between contacts and companies.",
+    "takeaways": [
+      "Association labels require a Professional or Enterprise subscription",
+      "Create labels from Data Management > Data Model > Edit data model > Associations",
+      "Set a limit per label, for example one billing contact per deal",
+      "Paired labels describe both sides of a relationship"
+    ],
+    "timestamps": [
+      {
+        "t": "00:11",
+        "note": "Pro or Enterprise requirement"
+      },
+      {
+        "t": "01:17",
+        "note": "Data model editor path"
+      },
+      {
+        "t": "02:54",
+        "note": "Label limits"
+      },
+      {
+        "t": "03:17",
+        "note": "Paired labels"
+      }
+    ],
+    "credibility": "HubSpot Hacks by Simple Strat (self-described HubSpot partner; unofficial series). December 2025 UI.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "Mldhitk6g7U",
+    "url": "https://www.youtube.com/watch?v=Mldhitk6g7U",
+    "title": "Stop Treating HubSpot Segments Like Old Lists",
+    "channel": "HubSpot Hacks",
+    "published": "2026-01-20",
+    "durationSeconds": 491,
+    "views": 691,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "segments",
+      "active-segments",
+      "static-segments",
+      "filters"
+    ],
+    "level": "beginner",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "HubSpot Hacks walks through the overhauled segments tool: creating segments for any object including custom objects, beta options like website visitors and AI lookalike audiences, filters, estimates, active versus static, and folders.",
+    "takeaways": [
+      "Segments can be built on any object, including custom objects",
+      "Name the segment first to avoid a pile of unnamed segments",
+      "Filters cover properties, events and membership of other segments, with live estimates",
+      "Choose active or static when saving and file the segment in a folder"
+    ],
+    "timestamps": [
+      {
+        "t": "00:58",
+        "note": "Any object, beta audiences"
+      },
+      {
+        "t": "01:01",
+        "note": "Name the segment first"
+      },
+      {
+        "t": "02:05",
+        "note": "Filter estimates"
+      },
+      {
+        "t": "04:24",
+        "note": "Active vs static"
+      },
+      {
+        "t": "05:08",
+        "note": "Folders and campaigns"
+      }
+    ],
+    "credibility": "HubSpot Hacks by Simple Strat (self-described HubSpot partner; unofficial series). January 2026 UI.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "Q9k-F_Sxtbo",
+    "url": "https://www.youtube.com/watch?v=Q9k-F_Sxtbo",
+    "title": "Ep. 12: Step by Step Guide Auditing your HubSpot Portal",
+    "channel": "Digital Reach Online Solutions",
+    "published": "2026-03-05",
+    "durationSeconds": 2534,
+    "views": 96,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "portal-audit",
+      "governance",
+      "definitions",
+      "revops"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "The RevOps Loop (Maarten and Stjepan of Digital Reach) give a step-by-step method for auditing a HubSpot portal: resist fixing on sight, map the business and revenue motion first, lay foundations around objects, definitions and identifiers, then audit.",
+    "takeaways": [
+      "Resist the urge to fix duplicates and associations as soon as you see them",
+      "Step one: understand the business, revenue motion and user journeys, ideally in a workshop",
+      "Step two: core objects and clear definitions for identifiers",
+      "Only then audit the portal itself"
+    ],
+    "timestamps": [
+      {
+        "t": "01:18",
+        "note": "The urge to start fixing"
+      },
+      {
+        "t": "01:43",
+        "note": "Understand the revenue motion first"
+      },
+      {
+        "t": "02:19",
+        "note": "Core objects in your organization"
+      },
+      {
+        "t": "02:43",
+        "note": "Definitions for identifiers"
+      },
+      {
+        "t": "05:03",
+        "note": "Getting the revenue model information"
+      }
+    ],
+    "credibility": "Digital Reach Online Solutions podcast; partner tier not verified, low views. Method matches other consultants' audit practice.",
+    "checked": "2026-12-28"
+  },
+  {
+    "videoId": "8CUPXe-q7G4",
+    "url": "https://www.youtube.com/watch?v=8CUPXe-q7G4",
+    "title": "SmartTake: What's New in HubSpot - December 2026 | Inbound Agent, Headless HubSpot & More",
+    "channel": "Learn & Grow with SmartBug",
+    "published": "2026-12-10",
+    "durationSeconds": 1785,
+    "views": 62,
+    "area": "crm-data-admin-reporting",
+    "topics": [
+      "product-updates",
+      "reusable-metrics",
+      "audit-logs",
+      "mcp",
+      "ai-reporting"
+    ],
+    "level": "intermediate",
+    "ui_era": "2024+",
+    "transcript_read": true,
+    "summary": "SmartBug's December 2026 SmartTake covers headless HubSpot and MCP updates, Breeze-built reports, new beta agents, audit logs for AI actions and reusable metrics in the CRM and on dashboards.",
+    "takeaways": [
+      "Copilot and other AI tools can connect to HubSpot through connectors (headless HubSpot)",
+      "Breeze can build reports from a prompt",
+      "Audit logs are the key control when AI takes actions in a portal",
+      "Reusable metrics can sit at the top of index pages and on dashboards for managers"
+    ],
+    "timestamps": [
+      {
+        "t": "09:27",
+        "note": "Headless HubSpot and connectors"
+      },
+      {
+        "t": "11:25",
+        "note": "Prompting Breeze for reports"
+      },
+      {
+        "t": "14:09",
+        "note": "New agent in beta"
+      },
+      {
+        "t": "19:56",
+        "note": "Audit logs for AI actions"
+      },
+      {
+        "t": "21:36",
+        "note": "Reusable metrics in CRM and dashboards"
+      }
+    ],
+    "credibility": "SmartBug Media, HubSpot Elite Solutions Partner (verified on HubSpot Marketplace). December 2026, most current update reviewed.",
+    "checked": "2026-12-28"
+  }
+]
