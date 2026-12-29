@@ -78,4 +78,7 @@ def main():
     sys.exit(cli_main(args))
 
 if __name__ == '__main__':
-    main()
+    # `python -m hubspot_hub.bootstrap` (the hshub launcher) runs this file as __main__, a second copy of the module.
+    # Run the canonical module so the state that refresh_saved() reads is the state select_profile() wrote.
+    from hubspot_hub import bootstrap as _canonical
+    _canonical.main()

@@ -98,6 +98,6 @@ def _help(match, page, docs):
     try:
         from . import knowledge
         return [{k: r.get(k) for k in ('title', 'url', 'kind')}
-                for r in knowledge.search(match.get('docs_query') or match.get('title') or page, docs, kind='kb')]
+                for r in knowledge.search(match.get('docs_query') or match.get('title') or page, docs, kind='kb', partial=False)]
     except Exception:
         return []

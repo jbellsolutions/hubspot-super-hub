@@ -2,7 +2,7 @@
  "version": 1,
  "surfaces": {
   "api": "hshub ops / hshub schema / hshub call (documented REST API, dry run first)",
-  "hubspot_mcp": "HubSpot's remote MCP server at https://mcp.hubspot.com (OAuth as the signed-in user)",
+  "hubspot_mcp": "HubSpot's remote MCP server at https://mcp.hubspot.com (OAuth as the signed-in user; in Claude, the Claude app's HubSpot connector)",
   "agent_cli": "HubSpot's Agent CLI 'hubspot' (beta; install only with the owner's yes)",
   "dashboard": "Computer use in app.hubspot.com (skill hubspot-browser, hshub open)"
  },
@@ -1915,7 +1915,7 @@
     "discover_hubspot_schema",
     "tool_guidance"
    ],
-   "notes": "Remote server https://mcp.hubspot.com, OAuth 2.1 with PKCE, acts as the signed-in user.",
+   "notes": "Remote server https://mcp.hubspot.com, OAuth 2.1 with PKCE, acts as the signed-in user. In Claude, switch on the HubSpot connector in the Claude app (claude.ai/directory/hubspot); Claude Code then lists it as claude.ai HubSpot. A hand-added claude mcp add entry cannot authenticate (no dynamic client registration, Dec 2026). Other clients need a custom MCP connector (Development > MCP Connectors: client ID and secret).",
    "dashboard": [
     "mcp_connectors"
    ]

@@ -560,6 +560,29 @@ class Fixes021(unittest.TestCase):
                 self.assertFalse(bootstrap.refresh_saved())  # an explicit tenant file never picks up the default key
                 self.assertFalse(transport.token())
 
+    def test_launcher_mcp_server_reloads_a_saved_key(self):
+        """Same invocation as the hshub launcher (python -m hubspot_hub.bootstrap mcp), as a real subprocess."""
+        import subprocess
+        if (ROOT / '.env').exists():
+            self.skipTest('a checkout .env owns the token here')
+        with tempfile.TemporaryDirectory() as d:
+            env = {k: v for k, v in os.environ.items() if not k.startswith(('HSHUB_', 'XDG_'))}  # some Pythons need their env
+            env.update(HOME=d, USERPROFILE=d, XDG_CONFIG_HOME=str(Path(d) / 'cfg'), PYTHONPATH=str(ROOT), PYTHONUTF8='1',
+                       HSHUB_INDEX_PATH=os.environ['HSHUB_INDEX_PATH'])
+            proc = subprocess.Popen([sys.executable, '-m', 'hubspot_hub.bootstrap', 'mcp'], cwd=str(ROOT), env=env, text=True,
+                                    stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+            def doctor(i):
+                proc.stdin.write(json.dumps({'jsonrpc': '2.0', 'id': i, 'method': 'tools/call',
+                                             'params': {'name': 'hubspot_doctor', 'arguments': {}}}) + '\n'); proc.stdin.flush()
+                return json.loads(json.loads(proc.stdout.readline())['result']['content'][0]['text'])['token_configured']
+            try:
+                self.assertFalse(doctor(1))
+                folder = Path(d) / 'cfg' / 'hubspot-super-hub'; folder.mkdir(parents=True)
+                (folder / 'credentials.env').write_text('HSHUB_TOKEN=pat-na1-' + 'test-key-' * 3 + 'example\n')
+                self.assertTrue(doctor(2))
+            finally:
+                proc.stdin.close(); proc.stdout.close(); proc.wait(timeout=20)
+
     def test_not_connected_hint_names_the_clipboard_command(self):
         with patch.dict(os.environ, KEEP_HOME_ENV(), clear=True):
             with self.assertRaisesRegex(ValueError, 'connect --from-clipboard'):

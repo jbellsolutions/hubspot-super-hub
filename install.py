@@ -147,8 +147,9 @@ def register_claude_mcp(claude, scope, hubspot=False):
     if hubspot:
         results.append(dict(name=HUBSPOT_MCP_NAME, ok=True, scope=scope, detail='not added here',
                             next_step="HubSpot's server does not let new apps sign in automatically, so an entry added with claude mcp add "
-                                      "cannot authenticate. Turn on HubSpot's connector in the Claude app instead (Settings > Connectors > "
-                                      "HubSpot > Connect); Claude Code then lists it as 'claude.ai HubSpot'. See AGENTS.md section 4."))
+                                      "cannot authenticate. Turn on HubSpot's connector in the Claude app instead (https://claude.ai/directory/hubspot, "
+                                      "or Settings > Customize > search HubSpot > Connect); Claude Code then lists it as 'claude.ai HubSpot'. "
+                                      "See AGENTS.md section 4."))
     return results
 
 

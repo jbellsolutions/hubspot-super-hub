@@ -220,7 +220,11 @@ def _query(expression, limit, kind, all_versions):
         r.pop('_rank')
     return results[:limit]
 
-def search(query, limit=8, kind=None, all_versions=False):
+SYNONYMS = {'text': ('sms',), 'texts': ('sms',), 'texting': ('sms',), 'duplicate': ('deduplicate',), 'duplicates': ('deduplicate',),
+            'duplicated': ('duplicate', 'deduplicate'), 'dedupe': ('duplicate', 'deduplicate'), 'dupes': ('duplicate',),
+            'ghl': ('gohighlevel', 'highlevel'), 'gohighlevel': ('highlevel',)}
+
+def search(query, limit=8, kind=None, all_versions=False, partial=True):
     """Every word must match; if that finds fewer than `limit`, fill up with pages matching some of the words (partial_match)."""
     ensure_index()
     tokens = re.findall(r'\w+', query)
@@ -229,9 +233,10 @@ def search(query, limit=8, kind=None, all_versions=False):
     limit = max(1, min(int(limit), 50))
     results = _query(' '.join('"' + t + '"' for t in tokens), limit, kind, all_versions)
     words = [t for t in tokens if t.lower() not in SEARCH_STOP and t.lower() not in INTENT]
-    if len(results) < limit and words and (len(words) > 1 or len(words) < len(tokens)):
+    extra = [s for t in words for s in SYNONYMS.get(t.lower(), ()) if s not in {w.lower() for w in words}]
+    if partial and len(results) < limit and words and (len(words) > 1 or len(words) < len(tokens) or extra):
         have = {r['id'] for r in results}
-        for r in _query(' OR '.join('"' + t + '"' for t in words), limit * 2, kind, all_versions):
+        for r in _query(' OR '.join('"' + t + '"' for t in words + extra), limit * 2, kind, all_versions):
             if r['id'] not in have and len(results) < limit:
                 r['partial_match'] = True; results.append(r)
     return results
@@ -278,6 +283,9 @@ def read(identifier, live=False):
             return _read_unindexed(*target)
         if target:
             raise ValueError('This HubSpot page is not in the index. Read it from HubSpot with: hshub docs read ' + identifier + ' --live')
+        if '://' in identifier:
+            raise ValueError('Only HubSpot documentation can be read here: developers.hubspot.com/docs/... and knowledge.hubspot.com/... '
+                             'pages. Open other sites with your web fetch tool or a browser.')
         raise ValueError('Not in the local archive. Use an id or url from: hshub docs search QUERY')
     rid, kind, url, title, meta, text = row
     doc = dict(id=rid, kind=kind, url=url, title=title, meta=json.loads(meta or '{}'), text=text)

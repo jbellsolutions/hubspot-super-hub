@@ -195,7 +195,10 @@ ROWS = [
     cap('ai', 'Breeze agents and AI features', 'dashboard', 'hubspot-ai', ['breeze', 'agent', 'agents', 'ai', 'assistant', 'copilot', 'customer', 'prospecting'],
         gap='Breeze agents are configured in the dashboard.'),
     cap('ai', 'Connect an AI assistant to HubSpot (MCP)', 'hubspot_mcp', 'hubspot-ai', ['mcp', 'connector', 'claude', 'chatgpt', 'gemini', 'copilot', 'oauth'],
-        mcp=['get_user_details', 'discover_hubspot_schema', 'tool_guidance'], notes='Remote server https://mcp.hubspot.com, OAuth 2.1 with PKCE, acts as the signed-in user.'),
+        mcp=['get_user_details', 'discover_hubspot_schema', 'tool_guidance'], notes='Remote server https://mcp.hubspot.com, OAuth 2.1 with PKCE, acts as the signed-in user. In Claude, switch on the HubSpot '
+              'connector in the Claude app (claude.ai/directory/hubspot); Claude Code then lists it as claude.ai HubSpot. A hand-added '
+              'claude mcp add entry cannot authenticate (no dynamic client registration, Dec 2026). Other clients need a custom MCP '
+              'connector (Development > MCP Connectors: client ID and secret).'),
     # Migration
     cap('migration', 'Migrate from GoHighLevel or another CRM', 'api', 'hubspot-migration', ['migrate', 'migration', 'ghl', 'gohighlevel', 'highlevel', 'move', 'switch', 'history', 'transfer'],
         'imports', (), (), playbooks=[MIG + 'migration-playbook', MIG + 'concept-map', MIG + 'when-to-keep-ghl', MIG + 'consultants']),
@@ -301,7 +304,7 @@ def main():
         print('\n'.join(problems)); sys.exit(1)
     out = dict(version=1, surfaces=dict(
         api='hshub ops / hshub schema / hshub call (documented REST API, dry run first)',
-        hubspot_mcp="HubSpot's remote MCP server at https://mcp.hubspot.com (OAuth as the signed-in user)",
+        hubspot_mcp="HubSpot's remote MCP server at https://mcp.hubspot.com (OAuth as the signed-in user; in Claude, the Claude app's HubSpot connector)",
         agent_cli="HubSpot's Agent CLI 'hubspot' (beta; install only with the owner's yes)",
         dashboard='Computer use in app.hubspot.com (skill hubspot-browser, hshub open)'), capabilities=ops_ok)
     (ROOT / 'hubspot_hub' / 'data' / 'capabilities.json').write_text(json.dumps(out, indent=1, ensure_ascii=False) + '\n')

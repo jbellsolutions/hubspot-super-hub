@@ -8,7 +8,7 @@
     "hubspot-super-hub": {
       "command": "${CLAUDE_PLUGIN_ROOT}/hshub",
       "args": ["mcp"],
-      "env": { "HSHUB_ENV_FILE": "${HSHUB_ENV_FILE}" }
+      "env": { "HSHUB_ENV_FILE": "${HSHUB_ENV_FILE:-}" }
     }
   }
 }

@@ -26,7 +26,8 @@ elif git -C "$HSHUB_DIR" remote get-url origin 2>/dev/null | grep -Eq 'jbellsolu
 else echo "STOP: $HSHUB_DIR exists but is not a git copy of this toolkit. Set HSHUB_HOME to another folder and rerun."; false; fi && cd "$HSHUB_DIR" && bash install.sh
 ```
 
-If it prints STOP, the folder holds something else (another project, or an old zip copy):
+If `HSHUB_HOME` is already set, use it as given. Pick a different folder only after the block
+prints STOP. If it prints STOP, the folder holds something else (another project, or an old zip copy):
 set `HSHUB_HOME` to a new folder such as `$HOME/hubspot-super-hub-2` and run it again. Never
 delete or overwrite that folder.
 
@@ -73,7 +74,7 @@ on Windows `py -3 <folder>\hshub.py`). The rest of this file writes `hshub` for 
 The user is not technical. Keep it to a few short lines with no file paths, commands, version
 numbers or tool words (MCP, CLI, index, repository, skills folder). Don't list what you
 checked; just say it passed. If something failed, say what it means for them and what you're
-doing about it. Then offer the starting points. For example:
+doing about it. Use this message, changing it only if something failed:
 
 > HubSpot Super Hub is installed and tested. I now know HubSpot's features, its API, where
 > everything is in the dashboard, and the best practices consultants use. Ask me anything
@@ -103,7 +104,8 @@ exports.
   It needs a paid Claude plan and a HubSpot Super Admin or a user with App Marketplace Access
   (HubSpot KB: `kb:integrations/set-up-and-use-the-hubspot-connector-for-claude`). Claude Code
   then lists it as `claude.ai HubSpot` (check with `claude mcp list`; it loads in a new
-  session).
+  session). HubSpot advises setting the connector's **Write tools** to **Needs Approval**, so
+  Claude asks before it changes a record. Have them do that.
 - Don't add HubSpot's server by hand with `claude mcp add ... https://mcp.hubspot.com/...`.
   As of 28 Dec 2026 HubSpot's sign-in server offers no automatic client registration, so that
   entry can't authenticate. The only other route is a custom MCP connector in HubSpot
