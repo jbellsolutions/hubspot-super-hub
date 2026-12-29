@@ -10,6 +10,11 @@ from pathlib import Path
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def KEEP_HOME_ENV():
+    """An empty environment still needs a home folder on Windows (Path.home reads USERPROFILE there)."""
+    return {k: v for k, v in os.environ.items() if k in ('USERPROFILE', 'HOMEDRIVE', 'HOMEPATH', 'SYSTEMROOT')}
 sys.path.insert(0, str(ROOT))
 os.environ.setdefault('HSHUB_INDEX_PATH', str(Path(tempfile.mkdtemp()) / 'search.sqlite3'))
 
@@ -284,7 +289,7 @@ class CLI(unittest.TestCase):
         self.assertEqual(code, 0); self.assertEqual(json.loads(text)['operations'][0]['id'], 'contacts@2026-09:post-crm-objects-contacts-merge')
         code, text = self.run_cli('call', 'crm-owners@2026-09:get-crm-owners')
         self.assertEqual(code, 0); self.assertTrue(json.loads(text)['dry_run'])
-        with patch.dict(os.environ, {}, clear=True):
+        with patch.dict(os.environ, KEEP_HOME_ENV(), clear=True):
             code, text = self.run_cli('doctor')
         self.assertEqual(code, 0); self.assertFalse(json.loads(text)['live_account_verified'])
         self.assertEqual(self.run_cli('--portal', 'abc', 'doctor')[0], 2)
@@ -344,7 +349,7 @@ class Skills(unittest.TestCase):
         domains = {i.split(':')[0] for i in ids}
         pages = {p['key'] for p in dashboard.data().get('pages', [])}
         root = Path(__file__).resolve().parents[1]
-        books = {str(Path(f).relative_to(root / 'knowledge' / 'playbooks'))[:-3] for f in glob.glob(str(root / 'knowledge/playbooks/*/*.md'))}
+        books = {Path(f).relative_to(root / 'knowledge' / 'playbooks').as_posix()[:-3] for f in glob.glob(str(root / 'knowledge/playbooks/*/*.md'))}
         skills = sorted(glob.glob(str(root / 'skills' / 'hubspot-*')))
         self.assertGreaterEqual(len(skills), 14)
         problems = []
