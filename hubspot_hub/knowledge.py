@@ -189,6 +189,9 @@ def _weight(kind, meta):
 
 SEARCH_STOP = {'a', 'an', 'the', 'and', 'or', 'of', 'to', 'in', 'on', 'for', 'with', 'my', 'our', 'is', 'are', 'be', 'do', 'does',
                'how', 'what', 'why', 'who', 'i', 'we', 'it', 'from', 'by', 'at', 'can', 'should', 'me', 'you', 'your', 'this', 'that'}
+# Intent words say what the user wants done, not what the page is about: they never drive a partial match.
+INTENT = {'prevent', 'stop', 'avoid', 'fix', 'fixing', 'getting', 'keep', 'help', 'way', 'ways', 'best', 'need', 'want', 'make',
+          'sure', 'start', 'use', 'using', 'set', 'up', 'get', 'find', 'check', 'learn', 'about', 'guide', 'hubspot'}
 
 def _query(expression, limit, kind, all_versions):
     conn = connect()
@@ -225,8 +228,8 @@ def search(query, limit=8, kind=None, all_versions=False):
         return []
     limit = max(1, min(int(limit), 50))
     results = _query(' '.join('"' + t + '"' for t in tokens), limit, kind, all_versions)
-    words = [t for t in tokens if t.lower() not in SEARCH_STOP]
-    if len(results) < limit and len(words) > 1:
+    words = [t for t in tokens if t.lower() not in SEARCH_STOP and t.lower() not in INTENT]
+    if len(results) < limit and words and (len(words) > 1 or len(words) < len(tokens)):
         have = {r['id'] for r in results}
         for r in _query(' OR '.join('"' + t + '"' for t in words), limit * 2, kind, all_versions):
             if r['id'] not in have and len(results) < limit:
