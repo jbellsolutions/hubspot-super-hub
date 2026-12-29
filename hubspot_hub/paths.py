@@ -3,17 +3,21 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = Path(os.environ.get('HSHUB_KNOWLEDGE_DIR', str(ROOT / 'knowledge')))
+DATA = Path(os.environ.get('HSHUB_KNOWLEDGE_DIR') or str(ROOT / 'knowledge'))
 PKG_DATA = Path(__file__).resolve().parent / 'data'
 
+def _base(name, default):
+    value = os.environ.get(name, '').strip()
+    return Path(value) if value and os.path.isabs(value) else Path.home() / default
+
 def config_dir():
-    return Path(os.environ.get('XDG_CONFIG_HOME', str(Path.home() / '.config'))) / 'hubspot-super-hub'
+    return _base('XDG_CONFIG_HOME', '.config') / 'hubspot-super-hub'
 
 def credentials_path():
     return config_dir() / 'credentials.env'
 
 def cache_dir():
-    return Path(os.environ.get('XDG_CACHE_HOME', str(Path.home() / '.cache'))) / 'hubspot-super-hub'
+    return _base('XDG_CACHE_HOME', '.cache') / 'hubspot-super-hub'
 
 def index_path():
     """Search index: next to the knowledge archive when writable, else in the user cache."""

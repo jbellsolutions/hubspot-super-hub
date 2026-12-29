@@ -38,7 +38,8 @@ performance and the CX score.
   user with that user's permissions, 49 tools in 9 groups (list in the hubspot-operator
   skill's surfaces reference), with writes. It has no workflow, delete, merge, import or
   export tools; use `hshub` for those.
-- Claude: HubSpot's own Claude plugins use `https://mcp.hubspot.com/anthropic`. Other clients:
+- Claude: switch on HubSpot's connector in the Claude app (https://claude.ai/directory/hubspot); Claude Code then lists it as
+  `claude.ai HubSpot`. Don't add `https://mcp.hubspot.com` by hand: it has no dynamic client registration (28 Dec 2026). Other clients:
   create a connector at Development > MCP Connectors, then connect `https://mcp.hubspot.com/`
   with its client ID and secret. Connectors cannot choose scopes.
 - MCP traffic counts against the account's daily API limit, with the burst limit tracked per

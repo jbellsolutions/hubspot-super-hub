@@ -135,6 +135,7 @@ def build_parser():
     op = sub.add_parser('open', help='Dashboard URL, menu path and help for a page (no PAGE lists pages)')
     op.add_argument('page', nargs='?'); op.add_argument('--id', dest='resource_id'); op.add_argument('--object-type')
     op.add_argument('--host', help='App host, e.g. app-eu1.hubspot.com'); op.add_argument('--search', help='Find pages by words')
+    op.add_argument('--portal', help='Hub ID (account menu); defaults to the connected account')
     r = sub.add_parser('route', help='Which surface and skill to use for a job'); r.add_argument('job', nargs='+')
     pb = sub.add_parser('playbooks', help='List best-practice playbooks'); pb.add_argument('--area')
     v = sub.add_parser('videos', help='List curated videos'); v.add_argument('--area'); v.add_argument('--topic'); v.add_argument('--limit', type=int, default=30)
@@ -207,7 +208,7 @@ def main(argv=None):
             from . import dashboard
             if args.search:
                 out([{k: p.get(k) for k in ('key', 'title', 'menu_path', 'confidence')} for p in dashboard.find(args.search)]); return 0
-            out(dashboard.page(args.page, args.resource_id, None, args.object_type, args.host) if args.page else dashboard.pages()); return 0
+            out(dashboard.page(args.page, args.resource_id, args.portal, args.object_type, args.host) if args.page else dashboard.pages()); return 0
         if args.cmd == 'route':
             from .library import route
             out(route(' '.join(args.job))); return 0

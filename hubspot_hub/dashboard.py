@@ -59,11 +59,22 @@ def page(page, resource_id=None, portal_id=None, object_type=None, host=None, do
     portal = str(portal_id or os.environ.get('HSHUB_PORTAL_ID', '')).strip()
     url = match['url']
     fills = {'{host}': app_host(host), '{portal}': portal}
+    missing_portal = False
     if '{portal}' in url and not re.fullmatch(r'\d{1,12}', portal):
         if match.get('universal_url'):
             url = match['universal_url']  # app.hubspot.com/l/... picks the signed-in user's account
         else:
-            raise ValueError('Set HSHUB_PORTAL_ID (the Hub ID in the account menu) or pass portal_id')
+            missing_portal = True
+    if missing_portal:
+        app_host(host)  # still validate an explicit host
+        result = dict(page=match['key'], title=match.get('title'), url=None, menu_path=match.get('menu_path'), skill=match.get('skill'),
+                      confidence=match.get('confidence'), notes=match.get('notes'), needs_portal=True,
+                      how_to_open='This page has no link that works without the account number. Guide the user by menu_path, or use '
+                                  "HubSpot's search bar. The link fills in once HubSpot is connected (hshub connect --from-clipboard) "
+                                  'or with --portal HUB_ID (the Hub ID in the account menu; HSHUB_PORTAL_ID also works).')
+        if docs:
+            result['help'] = _help(match, page, docs)
+        return result
     if '{id}' in url:
         if not resource_id:
             raise ValueError(page + ' needs resource_id')
@@ -80,10 +91,13 @@ def page(page, resource_id=None, portal_id=None, object_type=None, host=None, do
                   verify='After loading, confirm the page heading and the account name and Hub ID in the account menu. '
                          'If redirected, blank or 404, navigate by menu_path. A missing menu can mean a missing seat, permission or tier.')
     if docs:
-        try:
-            from . import knowledge
-            result['help'] = [{k: r.get(k) for k in ('title', 'url', 'kind')}
-                              for r in knowledge.search(match.get('docs_query') or match.get('title') or page, docs, kind='kb')]
-        except Exception:
-            result['help'] = []
+        result['help'] = _help(match, page, docs)
     return result
+
+def _help(match, page, docs):
+    try:
+        from . import knowledge
+        return [{k: r.get(k) for k in ('title', 'url', 'kind')}
+                for r in knowledge.search(match.get('docs_query') or match.get('title') or page, docs, kind='kb')]
+    except Exception:
+        return []

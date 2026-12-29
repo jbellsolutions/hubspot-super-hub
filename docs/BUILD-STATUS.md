@@ -1,4 +1,4 @@
-# Build status (28 Dec 2026, version 0.2.0)
+# Build status (28 Dec 2026, version 0.2.1)
 
 ## Shipped in this checkout
 
@@ -14,10 +14,12 @@
   duplicates are hidden from default search.
 - HubSpot docs: 4,376 developer docs pages (4 fetch errors), 84 developer changelog posts
   since 1 Jan 2025, and the English knowledge base (1,388 of 1,904 articles, 73 percent; see
-  blockers). The private copy holds the text; the public copy ships the 5,848 titles, links
-  and plan requirements (`knowledge/doc-links.jsonl`) and reads pages live on demand.
+  blockers). The private copy holds the text; the public copy ships 5,939 titles, links
+  and plan requirements (`knowledge/doc-links.jsonl`, including 91 HubSpot pages the playbooks
+  cite that the archive lacked) and reads pages live on demand, including any HubSpot docs or
+  help page by URL.
 - 37 playbooks in four areas, 127 curated videos with transcripts read, a 124-page dashboard
-  map across 5 data-center hosts, a 68-job routing table, and 14 skills with generated field
+  map across 5 data-center hosts, a 69-job routing table, and 14 skills with generated field
   notes.
 - Safety: dry run by default; destructive and external operations need the digest of a dry
   run of the identical request; per-endpoint cautions in every plan; allowlisted API hosts,
@@ -26,6 +28,18 @@
 - Public export (`scripts/export_public.py`, owner's copy only) that leaves out the HubSpot
   docs text, the search index, credentials and private notes, then refuses to finish if a
   private name or secret is found.
+
+## 0.2.1 (28 Dec 2026): fixes from the independent install review
+
+A second agent ran Claude Code with the README's one-line setup (verdict: pass with issues, no
+blockers). Fixed: HubSpot's own connector is now set up in the Claude app (HubSpot's sign-in
+server has no dynamic client registration, so a hand-added Claude Code entry could not
+authenticate); routing understands word forms ("duplicated", "texting") and has a texting row;
+docs search fills up with partial matches; live reads cover any HubSpot docs or help URL;
+`hshub open` gives the menu path before an account is connected (`--portal` added); the MCP
+server picks up a key saved mid-session; the clipboard connect accepts only `pat-` keys; empty
+or relative XDG paths are ignored; the install block refuses to pull a folder that holds
+another repository; the "ready" message is plain English.
 
 ## Validation performed (offline)
 

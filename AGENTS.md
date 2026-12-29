@@ -21,15 +21,22 @@ macOS, Linux, or Windows with Git Bash (Claude Code's shell on Windows):
 
 ```bash
 HSHUB_DIR="${HSHUB_HOME:-$HOME/hubspot-super-hub}"
-if [ -d "$HSHUB_DIR/.git" ]; then git -C "$HSHUB_DIR" pull --ff-only; else git clone https://github.com/jbellsolutions/hubspot-super-hub.git "$HSHUB_DIR"; fi
-cd "$HSHUB_DIR" && bash install.sh
+if [ ! -e "$HSHUB_DIR" ]; then git clone https://github.com/jbellsolutions/hubspot-super-hub.git "$HSHUB_DIR"
+elif git -C "$HSHUB_DIR" remote get-url origin 2>/dev/null | grep -Eq 'jbellsolutions/hubspot-super-hub(\.git)?$'; then git -C "$HSHUB_DIR" pull --ff-only
+else echo "STOP: $HSHUB_DIR exists but is not a git copy of this toolkit. Set HSHUB_HOME to another folder and rerun."; false; fi && cd "$HSHUB_DIR" && bash install.sh
 ```
+
+If it prints STOP, the folder holds something else (another project, or an old zip copy):
+set `HSHUB_HOME` to a new folder such as `$HOME/hubspot-super-hub-2` and run it again. Never
+delete or overwrite that folder.
 
 Windows PowerShell:
 
 ```powershell
 $d = if ($env:HSHUB_HOME) { $env:HSHUB_HOME } else { Join-Path $HOME 'hubspot-super-hub' }
-if (Test-Path (Join-Path $d '.git')) { git -C $d pull --ff-only } else { git clone https://github.com/jbellsolutions/hubspot-super-hub.git $d }
+if (-not (Test-Path $d)) { git clone https://github.com/jbellsolutions/hubspot-super-hub.git $d }
+elseif ((git -C $d remote get-url origin) -match 'jbellsolutions/hubspot-super-hub(\.git)?$') { git -C $d pull --ff-only }
+else { throw "$d exists but is not a git copy of this toolkit. Set HSHUB_HOME to another folder and rerun." }
 Set-Location $d; py -3 install.py
 ```
 
@@ -51,18 +58,22 @@ What the installer does: it builds the search index, copies the 14 `hubspot-*` s
 when the `claude` command exists, and runs a self-test. It makes no network calls and shows no
 prompts. It only replaces skill folders it installed itself, and it is safe to run again.
 Other agents: `bash install.sh --agent codex` (or `hermes`, or `--skills-dir DIR`). For any
-other MCP client, register command `~/hubspot-super-hub/hshub` with argument `mcp`.
+other MCP client, register the CLI path the installer printed (normally
+`~/hubspot-super-hub/hshub`) with argument `mcp`.
 
 Success looks like `Self-test: passed` and exit code 0. If it fails, read `problems` in the
 report, fix them, and run it again.
 
 New sessions load the skills and MCP tools automatically. In the current session, call the CLI
-by its full path: `~/hubspot-super-hub/hshub ...` (on Windows: `py -3 ~/hubspot-super-hub/hshub.py ...`).
-The rest of this file writes `hshub` for short.
+by the full path the installer printed on its `CLI:` line (normally `~/hubspot-super-hub/hshub`;
+on Windows `py -3 <folder>\hshub.py`). The rest of this file writes `hshub` for short.
 
 ## 3. Tell the user it is ready
 
-Keep it short and adapt it to them. For example:
+The user is not technical. Keep it to a few short lines with no file paths, commands, version
+numbers or tool words (MCP, CLI, index, repository, skills folder). Don't list what you
+checked; just say it passed. If something failed, say what it means for them and what you're
+doing about it. Then offer the starting points. For example:
 
 > HubSpot Super Hub is installed and tested. I now know HubSpot's features, its API, where
 > everything is in the dashboard, and the best practices consultants use. Ask me anything
@@ -71,30 +82,35 @@ Keep it short and adapt it to them. For example:
 > 2. Give your HubSpot a health check and tell you what to fix first
 > 3. Build or fix a workflow, pipeline or report
 >
-> To work inside your account I need you to connect it once. It takes about 2 minutes and
-> I'll walk you through it.
+> To work inside your account I need you to connect it once. It takes a few minutes and
+> I'll walk you through it. Tip: start a new Claude Code session first, so all of this loads.
 
 Don't connect anything until they ask for a task that needs their account. You can answer
 questions and give click-by-click directions without a connection.
 
 ## 4. Connect HubSpot (only when a task needs it)
 
-There are two connections. Start with A. Add B when a job needs the full API.
+In Claude Code, use **B** (a service key). It covers everything, including workflows,
+imports, bulk cleanup, properties, pipelines and audits. **A** is an optional extra.
 
-**A. HubSpot's official connector** (the one HubSpot's own Claude plugins use). It works as
-the signed-in user and can read and update records.
+**A. HubSpot's own connector for Claude (optional, no key).** It acts as the signed-in user
+and can read and update records. It has no tools for workflows, deletes, merges, imports or
+exports.
 
-1. Check with `claude mcp get hubspot`. If it isn't there, run
-   `claude mcp add -s user --transport http hubspot https://mcp.hubspot.com/anthropic`
-   (or `bash install.sh --hubspot-mcp`).
-2. Ask the user to type `/mcp` in Claude Code, pick `hubspot`, choose Authenticate, sign in
-   to HubSpot in the browser and click to allow it.
-3. Its tools (`search_crm_objects`, `manage_crm_objects` and others) load after a reconnect or
-   in a new session. It has no tools for workflows, deletes, merges, imports or exports. Use
-   B for those.
+- It is switched on in the Claude app, not in Claude Code. The user opens
+  https://claude.ai/directory/hubspot (or, in Claude: profile icon > **Settings** >
+  **Customize**, search for HubSpot), clicks **Connect**, signs in to HubSpot and allows it.
+  It needs a paid Claude plan and a HubSpot Super Admin or a user with App Marketplace Access
+  (HubSpot KB: `kb:integrations/set-up-and-use-the-hubspot-connector-for-claude`). Claude Code
+  then lists it as `claude.ai HubSpot` (check with `claude mcp list`; it loads in a new
+  session).
+- Don't add HubSpot's server by hand with `claude mcp add ... https://mcp.hubspot.com/...`.
+  As of 28 Dec 2026 HubSpot's sign-in server offers no automatic client registration, so that
+  entry can't authenticate. The only other route is a custom MCP connector in HubSpot
+  (Development > MCP Connectors, which gives a client ID and secret): a developer task, only
+  if the user asks for it.
 
-**B. A service key for the full API.** Needed for workflows, imports, bulk cleanup,
-properties, pipelines and audits.
+**B. A service key for the full API (recommended).**
 
 1. Ask the user to open HubSpot and go to **Development > Keys > Service keys**. This needs
    Super Admin or Developer tools access. If they can't find it, have them type
@@ -104,11 +120,13 @@ properties, pipelines and audits.
    notes, calls, lists, communication preferences, and the schemas for contacts, companies,
    deals and custom objects. Skip any that aren't listed, and leave every *write* scope off
    for now.
-3. They click **Create**, then the **Copy** button next to the key, and tell you "copied".
+3. They click **Create**, then **Show** and **Copy** under the key, and tell you "copied".
    They don't paste it anywhere.
 4. Run `hshub connect --from-clipboard`. This saves the key privately (file mode 0600),
    clears the clipboard, checks which HubSpot account the key reaches and stores that
-   account's ID. You never see the key.
+   account's ID. You never see the key. It only accepts a HubSpot key (`pat-...`); anything
+   else on the clipboard is left alone and never sent. The `hubspot_*` MCP tools pick up the
+   new key on their next call, with no restart.
 5. Tell them the Hub ID it connected to and ask them to confirm it's the right account
    before you change anything.
 6. Add write scopes later, only for a job they've approved (for example
@@ -134,7 +152,10 @@ Search tips:
   playbooks, video notes and API operations.
 - Some HubSpot pages are stored as a title and link only (`link_only`). Read those with
   `hshub docs read ID --live` (MCP: `hubspot_docs_read` with `live: true`) or your web fetch
-  tool.
+  tool. The same command reads any knowledge.hubspot.com or developers.hubspot.com page by
+  its URL, even one that isn't in the index.
+- Search wants every word first, then fills up with pages that match some of the words
+  (`partial_match`). Short topic words work best: "duplicate", "SMS", "workflow enrollment".
 - Knowledge base results show which HubSpot plans a feature needs (`required`).
 
 ## 6. Rules (always)
@@ -167,7 +188,7 @@ Search tips:
 | - | - |
 | `skills/hubspot-*/` | Skills. `hubspot-operator` is the entry point; it routes to the specialists. |
 | `docs/FIRST-SESSIONS.md` | Runbooks: connect, health check, GoHighLevel migration audit |
-| `docs/CAPABILITIES.md` | 68 jobs mapped to the best route (API, HubSpot MCP, dashboard) |
+| `docs/CAPABILITIES.md` | 69 jobs mapped to the best route (API, HubSpot MCP, dashboard) |
 | `knowledge/playbooks/` | 37 best-practice playbooks with sources |
 | `knowledge/videos/`, `docs/VIDEO-LIBRARY.md` | 127 curated videos with takeaways and timestamps |
 | `hubspot_hub/data/dashboard_pages.json` | 124 dashboard pages with menu paths (`hshub open PAGE`) |
@@ -176,13 +197,15 @@ Search tips:
 
 ## 8. Updates
 
-When the user asks, or about once a month:
-`git -C ~/hubspot-super-hub pull --ff-only && bash ~/hubspot-super-hub/install.sh`. If the
-toolkit was installed from a zip, download it again and rerun the installer.
+When the user asks, or about once a month, run the install block in section 2 again: it pulls
+the latest version and reinstalls. If the toolkit was installed from a zip, download it again
+and rerun the installer.
 
 ## 9. If something goes wrong
 
 - **The MCP tools aren't showing:** start a new Claude Code session, or check `claude mcp list`.
+- **`hshub open PAGE` returns no link:** some pages need the account number. Guide the user by
+  `menu_path` (or HubSpot's search bar) until HubSpot is connected, or pass `--portal HUB_ID`.
 - **`whoami` says 401 or 403:** the key is wrong, or it's missing a scope. The hint says which.
   Fix the key in HubSpot and run `hshub connect --from-clipboard` again.
 - **A dashboard link opens the wrong page:** some links in the map are best guesses (the

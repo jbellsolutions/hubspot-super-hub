@@ -2198,7 +2198,7 @@
         "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/account-service-keys"
       ],
       "confidence": "inferred",
-      "notes": "Menu documented; URL inferred (opens Development, then use the sidebar). Create service key is at the top right. Treat the key as a secret: store it in the vault, never in chat."
+      "notes": "Menu documented; URL inferred (opens Development, then use the sidebar). Create service key is at the top right. Treat the key as a secret: keep it in a password manager, never in chat."
     },
     {
       "key": "personal_access_key",

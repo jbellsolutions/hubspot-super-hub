@@ -23,7 +23,7 @@ only skill folders it installed itself.
 | - | - |
 | `--agent codex` / `hermes` / `none` | Skills go to `~/.codex/skills`, `~/.hermes/skills`, or nowhere |
 | `--skills-dir DIR` | Skills go to a folder you choose |
-| `--hubspot-mcp` | Also adds HubSpot's official connector to Claude Code |
+| `--hubspot-mcp` | Explains how to add HubSpot's own connector (it is switched on in the Claude app) |
 | `--no-mcp` | Skip the Claude Code MCP registration |
 | `--link` | Put an `hshub` command in `~/.local/bin` |
 | `--json` | Print only the JSON report |
@@ -49,15 +49,19 @@ The installer handles it. To do it by hand:
 
 ```bash
 claude mcp add -s user hubspot-super-hub -- ~/hubspot-super-hub/hshub mcp
-claude mcp add -s user --transport http hubspot https://mcp.hubspot.com/anthropic   # HubSpot's connector (optional)
 ```
 
-HubSpot's connector acts as the signed-in user. Type `/mcp` in Claude Code, pick `hubspot`
-and authenticate in the browser. HubSpot's own Claude plugins point at the same `/anthropic`
-URL, so no client ID is needed. For other MCP clients, a Super Admin creates a connector at
+HubSpot's own connector (optional) acts as the signed-in user. Switch it on in the Claude app
+at https://claude.ai/directory/hubspot (paid Claude plan; a HubSpot Super Admin or a user with
+App Marketplace Access); Claude Code then lists it as `claude.ai HubSpot`. Don't add
+`https://mcp.hubspot.com` with `claude mcp add`: as of 28 Dec 2026 HubSpot's sign-in server has
+no dynamic client registration (no `registration_endpoint` in
+`https://mcp.hubspot.com/.well-known/oauth-authorization-server`), so the entry can't
+authenticate. Other MCP clients need a custom connector: a Super Admin creates it at
 Development > MCP Connectors and the client connects to `https://mcp.hubspot.com/` with that
-connector's client ID and secret. The connector has no workflow, delete, merge, import or
-export tools; use `hshub` for those.
+connector's client ID and secret (in Claude Code: `claude mcp add --transport http --client-id ID
+--client-secret --callback-port PORT ...`, with the matching localhost redirect URL). The
+connector has no workflow, delete, merge, import or export tools; use `hshub` for those.
 
 The repository also has a Claude Code plugin manifest (`.claude-plugin/`), so it can be added
 as a plugin marketplace. The installer route above is the one agents use.
@@ -68,13 +72,14 @@ as a plugin marketplace. The installer route above is the one agents use.
 bash install.sh --agent codex        # or --agent hermes, or --skills-dir DIR
 ```
 
-Register a stdio MCP server with command `~/hubspot-super-hub/hshub` and argument `mcp`
+Register a stdio MCP server with the CLI path the installer printed (normally
+`~/hubspot-super-hub/hshub`) and argument `mcp`
 (Windows: command `py`, arguments `-3 -X utf8 C:\path\to\hubspot-super-hub\hshub.py mcp`).
-See `mcp.json`.
+See `mcp.json` (replace the placeholder path).
 
 ## HubSpot docs
 
-The search index lists 5,848 HubSpot pages: the developer docs, knowledge base and changelog.
+The search index lists 5,939 HubSpot pages: the developer docs, knowledge base and changelog.
 For each it stores the title, link and plan requirements. HubSpot's text isn't
 redistributed, so to read a page use `./hshub docs read ID --live`. That fetches the one page
 from HubSpot's site with an honest user agent and keeps a private copy for 14 days. If

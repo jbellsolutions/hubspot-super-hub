@@ -83,7 +83,8 @@ def _iter_records():
             if r['id'] in seen:
                 continue
             meta = dict(r.get('meta') or {}); meta['link_only'] = True
-            parts = [r.get('title') or '', meta.get('description') or '', ('Requires: ' + meta['required']) if meta.get('required') else '']
+            slug = re.sub(r'[-_/.]+', ' ', (r.get('url') or '').split('.hubspot.com/', 1)[-1].removeprefix('docs/'))
+            parts = [r.get('title') or '', meta.get('description') or '', ('Requires: ' + meta['required']) if meta.get('required') else '', slug]
             yield (r['id'], r['kind'], r['url'], r['title'], meta, '\n\n'.join(p for p in parts if p))
     yield from _own_records()
 
@@ -186,13 +187,10 @@ def _weight(kind, meta):
         return 0.8
     return 1.0
 
-def search(query, limit=8, kind=None, all_versions=False):
-    ensure_index()
-    tokens = re.findall(r'\w+', query)
-    if not tokens:
-        return []
-    expression = ' '.join('"' + t + '"' for t in tokens)
-    limit = max(1, min(int(limit), 50))
+SEARCH_STOP = {'a', 'an', 'the', 'and', 'or', 'of', 'to', 'in', 'on', 'for', 'with', 'my', 'our', 'is', 'are', 'be', 'do', 'does',
+               'how', 'what', 'why', 'who', 'i', 'we', 'it', 'from', 'by', 'at', 'can', 'should', 'me', 'you', 'your', 'this', 'that'}
+
+def _query(expression, limit, kind, all_versions):
     conn = connect()
     sql = ('SELECT d.id, d.kind, r.url, r.title, r.meta, snippet(docs, 4, "[", "]", "...", 40), bm25(docs, 0, 0, 0, 8.0, 1.0) AS score '
            'FROM docs d JOIN records r ON r.id = d.id WHERE docs MATCH ?')
@@ -219,14 +217,64 @@ def search(query, limit=8, kind=None, all_versions=False):
         r.pop('_rank')
     return results[:limit]
 
+def search(query, limit=8, kind=None, all_versions=False):
+    """Every word must match; if that finds fewer than `limit`, fill up with pages matching some of the words (partial_match)."""
+    ensure_index()
+    tokens = re.findall(r'\w+', query)
+    if not tokens:
+        return []
+    limit = max(1, min(int(limit), 50))
+    results = _query(' '.join('"' + t + '"' for t in tokens), limit, kind, all_versions)
+    words = [t for t in tokens if t.lower() not in SEARCH_STOP]
+    if len(results) < limit and len(words) > 1:
+        have = {r['id'] for r in results}
+        for r in _query(' OR '.join('"' + t + '"' for t in words), limit * 2, kind, all_versions):
+            if r['id'] not in have and len(results) < limit:
+                r['partial_match'] = True; results.append(r)
+    return results
+
+def _live_target(identifier):
+    """(url, kind) for a HubSpot developer docs or knowledge base page given as a kb:/dev: id or a URL; else None."""
+    from urllib.parse import urlsplit
+    s = (identifier or '').strip()
+    if s.startswith('kb:'):
+        s = 'https://knowledge.hubspot.com/' + s[3:]
+    elif s.startswith('dev:'):
+        s = 'https://developers.hubspot.com/docs/' + s[4:]
+    parts = urlsplit(s)
+    path = parts.path.removesuffix('.md').rstrip('/')
+    if parts.scheme not in ('http', 'https') or not re.fullmatch(r'/[A-Za-z0-9][A-Za-z0-9/_.-]*', path or '/') or '..' in path:
+        return None
+    if parts.hostname == 'knowledge.hubspot.com' and path.count('/') >= 2:
+        return 'https://knowledge.hubspot.com' + path, 'kb'
+    if parts.hostname == 'developers.hubspot.com' and path.startswith('/docs/'):
+        return 'https://developers.hubspot.com' + path, 'devdoc'
+    return None
+
+def _read_unindexed(url, kind):
+    from .livedocs import fetch_doc
+    fetched = fetch_doc(url, kind)
+    meta = {k: v for k, v in (fetched.get('meta') or {}).items() if v}
+    rid = ('kb:' if kind == 'kb' else 'dev:') + url.split('.hubspot.com/', 1)[1].removeprefix('docs/')
+    title = meta.pop('title', None) or rid.rsplit('/', 1)[-1].replace('-', ' ').capitalize()
+    return dict(id=rid, kind=kind, url=url, title=title, meta=meta, text=fetched['text'], indexed=False,
+                source='live from HubSpot' + (' (cached copy)' if fetched.get('cached') else ''), fetched_at=fetched.get('fetched_at'))
+
 def read(identifier, live=False):
     """One document. Link-only HubSpot pages (public copy) are fetched from HubSpot when live is true."""
     ensure_index()
     conn = connect()
-    row = conn.execute('SELECT id, kind, url, title, meta, text FROM records WHERE id = ? OR url = ? OR url = ?',
-                       (identifier, identifier, identifier.removesuffix('.md'))).fetchone()
+    target = _live_target(identifier)
+    urls = {identifier, identifier.removesuffix('.md')} | ({target[0]} if target else set())
+    marks = ','.join('?' * len(urls))
+    row = conn.execute('SELECT id, kind, url, title, meta, text FROM records WHERE id = ? OR url IN (' + marks + ')',
+                       (identifier, *urls)).fetchone()
     conn.close()
     if not row:
+        if target and live:
+            return _read_unindexed(*target)
+        if target:
+            raise ValueError('This HubSpot page is not in the index. Read it from HubSpot with: hshub docs read ' + identifier + ' --live')
         raise ValueError('Not in the local archive. Use an id or url from: hshub docs search QUERY')
     rid, kind, url, title, meta, text = row
     doc = dict(id=rid, kind=kind, url=url, title=title, meta=json.loads(meta or '{}'), text=text)

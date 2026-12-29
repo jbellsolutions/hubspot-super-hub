@@ -3,7 +3,6 @@
 
     python3 install.py                  # Claude Code (default)
     python3 install.py --agent codex    # or hermes, or none
-    python3 install.py --hubspot-mcp    # also add HubSpot's official MCP connector to Claude Code
     python3 install.py --json           # machine-readable report only
 
 Everything happens on this computer: no downloads, no prompts, no sudo, no pip.
@@ -30,7 +29,6 @@ ROOT = Path(__file__).resolve().parent
 MARKER = '.installed-by-hubspot-super-hub'
 SERVER_NAME = 'hubspot-super-hub'
 HUBSPOT_MCP_NAME = 'hubspot'
-HUBSPOT_MCP_URL = 'https://mcp.hubspot.com/anthropic'
 MIN_PYTHON = (3, 9)
 
 INSTALLATION_NOTE = """# Installed HubSpot Super Hub
@@ -147,13 +145,10 @@ def register_claude_mcp(claude, scope, hubspot=False):
     code, out = _run([claude, 'mcp', 'add', '-s', scope, SERVER_NAME, '--'] + cli_command() + ['mcp'])
     results.append(dict(name=SERVER_NAME, ok=code == 0, scope=scope, detail=None if code == 0 else out))
     if hubspot:
-        exists, _ = _run([claude, 'mcp', 'get', HUBSPOT_MCP_NAME])
-        if exists == 0:
-            results.append(dict(name=HUBSPOT_MCP_NAME, ok=True, scope=scope, detail='already configured; left unchanged'))
-        else:
-            code, out = _run([claude, 'mcp', 'add', '-s', scope, '--transport', 'http', HUBSPOT_MCP_NAME, HUBSPOT_MCP_URL])
-            results.append(dict(name=HUBSPOT_MCP_NAME, ok=code == 0, scope=scope, detail=None if code == 0 else out,
-                                next_step='The user types /mcp in Claude Code, picks hubspot, chooses Authenticate and approves in the browser.'))
+        results.append(dict(name=HUBSPOT_MCP_NAME, ok=True, scope=scope, detail='not added here',
+                            next_step="HubSpot's server does not let new apps sign in automatically, so an entry added with claude mcp add "
+                                      "cannot authenticate. Turn on HubSpot's connector in the Claude app instead (Settings > Connectors > "
+                                      "HubSpot > Connect); Claude Code then lists it as 'claude.ai HubSpot'. See AGENTS.md section 4."))
     return results
 
 
@@ -194,7 +189,7 @@ def main(argv=None):
     ap.add_argument('--skills-dir', help='Install the skills into this folder instead')
     ap.add_argument('--replace', action='store_true', help='Also replace same-named skill folders this installer did not create')
     ap.add_argument('--no-mcp', action='store_true', help='Do not register the MCP server with Claude Code')
-    ap.add_argument('--hubspot-mcp', action='store_true', help="Also add HubSpot's official MCP connector to Claude Code")
+    ap.add_argument('--hubspot-mcp', action='store_true', help="Explain how to add HubSpot's own connector (it is turned on in the Claude app)")
     ap.add_argument('--link', action='store_true', help='Put an hshub command in ~/.local/bin')
     ap.add_argument('--json', action='store_true', help='Print only the JSON report')
     a = ap.parse_args(argv)

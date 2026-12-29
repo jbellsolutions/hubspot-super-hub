@@ -6,6 +6,7 @@ from pathlib import Path
 from .paths import ROOT, credentials_path
 
 KEYS = ('HSHUB_TOKEN', 'HSHUB_PORTAL_ID', 'HSHUB_APP_HOST', 'HSHUB_API_HOST')
+_STATE = dict(explicit=False, from_saved=False, mtime=None)
 
 def load_env(path, override=False):
     for number, line in enumerate(Path(path).read_text().splitlines(), 1):
@@ -36,6 +37,7 @@ def select_profile(args):
             sys.exit('--env-file requires a path')
         explicit = Path(args[i + 1]).expanduser(); del args[i:i + 2]
     chosen = explicit or (Path(os.environ['HSHUB_ENV_FILE']).expanduser() if os.environ.get('HSHUB_ENV_FILE') else None)
+    _STATE.update(explicit=bool(chosen), from_saved=False, mtime=None)
     if chosen:
         # A tenant profile never inherits the parent's token or portal.
         for key in KEYS:
@@ -44,10 +46,31 @@ def select_profile(args):
             sys.exit('Environment file does not exist: ' + str(chosen))
         load_env(chosen, override=True)
         return args
-    for candidate in (ROOT / '.env', credentials_path()):
-        if candidate.exists():
-            load_env(candidate)
+    if (ROOT / '.env').exists():
+        load_env(ROOT / '.env')
+    # A token from the real environment or the checkout .env wins; otherwise the saved credentials own it.
+    _STATE['from_saved'] = not os.environ.get('HSHUB_TOKEN')
+    saved = credentials_path()
+    if saved.exists():
+        load_env(saved)
+        _STATE['mtime'] = saved.stat().st_mtime_ns
     return args
+
+def refresh_saved():
+    """Reload the saved credentials if they changed since this process started (an MCP server lives for a whole
+    session, and the user may connect HubSpot halfway through). Never applies to an explicitly chosen tenant file."""
+    if _STATE['explicit'] or not _STATE['from_saved']:
+        return False
+    saved = credentials_path()
+    try:
+        mtime = saved.stat().st_mtime_ns
+    except OSError:
+        return False
+    if mtime == _STATE['mtime']:
+        return False
+    load_env(saved, override=True)
+    _STATE['mtime'] = mtime
+    return True
 
 def main():
     args = select_profile(sys.argv[1:])

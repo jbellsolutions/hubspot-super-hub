@@ -59,6 +59,7 @@ HubSpot's own framing: the MCP server and the Agent CLI "overlap but aren't inte
 - Requests act as the authorising user and respect that user's HubSpot permissions [T1].
 - Not designed for unattended use. HubSpot says to use the REST API with a service key or an app token for integrations that run without a signed-in user [T1].
 - The user-level apps doc lists MCP as a user-level feature ("No" for account-level apps, "Yes" for user-level) [T16].
+- Correction (28 Dec 2026): HubSpot's live authorization metadata (`https://mcp.hubspot.com/.well-known/oauth-authorization-server`) has no `registration_endpoint`, and `/oauth/register` returns 404, so clients cannot register themselves; a hand-added Claude Code entry cannot authenticate. Use the Claude app's HubSpot connector (it then appears in Claude Code as `claude.ai HubSpot`) or a custom MCP connector's client ID and secret. The original note follows.
 - HubSpot's official Claude plugins point at `https://mcp.hubspot.com/anthropic` (not the bare root) in `.mcp.json`, with no `oauth` block; their CONNECTORS.md says auth relies on the OAuth client the server advertises (DCR / PKCE) [T19]. Confirmed in the repo files `HubSpot-Sales/.mcp.json` and `HubSpot-Partner/CONNECTORS.md`.
 
 ### 2.2 Custom connector setup (for our own agent or client)

@@ -4,7 +4,7 @@ Give your AI agent what it needs to run HubSpot for you: how every part of HubSp
 best practices HubSpot consultants use, and safe access to your account through HubSpot's API,
 its official AI connector and the HubSpot dashboard itself.
 
-## Set it up (about 2 minutes)
+## Set it up (a few minutes)
 
 1. Open **Claude Code**.
 2. Paste this and press Enter:
@@ -14,6 +14,9 @@ its official AI connector and the HubSpot dashboard itself.
    ```
 
 3. Say yes when Claude asks to run the setup.
+
+If your Mac pops up a message about installing "command line developer tools", click
+**Install**, wait until it finishes (usually 5 to 10 minutes), then tell Claude "done".
 
 That's it. Claude downloads the toolkit, installs it, tests it and tells you when it's
 ready. From then on, every Claude Code session on your computer knows HubSpot. Just ask, for
@@ -43,14 +46,16 @@ developer: do the work, explain things in plain words, and ask only for approval
 
 ```bash
 HSHUB_DIR="${HSHUB_HOME:-$HOME/hubspot-super-hub}"
-if [ -d "$HSHUB_DIR/.git" ]; then git -C "$HSHUB_DIR" pull --ff-only; else git clone https://github.com/jbellsolutions/hubspot-super-hub.git "$HSHUB_DIR"; fi
-cd "$HSHUB_DIR" && bash install.sh
+if [ ! -e "$HSHUB_DIR" ]; then git clone https://github.com/jbellsolutions/hubspot-super-hub.git "$HSHUB_DIR"
+elif git -C "$HSHUB_DIR" remote get-url origin 2>/dev/null | grep -Eq 'jbellsolutions/hubspot-super-hub(\.git)?$'; then git -C "$HSHUB_DIR" pull --ff-only
+else echo "STOP: $HSHUB_DIR exists but is not a git copy of this toolkit. Set HSHUB_HOME to another folder and rerun."; false; fi && cd "$HSHUB_DIR" && bash install.sh
 ```
 
 Then read and follow **[AGENTS.md](AGENTS.md)**: the hand-off spec covering Windows and no-git
 fallbacks, what to tell the user, how to connect HubSpot without seeing their key, first jobs
-and operating rules. The installer needs only Python 3.9+ (built into macOS). It does not
-download anything else and never prompts.
+and operating rules. The installer needs only Python 3.9+, which macOS includes once Apple's
+command line developer tools are installed (macOS offers them the first time `git` runs). It
+does not download anything else and never prompts.
 
 ---
 
@@ -61,17 +66,18 @@ download anything else and never prompts.
 | 14 skills | `hubspot-operator` (start here) plus specialists for CRM, workflows, marketing, CMS, sales, service, commerce, reporting, admin, AI, API, browser and migration from GoHighLevel |
 | `hshub` CLI and MCP server | Find and plan any documented HubSpot API call, run it with safety checks, search HubSpot knowledge, route a job to the best method, open the right dashboard page |
 | API catalog | 4,058 operations from HubSpot's public API specs (current 2026-09 APIs, betas, and legacy v1 to v4), with required scopes and plans |
-| HubSpot docs index | 5,848 developer docs, knowledge base and changelog pages, searchable by title and topic; any page can be read live from HubSpot |
+| HubSpot docs index | 5,939 developer docs, knowledge base and changelog pages, searchable by title and topic; any HubSpot docs or help page can be read live from HubSpot |
 | Playbooks | 37 best-practice guides (CRM and data, admin and reporting, marketing automation and CMS, sales, service, commerce and AI, GoHighLevel to HubSpot migration), each with sources |
 | Video library | 127 curated videos from HubSpot and consultants, with takeaways and timestamps ([docs/VIDEO-LIBRARY.md](docs/VIDEO-LIBRARY.md)) |
 | Dashboard map | 124 HubSpot pages with menu paths and links, each graded documented, community or inferred |
-| Routing table | 68 common jobs mapped to the best method: API, HubSpot's connector, or the dashboard ([docs/CAPABILITIES.md](docs/CAPABILITIES.md)) |
+| Routing table | 69 common jobs mapped to the best method: API, HubSpot's connector, or the dashboard ([docs/CAPABILITIES.md](docs/CAPABILITIES.md)) |
 
 Three ways to work, and the toolkit picks the right one for each job:
 
 1. **HubSpot's API** through `hshub`: data work, bulk changes, workflows, imports, audits.
-2. **MCP:** this toolkit's own server (`hubspot_*` tools) plus HubSpot's official connector
-   (`https://mcp.hubspot.com/anthropic`) for conversational reads and reviewed writes.
+2. **MCP:** this toolkit's own server (`hubspot_*` tools), plus HubSpot's own connector for
+   Claude if you switch it on in the Claude app (it then shows up in Claude Code too), for
+   conversational reads and reviewed writes.
 3. **The HubSpot dashboard** by computer use, for the screens no API covers, with direct links
    and menu paths.
 
@@ -116,8 +122,9 @@ abilities in HighLevel, which helps when pulling your old history out before you
 
 ## Status
 
-Version 0.2.0. Installs and passes its self-test and offline test suite on macOS (including
-the Python that ships with macOS), Linux and Windows. It has not yet been checked against a live HubSpot
+Version 0.2.1. Installs and passes its self-test and offline test suite on macOS (including
+the Python that ships with macOS), Linux and Windows, and was checked end to end by a second
+agent running Claude Code with the one-line setup above. It has not yet been checked against a live HubSpot
 account; [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) lists those checks, starting on a test
 account.
 

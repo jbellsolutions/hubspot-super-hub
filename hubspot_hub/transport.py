@@ -85,7 +85,8 @@ def request(method, path, params=None, body=None, content_type='application/json
     validate_path(path)
     tok = token()
     if auth_required and not tok:
-        raise ValueError('Configure HSHUB_TOKEN with a HubSpot service key, app access token or legacy private app token (run: hshub connect)')
+        raise ValueError('HubSpot is not connected yet. Have the user copy a service key in HubSpot, then run: hshub connect --from-clipboard '
+                         '(AGENTS.md section 4). In a terminal, hshub connect also works.')
     url = base_url() + path
     query = _encode_query(params)
     if query: url += '?' + query

@@ -86,7 +86,7 @@ ROWS = [
         notes='The import tool maps columns and associations interactively; the Imports API repeats a known mapping.'),
     cap('crm', 'Export records', 'api', 'hubspot-crm', ['export', 'download', 'backup', 'csv', 'extract'], 'exports', (), (),
         notes='Exports run asynchronously and email a link in the UI; the API returns a status and file link.'),
-    cap('crm', 'Data quality and duplicate management', 'dashboard', 'hubspot-crm', ['quality', 'clean', 'cleanup', 'format', 'issues', 'hygiene', 'duplicate'],
+    cap('crm', 'Data quality and duplicate management', 'dashboard', 'hubspot-crm', ['quality', 'clean', 'cleanup', 'format', 'issues', 'hygiene', 'duplicate', 'prevent', 'stop', 'avoid', 'dirty'],
         'data quality', (), (), playbooks=[CRM + 'imports-exports-data-quality', CRM + 'governance-and-portal-audit']),
     cap('crm', 'Log activities: notes, calls, emails, meetings, tasks', 'api', 'hubspot-crm', ['note', 'notes', 'call', 'calls', 'task', 'tasks', 'meeting', 'activity', 'log', 'timeline', 'engagement', 'sms', 'communication'],
         'create note', ['manage_crm_objects', 'search_communications'], ['objects create'],
@@ -152,6 +152,12 @@ ROWS = [
         mcp=['get_sales_templates', 'manage_sales_templates']),
     cap('sales', 'Calling and call records', 'api', 'hubspot-sales', ['call', 'calling', 'phone', 'dialer', 'recording', 'transcript'], 'calls',
         ['search_communications'], notes='Calling providers integrate through the calling extensions SDK; transcripts through the transcriptions API.'),
+    cap('sales', 'Text contacts (SMS)', 'dashboard', 'hubspot-sales', ['sms', 'text', 'texting', 'a2p', '10dlc', 'twilio', 'mms'],
+        playbooks=[MIG + 'migration-playbook', MIG + 'when-to-keep-ghl', MKT + 'marketing-contacts-and-compliance'],
+        notes='1:1 texting needs the Sales and Service SMS add-on ($75 a month) on Sales or Service Hub Professional or Enterprise; '
+              'campaign texts need the Marketing SMS add-on on Marketing Hub Professional or Enterprise. US numbers only, a new A2P 10DLC '
+              'registration, 3 numbers on Professional and 5 on Enterprise. SMS-heavy teams often text through a marketplace app or keep '
+              'GoHighLevel for texting: read migration-playbook section 6 before recommending a route.'),
     # Service
     cap('service', 'Tickets', 'api', 'hubspot-service', ['ticket', 'tickets', 'support', 'case', 'issue', 'sla'], 'tickets', ['search_crm_objects', 'manage_crm_objects'], ['objects search']),
     cap('service', 'Help desk and inbox conversations', 'hubspot_mcp', 'hubspot-service', ['inbox', 'conversation', 'conversations', 'chat', 'help', 'desk', 'message', 'thread', 'whatsapp', 'sms'],
@@ -245,6 +251,7 @@ DASHBOARD = {
     'Calling and call records': ['calls', 'calling_settings'],
     'Tickets': ['tickets', 'ticket_record', 'help_desk'],
     'Help desk and inbox conversations': ['help_desk', 'inbox'],
+    'Text contacts (SMS)': ['sms'],
     'Chatflows and bots': ['chatflows'],
     'Feedback surveys': ['feedback_surveys'],
     'Customer portal and SLAs': ['customer_portal'],

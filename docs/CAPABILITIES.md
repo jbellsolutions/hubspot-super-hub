@@ -67,6 +67,7 @@ Generated from `hubspot_hub/data/capabilities.json`, the routing table behind `h
 | sales | Meetings scheduler links | api | `scheduler meetings` | none | `meetings` | hubspot-sales |
 | sales | Quotes | dashboard | `quote` | none | `quotes` | hubspot-commerce |
 | sales | Sales email templates and snippets | hubspot_mcp | none | `get_sales_templates`, `manage_sales_templates` | `message_templates`, `snippets` | hubspot-sales |
+| sales | Text contacts (SMS) | dashboard | none | none | `sms` | hubspot-sales |
 | service | Chatflows and bots | dashboard | none | none | `chatflows` | hubspot-service |
 | service | Customer portal and SLAs | dashboard | none | none | `customer_portal` | hubspot-service |
 | service | Feedback surveys | dashboard | `feedback submissions` | none | `feedback_surveys` | hubspot-service |

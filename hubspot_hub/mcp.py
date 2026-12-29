@@ -140,6 +140,8 @@ def dispatch(message):
     elif method == 'tools/call':
         params = message.get('params') or {}
         try:
+            from .bootstrap import refresh_saved
+            refresh_saved()
             value = invoke(params.get('name'), params.get('arguments') or {})
             result = {'content': [{'type': 'text', 'text': json.dumps(value, ensure_ascii=False, default=str)}], 'isError': False}
         except Exception as exc:  # noqa: BLE001 - every failure becomes a tool error, never a crash

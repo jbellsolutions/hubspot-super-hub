@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T02:21:33+00:00",
+ "generated_at": "2026-12-29T02:55:19+00:00",
  "operations": 4058,
  "domains": 140,
  "ops_latest": 1630,
@@ -11,6 +11,6 @@
  "playbooks": 37,
  "videos": 127,
  "dashboard_pages": 124,
- "capabilities": 68,
+ "capabilities": 69,
  "skills": 14
 }

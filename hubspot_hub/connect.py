@@ -16,7 +16,7 @@ from pathlib import Path
 from .paths import credentials_path
 
 APP_HOSTS = ('app.hubspot.com', 'app-eu1.hubspot.com', 'app-na2.hubspot.com', 'app-na3.hubspot.com', 'app-ap1.hubspot.com')
-TOKEN_SHAPE = re.compile(r'[A-Za-z0-9._~+/=:-]{20,2000}')
+TOKEN_SHAPE = re.compile(r'pat-[a-z0-9]{2,6}-[A-Za-z0-9-]{8,200}')  # service keys and private app tokens: pat-na1-...
 
 def save_credentials(token, portal_id, path=None, app_host=None):
     token = token.strip(); portal_id = portal_id.strip()
@@ -87,14 +87,15 @@ def clear_clipboard():
     return False
 
 def looks_like_token(value):
-    return bool(TOKEN_SHAPE.fullmatch(value or '')) and '://' not in value
+    return bool(TOKEN_SHAPE.fullmatch(value or ''))
 
 def connect_from_clipboard(credentials_file=None, portal_id='', app_host=None, verify=True):
     """Save the key the user copied in HubSpot. The key is never printed, logged or returned."""
     value = read_clipboard().strip()
     if not looks_like_token(value):
-        raise SystemExit('The clipboard does not hold a HubSpot key, so nothing was saved (and nothing from the clipboard was shown). '
-                         'In HubSpot, open the service key, click Copy, then run this again.')
+        raise SystemExit("The clipboard does not hold a HubSpot service key (they start with pat-), so nothing was saved or sent, and "
+                         "nothing from the clipboard was shown. In HubSpot, open the key, click Show, then Copy, and run this again. "
+                         "For another kind of token, run hshub connect in a terminal (hidden prompt).")
     path = save_credentials(value, portal_id or '', credentials_file, app_host)
     report = dict(saved_to=str(path), file_mode='0600', clipboard_cleared=clear_clipboard())
     status = 0

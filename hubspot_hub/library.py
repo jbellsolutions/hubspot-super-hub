@@ -48,10 +48,20 @@ def routes():
 
 STOP = {'a', 'an', 'the', 'and', 'or', 'of', 'to', 'in', 'on', 'for', 'with', 'my', 'our', 'this', 'that', 'is', 'are', 'be', 'do',
         'how', 'what', 'who', 'i', 'we', 'it', 'from', 'into', 'by', 'at', 'all', 'new', 'up', 'can', 'please', 'want', 'need',
-        'set', 'setup', 'get', 'make', 'use', 'using', 'last', 'give', 'me', 'us', 'them', 'each', 'every', 'any', 'some', 'should'}
+        'set', 'setup', 'get', 'make', 'use', 'using', 'last', 'give', 'me', 'us', 'them', 'each', 'every', 'any', 'some', 'should',
+        'hubspot', 'did', 'does', 'like', 'why', 'when', 'where', 'which'}
+
+SUFFIXES = ('ations', 'ation', 'ings', 'ing', 'ied', 'ies', 'ed', 'es', 's', 'e')
+
+def _stem(word):
+    """Crude suffix stripping, applied the same way to jobs and keywords: duplicated/duplicates -> duplicat."""
+    for suffix in SUFFIXES:
+        if word.endswith(suffix) and len(word) - len(suffix) >= 3:
+            return word[:-len(suffix)] + ('y' if suffix in ('ied', 'ies') else '')
+    return word
 
 def _words(text):
-    return {w for w in re.findall(r'[a-z0-9]+', text.lower()) if w not in STOP}
+    return {_stem(w) for w in re.findall(r'[a-z0-9]+', text.lower()) if w not in STOP}
 
 def route(job):
     """Rank capabilities by the rarity-weighted overlap between the job's words and each row's words."""
@@ -63,14 +73,12 @@ def route(job):
         for w in bag:
             df[w] = df.get(w, 0) + 1
     words = _words(job)
-    variants = {w: {w, w.rstrip('s'), w + 's'} for w in words}
     scored = []
     for c, bag in zip(caps, bags):
         score = 0.0
-        for w, forms in variants.items():
-            hit = next((f for f in forms if f in bag), None)
-            if hit:
-                score += math.log((len(caps) + 1) / df[hit])
+        for w in words:
+            if w in bag:
+                score += math.log((len(caps) + 1) / df[w])
         if score:
             scored.append((score, c))
     scored.sort(key=lambda x: -x[0])

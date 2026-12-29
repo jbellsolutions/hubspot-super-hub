@@ -238,8 +238,10 @@ class Dashboard(unittest.TestCase):
                 dashboard.page('workflows', host='evil.example.com', docs=0)
         with patch.dict(os.environ, {}, clear=True):
             self.assertEqual(dashboard.page('workflows', docs=0)['url'], 'https://app.hubspot.com/l/workflows')
-            with self.assertRaisesRegex(ValueError, 'HSHUB_PORTAL_ID'):
-                dashboard.page('contact_record', '5', docs=0)
+            r = dashboard.page('contact_record', '5', docs=0)  # before an account is connected: directions, no broken link
+            self.assertIsNone(r['url']); self.assertTrue(r['needs_portal']); self.assertTrue(r['menu_path'])
+            self.assertIn('--portal', r['how_to_open'])
+            self.assertIn('/123/', dashboard.page('contact_record', '5', portal_id='123', docs=0)['url'])
         with self.assertRaises(ValueError):
             dashboard.page('nope', docs=0)
 
@@ -457,7 +459,8 @@ class PublicCopy(unittest.TestCase):
                 self.assertTrue(all(r['ok'] for r in results))
                 calls = log.read_text()
                 self.assertIn('mcp add -s user hubspot-super-hub -- %s mcp' % (ROOT / 'hshub'), calls)
-                self.assertIn('mcp add -s user --transport http hubspot https://mcp.hubspot.com/anthropic', calls)
+                self.assertNotIn('--transport http', calls)  # HubSpot's server has no automatic sign-in for hand-added entries
+                self.assertIn('claude.ai HubSpot', next(r['next_step'] for r in results if r['name'] == 'hubspot'))
 
     def test_export_privacy_gate(self):
         script = ROOT / 'scripts' / 'export_public.py'
@@ -471,6 +474,96 @@ class PublicCopy(unittest.TestCase):
             self.assertEqual(export_public.scan(Path(d), terms), [])
             Path(d, 'bad.md').write_text('See rule ' + '23 for details.\n')  # matches an internal-reference term
             self.assertEqual(len(export_public.scan(Path(d), terms)), 1)
+
+class Fixes021(unittest.TestCase):
+    """Findings from the independent install review on 28 Dec 2026."""
+
+    def test_readme_questions_route_to_the_right_job(self):
+        cases = {'Why are my contacts getting duplicated, and how do I stop it?': 'Data quality and duplicate management',
+                 'Can I text leads from HubSpot like I did in GoHighLevel?': 'Text contacts (SMS)',
+                 'Did my GoHighLevel lead history make it into HubSpot?': 'Migrate from GoHighLevel or another CRM'}
+        for job, expected in cases.items():
+            with self.subTest(job=job):
+                self.assertEqual(library.route(job)['matches'][0]['capability'], expected)
+
+    def test_search_falls_back_to_partial_matches(self):
+        results = knowledge.search('prevent duplicate contacts', 3, kind='kb')
+        self.assertTrue(results)
+        self.assertTrue(any('duplic' in ((r['title'] or '') + (r.get('excerpt') or '')).lower() for r in results))
+        self.assertTrue(knowledge.search('send SMS messages', 5, kind='kb'))
+
+    def test_open_without_an_account_gives_directions(self):
+        dashboard._cache.clear()
+        try:
+            with patch.dict(os.environ, KEEP_HOME_ENV(), clear=True):
+                for key in ('service_keys', 'home', 'properties', 'users_teams', 'audit_log', 'contact_record'):
+                    with self.subTest(page=key):
+                        r = dashboard.page(key, docs=0)
+                        self.assertTrue(r['menu_path'])
+                        self.assertTrue(r['url'] is None or r['url'].startswith('https://app.hubspot.com/'))
+        finally:
+            dashboard._cache.clear()
+
+    def test_live_target_allowlist(self):
+        lt = knowledge._live_target
+        self.assertEqual(lt('kb:sms/set-up-sms-messaging'), ('https://knowledge.hubspot.com/sms/set-up-sms-messaging', 'kb'))
+        self.assertEqual(lt('dev:apps/x/y.md'), ('https://developers.hubspot.com/docs/apps/x/y', 'devdoc'))
+        self.assertEqual(lt('http://knowledge.hubspot.com/sms/a-b#top')[0], 'https://knowledge.hubspot.com/sms/a-b')
+        for bad in ('https://evil.example.com/sms/x', 'https://developers.hubspot.com/changelog/x', 'kb:../../etc/passwd',
+                    'https://knowledge.hubspot.com/x', 'file:///etc/passwd', 'playbook:x/y'):
+            with self.subTest(bad=bad):
+                self.assertIsNone(lt(bad))
+
+    def test_unindexed_hubspot_page_reads_live(self):
+        with self.assertRaisesRegex(ValueError, '--live'):
+            knowledge.read('kb:sms/a-page-nobody-indexed')
+        fake = dict(text='Requires: Sales Hub Professional\n\nBody', meta=dict(title='A page nobody indexed'), fetched_at='x', cached=False)
+        with patch('hubspot_hub.livedocs.fetch_doc', return_value=fake) as f:
+            doc = knowledge.read('https://knowledge.hubspot.com/sms/a-page-nobody-indexed', live=True)
+        f.assert_called_once_with('https://knowledge.hubspot.com/sms/a-page-nobody-indexed', 'kb')
+        self.assertEqual(doc['id'], 'kb:sms/a-page-nobody-indexed'); self.assertFalse(doc['indexed'])
+        self.assertEqual(doc['title'], 'A page nobody indexed')
+
+    def test_cited_kb_pages_are_indexed(self):
+        ids = {json.loads(line)['id'] for line in (ROOT / 'knowledge' / 'doc-links.jsonl').read_text(encoding='utf-8').splitlines()}
+        self.assertIn('kb:sms/send-and-receive-sales-and-service-sms-messages', ids)
+
+    def test_clipboard_only_accepts_hubspot_keys(self):
+        from hubspot_hub import connect as conn
+        self.assertTrue(conn.looks_like_token('pat-na1-' + 'ab12cd34-' * 4 + 'ffff'))
+        self.assertTrue(conn.looks_like_token('pat-eu1-' + 'test-key-' * 3 + 'example'))  # fake; never a real key shape
+        for value in ('correct-horse-battery-staple-123', '/Users/someone/Documents/secret.txt', 'pat-na1-short', 'ghp_' + 'x' * 36):
+            with self.subTest(value=value):
+                self.assertFalse(conn.looks_like_token(value))
+
+    def test_empty_or_relative_xdg_is_ignored(self):
+        from hubspot_hub import paths
+        for value in ('', 'relative/dir'):
+            with patch.dict(os.environ, {'XDG_CONFIG_HOME': value, 'XDG_CACHE_HOME': value}):
+                self.assertTrue(paths.credentials_path().is_absolute()); self.assertTrue(paths.cache_dir().is_absolute())
+
+    def test_mcp_server_picks_up_a_key_saved_mid_session(self):
+        from hubspot_hub import bootstrap
+        with tempfile.TemporaryDirectory() as d:
+            env = dict(KEEP_HOME_ENV(), XDG_CONFIG_HOME=d, HOME=d)
+            with patch.dict(os.environ, env, clear=True), patch.object(bootstrap, 'ROOT', Path(d) / 'no-checkout'):
+                select_profile([])
+                self.assertFalse(transport.token())
+                save_credentials('pat-na1-' + 'ab12cd34-' * 4 + 'ffff', '4242')
+                self.assertTrue(bootstrap.refresh_saved())
+                self.assertTrue(transport.token().startswith('pat-na1-')); self.assertEqual(os.environ['HSHUB_PORTAL_ID'], '4242')
+                self.assertFalse(bootstrap.refresh_saved())  # unchanged file: no reload
+            tenant = Path(d) / 'tenant.env'; tenant.write_text('HSHUB_PORTAL_ID=7\n')
+            with patch.dict(os.environ, dict(env, HSHUB_ENV_FILE=str(tenant)), clear=True):
+                select_profile([])
+                save_credentials('pat-na1-' + 'cd34ab12-' * 4 + 'eeee', '9')
+                self.assertFalse(bootstrap.refresh_saved())  # an explicit tenant file never picks up the default key
+                self.assertFalse(transport.token())
+
+    def test_not_connected_hint_names_the_clipboard_command(self):
+        with patch.dict(os.environ, KEEP_HOME_ENV(), clear=True):
+            with self.assertRaisesRegex(ValueError, 'connect --from-clipboard'):
+                transport.request('GET', '/account-info/v3/details')
 
 if __name__ == '__main__':
     unittest.main()

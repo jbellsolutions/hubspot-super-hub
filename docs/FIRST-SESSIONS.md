@@ -2,7 +2,9 @@
 
 Three runbooks for an agent's first real work in a HubSpot account. All three are read-only
 until the account owner approves a written plan. `hshub` below means the CLI by its full path
-(`~/hubspot-super-hub/hshub`, or `./hshub` inside the repository).
+(the path the installer printed, normally `~/hubspot-super-hub/hshub`, or `./hshub` inside the
+repository). Pages that need the account number open once HubSpot is connected; before that,
+`hshub open PAGE` gives the menu path to follow.
 
 ## 0. Connect the account
 
