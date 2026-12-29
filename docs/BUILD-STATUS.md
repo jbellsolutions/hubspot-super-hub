@@ -41,7 +41,10 @@ the owner pastes a key into the chat; the installer and `hshub` fall back to Win
 launcher; the PowerShell block falls back to `python`; README says to approve each step and to
 start a new chat afterwards; CI runs the README and PowerShell setup blocks exactly as written.
 In 1 of 5 test chats where the owner pasted a key, the agent sent them to Private Apps; the
-connect steps and the operator skill now say to use a service key and never a private app.
+connect steps and the operator skill now say to use a service key and never a private app. In
+another, a bare "here is my key" never opened the HubSpot skill, so the MCP server now hands
+Claude Code always-on instructions for that case (use the operator skill, never use a pasted
+key, service key steps, the connect command's full path).
 
 ## 0.2.1 (28 Dec 2026): fixes from the independent install review
 

@@ -660,6 +660,14 @@ class Fixes022(unittest.TestCase):
                 conn.set_portal('my account', str(target))
             self.assertIn('HSHUB_PORTAL_ID=987654', target.read_text())
 
+    def test_mcp_instructions_steer_a_pasted_key_to_the_safe_path(self):
+        init = dispatch({'jsonrpc': '2.0', 'id': 1, 'method': 'initialize', 'params': {'protocolVersion': '2025-06-18'}})
+        text = init['result']['instructions']
+        for needle in ('hubspot-operator', 'pat-', 'never Private Apps', 'connect --from-clipboard', 'AGENTS.md'):
+            with self.subTest(needle=needle):
+                self.assertIn(needle, text)
+        self.assertLess(len(text), 1500)
+
     def test_setup_docs_cover_what_a_first_timer_hits(self):
         readme = (ROOT / 'README.md').read_text(encoding='utf-8'); agents = (ROOT / 'AGENTS.md').read_text(encoding='utf-8')
         self.assertIn('Say yes each time', readme); self.assertIn('start a new one', readme)

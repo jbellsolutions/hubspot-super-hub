@@ -1,6 +1,6 @@
 ---
 name: hubspot-operator
-description: Operate a HubSpot account end to end through the hshub CLI and MCP tools, HubSpot's own remote MCP server and Agent CLI, and the dashboard by computer use. Use first for any HubSpot task, to pick the right surface, verify the account, and route to the specialist skill.
+description: Operate a HubSpot account end to end through the hshub CLI and MCP tools, HubSpot's own remote MCP server and Agent CLI, and the dashboard by computer use. Use first for any HubSpot task, including connecting a HubSpot account or a message with a HubSpot key (pat-...), to pick the right surface, verify the account, and route to the specialist skill.
 ---
 
 # hubspot-operator

@@ -6,6 +6,7 @@ the dashboard map. Every tool but hubspot_call is read-only and offline except
 hubspot_whoami. hubspot_call only plans unless execute is true.
 """
 import json
+import os
 import sys
 from . import __version__, catalog, knowledge, transport
 
@@ -124,6 +125,17 @@ def _error_text(exc):
         return str(exc)
     return 'Tool failed (' + exc.__class__.__name__ + ')'
 
+def _instructions():
+    """Always-on guidance Claude Code puts in the system prompt, so a bare "here is my key" still gets the safe path."""
+    from .paths import ROOT
+    cli = '"%s" "%s"' % (sys.executable, ROOT / 'hshub.py') if os.name == 'nt' else str(ROOT / 'hshub')
+    return ('HubSpot Super Hub. The user is a business owner, usually not technical: plain words, do the work, ask only for approvals. '
+            'For any HubSpot request (a question, a GoHighLevel move, connecting an account, or a HubSpot key that starts with pat-) '
+            'use the hubspot-operator skill first. Search before calling, dry-run before executing, and verify the portal with '
+            'hubspot_whoami before writes. Connecting: never use, save or repeat a key pasted into the chat. Walk the user through a '
+            'service key (HubSpot > Development > Keys > Service keys, read-only scopes; never Private Apps) click by click as in '
+            '%s section 4B, then run: %s connect --from-clipboard' % (ROOT / 'AGENTS.md', cli))
+
 def dispatch(message):
     if not isinstance(message, dict) or message.get('jsonrpc') != '2.0':
         return dict(jsonrpc='2.0', id=None, error=dict(code=-32600, message='Invalid Request'))
@@ -132,7 +144,7 @@ def dispatch(message):
         asked = (message.get('params') or {}).get('protocolVersion')
         result = dict(protocolVersion=asked if asked in PROTOCOLS else PROTOCOLS[-1], capabilities={'tools': {'listChanged': False}},
                       serverInfo={'name': 'hubspot-super-hub', 'version': __version__},
-                      instructions='Local HubSpot operator tools. Search before calling, dry-run before executing, and verify the portal with hubspot_whoami before writes.')
+                      instructions=_instructions())
     elif method == 'ping':
         result = {}
     elif method == 'tools/list':
