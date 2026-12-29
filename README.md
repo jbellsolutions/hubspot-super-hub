@@ -13,7 +13,8 @@ its official AI connector and the HubSpot dashboard itself.
    Set up https://github.com/jbellsolutions/hubspot-super-hub for me
    ```
 
-3. Say yes when Claude asks to run the setup.
+3. Claude asks a few times before it reads the page and runs the setup. Say yes each time.
+4. When Claude says it's ready, close that chat and start a new one, so everything loads.
 
 If your Mac pops up a message about installing "command line developer tools", click
 **Install**, wait until it finishes (usually 5 to 10 minutes), then tell Claude "done".
@@ -51,9 +52,10 @@ elif git -C "$HSHUB_DIR" remote get-url origin 2>/dev/null | grep -Eq 'jbellsolu
 else echo "STOP: $HSHUB_DIR exists but is not a git copy of this toolkit. Set HSHUB_HOME to another folder and rerun."; false; fi && cd "$HSHUB_DIR" && bash install.sh
 ```
 
-Then read and follow **[AGENTS.md](AGENTS.md)**: the hand-off spec covering Windows and no-git
-fallbacks, what to tell the user, how to connect HubSpot without seeing their key, first jobs
-and operating rules. The installer needs only Python 3.9+, which macOS includes once Apple's
+No `git`, or Windows PowerShell? AGENTS.md section 2 has a zip download and a PowerShell
+version. Then read and follow **[AGENTS.md](AGENTS.md)**: the hand-off spec covering what to
+tell the user, how to connect HubSpot without seeing their key, first jobs and operating
+rules. The installer needs only Python 3.9+, which macOS includes once Apple's
 command line developer tools are installed (macOS offers them the first time `git` runs). It
 does not download anything else and never prompts.
 
@@ -122,9 +124,9 @@ abilities in HighLevel, which helps when pulling your old history out before you
 
 ## Status
 
-Version 0.2.1. Installs and passes its self-test and offline test suite on macOS (including
-the Python that ships with macOS), Linux and Windows, and was checked end to end by a second
-agent running Claude Code with the one-line setup above. It has not yet been checked against a live HubSpot
+Version 0.2.2. Installs and passes its self-test and offline test suite on macOS (including
+the Python that ships with macOS), Linux and Windows, and was checked end to end by running
+Claude Code with the one-line setup above on a fresh account folder. It has not yet been checked against a live HubSpot
 account; [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) lists those checks, starting on a test
 account.
 

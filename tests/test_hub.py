@@ -588,5 +588,92 @@ class Fixes021(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'connect --from-clipboard'):
                 transport.request('GET', '/account-info/v3/details')
 
+
+class Fixes022(unittest.TestCase):
+    """Ease-of-use pass for a non-technical owner (28 Dec 2026)."""
+
+    @staticmethod
+    def fake_api(details_status=403, search_status=None, total=42):
+        calls = []
+        def request(method, path, params=None, body=None, **kw):
+            calls.append((method, path, body))
+            if path.endswith('/details'):
+                raise transport.APIError(details_status, {'message': 'scope'})
+            if search_status:
+                raise transport.APIError(search_status, {'message': 'scope'})
+            return {'data': {'total': total, 'results': []}, 'rateLimit': None}
+        return request, calls
+
+    def test_whoami_works_when_the_key_cannot_read_account_details(self):
+        from hubspot_hub import account
+        request, calls = self.fake_api()
+        with patch.dict(os.environ, dict(KEEP_HOME_ENV(), HSHUB_TOKEN='x'), clear=True), patch.object(transport, 'request', request):
+            who = account.whoami()
+        self.assertTrue(who['connected']); self.assertIs(who['account_details_readable'], False)
+        self.assertEqual(who['contacts_total'], 42); self.assertIsNone(who['portal_id'])
+        self.assertIn('--set-portal', who['next']); self.assertIn('upper right', who['next'])
+        method, path, body = calls[1]
+        self.assertEqual((method, body['limit']), ('POST', 1)); self.assertRegex(path, r'^/crm/objects/[^/]+/contacts/search$')
+        with patch.dict(os.environ, dict(KEEP_HOME_ENV(), HSHUB_TOKEN='x', HSHUB_PORTAL_ID='4242'), clear=True), \
+                patch.object(transport, 'request', request):
+            self.assertEqual(account.whoami()['portal_id'], '4242')
+        for details, search in ((403, 403), (401, None)):
+            request, calls = self.fake_api(details, search)
+            with self.subTest(details=details), patch.dict(os.environ, dict(KEEP_HOME_ENV(), HSHUB_TOKEN='x'), clear=True), \
+                    patch.object(transport, 'request', request):
+                who = account.whoami()
+                self.assertFalse(who['connected']); self.assertEqual(who['http_status'], details)
+                self.assertIn('from-clipboard' if details == 401 else 'Edit', who['hint'])
+                self.assertEqual(len(calls), 2 if details == 403 else 1)
+
+    def test_clipboard_connect_reports_the_no_hub_id_case(self):
+        from hubspot_hub import connect as conn, account
+        token = 'pat-na1-' + 'ab12cd34-' * 4 + 'ffff'
+        request, _ = self.fake_api()
+        with tempfile.TemporaryDirectory() as d:
+            target = Path(d) / 'cred.env'; buf = io.StringIO()
+            with patch.dict(os.environ, KEEP_HOME_ENV(), clear=True), patch.object(conn, 'read_clipboard', return_value=token), \
+                    patch.object(conn, 'clear_clipboard', return_value=True), patch.object(transport, 'request', request), \
+                    patch('sys.stdout', buf):
+                self.assertEqual(conn.connect_from_clipboard(str(target), '', None, verify=True), 0)
+            report = json.loads(buf.getvalue())
+            self.assertNotIn(token, buf.getvalue()); self.assertIsNone(report['saved_portal_id'])
+            self.assertIn('--set-portal', report['next']); self.assertIs(report['whoami']['account_details_readable'], False)
+            self.assertTrue(account.HUB_ID_HELP)
+
+    def test_set_portal_keeps_the_key(self):
+        from hubspot_hub import connect as conn
+        token = 'pat-eu1-' + 'ab12cd34-' * 4 + 'ffff'
+        with tempfile.TemporaryDirectory() as d:
+            target = Path(d) / 'cred.env'; buf = io.StringIO()
+            with self.assertRaises(SystemExit):
+                conn.set_portal('123', str(target))  # nothing saved yet
+            save_credentials(token, '', target, 'app-eu1.hubspot.com')
+            with patch('sys.stdout', buf):
+                self.assertEqual(cli.main(['connect', '--credentials-file', str(target), '--set-portal', '987654']), 0)
+            text = target.read_text()
+            self.assertIn('HSHUB_TOKEN=' + token, text); self.assertIn('HSHUB_PORTAL_ID=987654', text)
+            self.assertIn('HSHUB_APP_HOST=app-eu1.hubspot.com', text); self.assertNotIn(token, buf.getvalue())
+            if os.name != 'nt':
+                self.assertEqual(target.stat().st_mode & 0o777, 0o600)
+            with self.assertRaises(ValueError):
+                conn.set_portal('my account', str(target))
+            self.assertIn('HSHUB_PORTAL_ID=987654', target.read_text())
+
+    def test_setup_docs_cover_what_a_first_timer_hits(self):
+        readme = (ROOT / 'README.md').read_text(encoding='utf-8'); agents = (ROOT / 'AGENTS.md').read_text(encoding='utf-8')
+        self.assertIn('Say yes each time', readme); self.assertIn('start a new one', readme)
+        for needle in ('Add new scope', 'Find a scope', 'crm.objects.contacts.read', 'Automatic rotation', 'paste the key into the chat anyway',
+                       '--set-portal', 'Get-Command py'):
+            with self.subTest(needle=needle):
+                self.assertIn(needle, agents)
+        for wrapper in ('install.sh', 'hshub'):
+            with self.subTest(wrapper=wrapper):
+                self.assertIn('py -3', (ROOT / wrapper).read_text(encoding='utf-8'))
+        scopes = {s for o in catalog.all_operations() for s in o['scopes']}
+        listed = set(__import__('re').findall(r'`((?:crm|communication_preferences)[a-z_.]*\.read)`', agents))
+        self.assertGreaterEqual(len(listed), 12)
+        self.assertEqual(sorted(listed - scopes), [])  # every scope we tell the owner to tick is a real HubSpot scope name
+
 if __name__ == '__main__':
     unittest.main()

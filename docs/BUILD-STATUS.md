@@ -1,4 +1,4 @@
-# Build status (28 Dec 2026, version 0.2.1)
+# Build status (28 Dec 2026, version 0.2.2)
 
 ## Shipped in this checkout
 
@@ -28,6 +28,18 @@
 - Public export (`scripts/export_public.py`, owner's copy only) that leaves out the HubSpot
   docs text, the search index, credentials and private notes, then refuses to finish if a
   private name or secret is found.
+
+## 0.2.2 (28 Dec 2026): first-timer pass
+
+Checked as a non-technical owner would meet it: Claude Code in a fresh home folder, given only
+the one-line setup, installed and tested it and gave the plain-English ready message. Changes:
+the connect steps name every click and the exact read-only scope names to tick (each checked
+against the API catalog by a test); if a service key can't read the account details (that
+needs HubSpot's basic `oauth` scope), `whoami` proves the key with a one-record contacts search
+and the owner reads the Hub ID from HubSpot (`hshub connect --set-portal HUB_ID`); what to do if
+the owner pastes a key into the chat; the installer and `hshub` fall back to Windows' `py`
+launcher; the PowerShell block falls back to `python`; README says to approve each step and to
+start a new chat afterwards; CI runs the README and PowerShell setup blocks exactly as written.
 
 ## 0.2.1 (28 Dec 2026): fixes from the independent install review
 

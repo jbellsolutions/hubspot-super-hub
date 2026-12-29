@@ -1,6 +1,6 @@
 {
   "name": "hubspot-super-hub",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "HubSpot operator skills, API catalog, local docs and KB search, dashboard map and MCP tools for operating HubSpot by API, MCP and computer use.",
   "author": { "name": "jbellsolutions", "url": "https://github.com/jbellsolutions" },
   "repository": "https://github.com/jbellsolutions/hubspot-super-hub",

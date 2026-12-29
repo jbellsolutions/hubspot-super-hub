@@ -38,14 +38,16 @@ $d = if ($env:HSHUB_HOME) { $env:HSHUB_HOME } else { Join-Path $HOME 'hubspot-su
 if (-not (Test-Path $d)) { git clone https://github.com/jbellsolutions/hubspot-super-hub.git $d }
 elseif ((git -C $d remote get-url origin) -match 'jbellsolutions/hubspot-super-hub(\.git)?$') { git -C $d pull --ff-only }
 else { throw "$d exists but is not a git copy of this toolkit. Set HSHUB_HOME to another folder and rerun." }
-Set-Location $d; py -3 install.py
+Set-Location $d; if (Get-Command py -ErrorAction SilentlyContinue) { py -3 install.py } else { python install.py }
 ```
 
 If something is missing:
 
 - **No `git`:** download https://github.com/jbellsolutions/hubspot-super-hub/archive/refs/heads/main.zip,
   unzip it into the home folder, rename `hubspot-super-hub-main` to `hubspot-super-hub`, and
-  run `bash install.sh` (or `py -3 install.py`) inside it.
+  run `bash install.sh` (or `py -3 install.py`) inside it. On a Mac or Linux:
+  `cd ~ && curl -fsSL -o hshub.zip https://github.com/jbellsolutions/hubspot-super-hub/archive/refs/heads/main.zip && unzip -q hshub.zip && rm hshub.zip && mv hubspot-super-hub-main hubspot-super-hub && bash hubspot-super-hub/install.sh`
+  (only when `~/hubspot-super-hub` does not exist yet).
 - **A Mac pop-up offers to install "command line developer tools"** (this happens when `git`
   or `python3` runs for the first time): ask the user to click Install and wait until it
   finishes (usually 5 to 10 minutes), then run the install again.
@@ -84,7 +86,8 @@ doing about it. Use this message, changing it only if something failed:
 > 3. Build or fix a workflow, pipeline or report
 >
 > To work inside your account I need you to connect it once. It takes a few minutes and
-> I'll walk you through it. Tip: start a new Claude Code session first, so all of this loads.
+> I'll walk you through it. One tip first: close this Claude Code chat and start a new one, so
+> everything I just installed loads.
 
 Don't connect anything until they ask for a task that needs their account. You can answer
 questions and give click-by-click directions without a connection.
@@ -114,26 +117,48 @@ exports.
 
 **B. A service key for the full API (recommended).**
 
-1. Ask the user to open HubSpot and go to **Development > Keys > Service keys**. This needs
-   Super Admin or Developer tools access. If they can't find it, have them type
-   "service keys" into HubSpot's search bar.
-2. They click **Create service key**, name it `AI agent`, and turn on read scopes only. In
-   the scope list, tick the *read* scopes for contacts, companies, deals, tickets, owners,
-   notes, calls, lists, communication preferences, and the schemas for contacts, companies,
-   deals and custom objects. Skip any that aren't listed, and leave every *write* scope off
-   for now.
-3. They click **Create**, then **Show** and **Copy** under the key, and tell you "copied".
-   They don't paste it anywhere.
-4. Run `hshub connect --from-clipboard`. This saves the key privately (file mode 0600),
+Walk them through it one step at a time and wait for each "done":
+
+1. In HubSpot, open **Development** (in the main menu), then **Keys > Service keys** in the
+   left sidebar. This needs a Super Admin or a user with Developer tools access. If they
+   can't find it, have them type "service keys" into HubSpot's search bar.
+2. Click **Create service key** (top right) and name it `AI agent`.
+3. Click **Add new scope**. In the panel that opens, type each name below into the
+   **Find a scope** box and tick it. These are all read-only:
+   `crm.objects.contacts.read`, `crm.objects.companies.read`, `crm.objects.deals.read`,
+   `crm.objects.owners.read`, `crm.objects.notes.read`, `crm.objects.calls.read`,
+   `crm.objects.emails.read`, `crm.objects.meetings.read`, `crm.objects.tasks.read`,
+   `crm.lists.read`, `communication_preferences.read`, `crm.schemas.contacts.read`,
+   `crm.schemas.custom.read`, plus `crm.objects.tickets.read` if they use tickets, and
+   `oauth` if the list offers it (it lets the toolkit read which account this is). Skip any
+   name that isn't offered. Leave every *write* scope and every *sensitive* or *highly
+   sensitive* scope off.
+4. Click **Update**, then **Create** (top right), and confirm.
+5. On the key's page (click its name in the list if needed), click **Show**, then **Copy**,
+   and tell you "copied". They don't paste it anywhere. Ask them to leave
+   **Automatic rotation** off; if the key is ever rotated, they copy the new one and you
+   connect again.
+6. Run `hshub connect --from-clipboard`. This saves the key privately (file mode 0600),
    clears the clipboard, checks which HubSpot account the key reaches and stores that
    account's ID. You never see the key. It only accepts a HubSpot key (`pat-...`); anything
    else on the clipboard is left alone and never sent. The `hubspot_*` MCP tools pick up the
    new key on their next call, with no restart.
-5. Tell them the Hub ID it connected to and ask them to confirm it's the right account
-   before you change anything.
-6. Add write scopes later, only for a job they've approved (for example
-   `crm.objects.contacts.write` for a cleanup). They edit the key's scopes; the key itself
-   stays the same.
+7. Tell them the Hub ID it connected to and ask them to confirm it's the right account
+   before you change anything. If the report says `account_details_readable: false`, the
+   key works but HubSpot didn't say which account it is: tell them how many contacts it
+   sees, ask for their Hub ID (in HubSpot, click the account name in the upper right; the
+   dropdown shows the Hub ID under Account), and save it with `hshub connect --set-portal HUB_ID`.
+8. Add write scopes later, only for a job they've approved (for example
+   `crm.objects.contacts.write` for a cleanup). They click the key's name, then **Edit**, and
+   add the scope; the key itself stays the same, so nothing needs reconnecting.
+
+If they paste the key into the chat anyway: don't repeat it, don't put it in any command,
+file or message. Ask them to click **Copy** in HubSpot again and run
+`hshub connect --from-clipboard`. Once it works, suggest they click **Rotate** next to the key
+when convenient (the pasted copy then expires) and copy the new key the same way.
+
+If the clipboard can't be read (some Linux setups), have them run `hshub connect` in their own
+terminal: it asks for the key with a hidden prompt.
 
 New accounts can no longer create private apps. If they already have a private app token,
 it works the same way through `hshub connect --from-clipboard`. Several HubSpot accounts:
@@ -168,7 +193,8 @@ Search tips:
    permission. Before any of these, tell the user in plain words what will happen to which
    records, and wait for a clear yes.
 2. **Prove the account first.** Run `hshub whoami` (MCP `hubspot_whoami`) and confirm the Hub
-   ID with the user before the first change.
+   ID with the user before the first change (or, if it reports `account_details_readable:
+   false`, the contact count and the Hub ID they read in HubSpot).
 3. **Small test first.** Change 1 to 5 records, check the result, then do the rest.
 4. **Some updates replace everything.** Workflow (v4) and sequence updates replace the whole
    object: read it first and send all of it back. Read each plan's `cautions`.
@@ -208,8 +234,12 @@ and rerun the installer.
 - **The MCP tools aren't showing:** start a new Claude Code session, or check `claude mcp list`.
 - **`hshub open PAGE` returns no link:** some pages need the account number. Guide the user by
   `menu_path` (or HubSpot's search bar) until HubSpot is connected, or pass `--portal HUB_ID`.
-- **`whoami` says 401 or 403:** the key is wrong, or it's missing a scope. The hint says which.
-  Fix the key in HubSpot and run `hshub connect --from-clipboard` again.
+- **`whoami` says 401:** the key is wrong, expired or rotated. Have them copy it again and run
+  `hshub connect --from-clipboard`.
+- **`whoami` or a call says 403:** the key is missing a scope. Name the scope the job needs
+  (`hshub ops "words"` lists each operation's scopes) and have them add it: the key's name >
+  **Edit**. The key stays the same, so nothing needs reconnecting.
+- **`whoami` says `account_details_readable: false`:** the key works; follow section 4, step 7.
 - **A dashboard link opens the wrong page:** some links in the map are best guesses (the
   `confidence` field says which). Use HubSpot's search bar, then tell the user what you
   found.

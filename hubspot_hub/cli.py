@@ -115,6 +115,7 @@ def build_parser():
     c.add_argument('--from-clipboard', action='store_true', help='Save the key the user just copied (never shown), then check the account')
     c.add_argument('--app-host', help='HubSpot app host if not app.hubspot.com (whoami fills it in when it can)')
     c.add_argument('--no-verify', action='store_true', help='With --from-clipboard: save without the read-only whoami check')
+    c.add_argument('--set-portal', metavar='HUB_ID', help='Save the Hub ID the user read in HubSpot (account name, upper right) next to the saved key')
     o = sub.add_parser('ops', aliases=['operations'], help='Search cataloged API operations')
     o.add_argument('query', nargs='?', default=''); o.add_argument('--domain'); o.add_argument('--limit', type=int, default=30)
     o.add_argument('--version', default='default', help='default (latest plus preview-only APIs), latest, beta, legacy, all, or an exact version such as 2026-09 or v3')
@@ -176,7 +177,9 @@ def main(argv=None):
             from .account import whoami
             res = whoami(); out(res); return 0 if res.get('connected') and not res.get('portal_mismatch') else 1
         if args.cmd == 'connect':
-            from .connect import connect, connect_from_clipboard
+            from .connect import connect, connect_from_clipboard, set_portal
+            if args.set_portal:
+                return set_portal(args.set_portal, args.credentials_file)
             if args.from_clipboard:
                 return connect_from_clipboard(args.credentials_file, args.portal or '', args.app_host, not args.no_verify)
             return connect(args.credentials_file)

@@ -9,11 +9,12 @@ repository). Pages that need the account number open once HubSpot is connected; 
 ## 0. Connect the account
 
 Follow [AGENTS.md](../AGENTS.md) section 4. In short: the owner creates a service key at
-Development > Keys > Service keys with read scopes only (contacts, companies, deals, tickets,
-owners, notes, calls, lists, communication preferences, and schemas for contacts, companies,
-deals and custom objects), clicks Copy, and the agent runs `hshub connect --from-clipboard`.
-Confirm the Hub ID it reports with the owner. Add write scopes later, one approved job at a
-time.
+Development > Keys > Service keys with the read-only scopes listed there (contacts, companies,
+deals, owners, notes, calls, emails, meetings, tasks, lists, communication preferences and
+schemas), clicks Copy, and the agent runs `hshub connect --from-clipboard`. Confirm the Hub ID
+it reports with the owner (if it says `account_details_readable: false`, confirm the contact
+count and the Hub ID the owner reads in HubSpot, then `hshub connect --set-portal HUB_ID`).
+Add write scopes later, one approved job at a time.
 
 Several accounts (an agency with client portals): one file per account, for example
 `hshub connect --from-clipboard --credentials-file ~/.config/hubspot-super-hub/clients/CLIENT.env`,

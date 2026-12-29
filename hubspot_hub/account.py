@@ -1,6 +1,7 @@
 """Doctor (offline) and whoami (one read-only live call)."""
 import os
 import platform
+import re
 import sqlite3
 import sys
 from . import catalog, knowledge, transport
@@ -34,10 +35,32 @@ def doctor():
         report['problem'] = 'Python 3.9+ is required'
     return report
 
-HINTS = {401: 'Token rejected: expired, revoked, rotated or mistyped. Create or rotate a service key, then run: hshub connect',
-         403: 'Token is valid but not allowed: missing scope, key restricted, or the account lacks the feature. Check the key scopes in Development > Keys > Service keys (or the app scopes).',
+HINTS = {401: 'Key rejected: expired, revoked, rotated or copied wrong. In HubSpot, open the key (Development > Keys > Service keys), click Show, then Copy, and run: hshub connect --from-clipboard',
+         403: 'Key is valid but not allowed: a scope is missing, or the account lacks the feature. Add the scope in Development > Keys > Service keys > the key > Edit (the key itself stays the same, so nothing needs reconnecting).',
          404: 'Endpoint not found: check HSHUB_API_HOST and the API version path',
          429: 'Rate limited: wait and retry; see the rateLimit headers'}
+
+HUB_ID_HELP = 'In HubSpot, click the account name in the upper right; the dropdown shows the Hub ID under Account.'
+
+def _key_works_without_details():
+    """Account details need HubSpot's basic `oauth` scope, which a service key may not carry. One read-only
+    contacts search (one record) shows whether the key itself works, and the contact count helps the owner
+    recognise the account. Returns None when that fails too."""
+    ops = [o for o in catalog.all_operations() if o['track'] == 'latest' and o['method'] == 'POST'
+           and re.fullmatch(r'/crm/objects/[^/]+/contacts/search', o['path'])]
+    path = ops[0]['path'] if ops else '/crm/objects/2026-09/contacts/search'
+    try:
+        res = transport.request('POST', path, body={'limit': 1, 'properties': ['hs_object_id']})
+    except (transport.APIError, ConnectionError, ValueError):
+        return None
+    total = (res.get('data') or {}).get('total')
+    saved = os.environ.get('HSHUB_PORTAL_ID') or None
+    return dict(connected=True, portal_id=saved, portal_id_source='saved by the user' if saved else None,
+                account_details_readable=False, contacts_total=total, rate_limit=res.get('rateLimit'),
+                next=('The key works (it can read contacts: %s in this account), but it cannot read the account details, so HubSpot '
+                      'did not say which account it is. Confirm the account with the user before any change: tell them the contact '
+                      'count and ask for their Hub ID (%s). Then save it with: hshub connect --set-portal HUB_ID') % (total, HUB_ID_HELP)
+                if not saved else 'Account details are not readable with this key; using the Hub ID the user gave (%s).' % saved)
 
 def whoami():
     ops = [o for o in catalog.find('', 'account-info') if o['path'].endswith('/details')]
@@ -45,6 +68,10 @@ def whoami():
     try:
         res = transport.request('GET', path)
     except transport.APIError as exc:
+        if exc.status == 403:
+            fallback = _key_works_without_details()
+            if fallback:
+                return fallback
         return dict(connected=False, http_status=exc.status, hint=HINTS.get(exc.status, 'Unexpected API response'))
     except ConnectionError:
         return dict(connected=False, hint='Network error reaching ' + transport.base_url())

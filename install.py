@@ -41,8 +41,9 @@ INSTALLATION_NOTE = """# Installed HubSpot Super Hub
   with tools such as `search_crm_objects` and `manage_crm_objects`.
 - Update: `git -C "{root}" pull --ff-only` then `python3 "{root}/install.py"`
 
-Credentials: the user copies a HubSpot service key (Development > Keys > Service keys), then
-`{cmd} connect --from-clipboard` saves it privately and checks which account it reaches.
+Credentials: the user copies a HubSpot service key (Development > Keys > Service keys; the exact clicks
+and read-only scopes are in AGENTS.md section 4), then `{cmd} connect --from-clipboard` saves it privately
+and checks which account it reaches.
 Never ask for a key in chat and never pass one as a command argument. `{cmd} whoami` proves the account.
 """
 

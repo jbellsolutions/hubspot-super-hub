@@ -8,5 +8,9 @@ for candidate in "${HSHUB_PYTHON:-}" python3 python3.14 python3.13 python3.12 py
     exec "$candidate" install.py "$@"
   fi
 done
-echo "Python 3.9 or newer is needed. On a Mac, run python3 once and accept the developer tools install, then rerun." >&2
+# Windows: the py launcher is often the only working Python (python3 and python can be Microsoft Store stubs).
+if command -v py >/dev/null 2>&1 && py -3 -c 'import sys; assert sys.version_info >= (3, 9)' >/dev/null 2>&1; then
+  exec py -3 install.py "$@"
+fi
+echo "Python 3.9 or newer is needed. On a Mac, run python3 once and accept the developer tools install, then rerun. On Windows, ask the user before installing it: winget install -e --id Python.Python.3.12" >&2
 exit 2

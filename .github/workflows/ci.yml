@@ -24,6 +24,24 @@ jobs:
         run: HSHUB_INSTALL_HOME="$RUNNER_TEMP/home" python install.py
       - name: Offline tests
         run: python -m unittest discover -s tests -v
+      - name: README install block exactly as written (fresh clone from GitHub, run twice)
+        shell: bash
+        run: |
+          python scripts/setup_block.py README.md bash > "$RUNNER_TEMP/readme_block.sh"
+          export HSHUB_HOME="$RUNNER_TEMP/readme-copy" HSHUB_INSTALL_HOME="$RUNNER_TEMP/readme-home"
+          bash "$RUNNER_TEMP/readme_block.sh"
+          bash "$RUNNER_TEMP/readme_block.sh"
+          test "$(ls "$HSHUB_INSTALL_HOME/.claude/skills" | grep -c '^hubspot-')" -ge 14
+      - name: AGENTS.md PowerShell install block (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          python scripts/setup_block.py AGENTS.md powershell | Set-Content -Path "$env:RUNNER_TEMP\ps_block.ps1"
+          $env:HSHUB_HOME = "$env:RUNNER_TEMP\ps-copy"; $env:HSHUB_INSTALL_HOME = "$env:RUNNER_TEMP\ps-home"
+          & "$env:RUNNER_TEMP\ps_block.ps1"; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & "$env:RUNNER_TEMP\ps_block.ps1"; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $n = (Get-ChildItem "$env:RUNNER_TEMP\ps-home\.claude\skills" -Directory -Filter 'hubspot-*').Count
+          if ($n -lt 14) { throw "only $n skills installed" }
       - name: MCP smoke test
         shell: bash
         run: |
@@ -42,3 +60,9 @@ jobs:
           ls "$RUNNER_TEMP/home/.claude/skills"
           /usr/bin/python3 -m unittest discover -s tests
           ./hshub docs search "deduplicate contacts" --limit 2
+      - name: README install block on the stock Mac PATH
+        env:
+          PATH: /usr/bin:/bin:/usr/sbin:/sbin
+        run: |
+          /usr/bin/python3 scripts/setup_block.py README.md bash > "$RUNNER_TEMP/readme_block.sh"
+          HSHUB_HOME="$RUNNER_TEMP/readme-copy" HSHUB_INSTALL_HOME="$RUNNER_TEMP/readme-home" bash "$RUNNER_TEMP/readme_block.sh"

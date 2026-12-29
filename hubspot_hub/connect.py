@@ -41,6 +41,26 @@ def save_credentials(token, portal_id, path=None, app_host=None):
             Path(temp).unlink()
     return path
 
+def read_saved(path=None):
+    values = {}
+    path = Path(path or credentials_path())
+    if path.exists():
+        for line in path.read_text().splitlines():
+            key, sep, val = line.partition('=')
+            if sep:
+                values[key.strip()] = val.strip()
+    return path, values
+
+def set_portal(portal_id, credentials_file=None):
+    """Record the Hub ID the user read in HubSpot (account name, upper right). The saved key stays as it is and is never shown."""
+    path, values = read_saved(credentials_file)
+    if not values.get('HSHUB_TOKEN'):
+        raise SystemExit('No saved HubSpot key yet, so there is nothing to attach a Hub ID to. Run hshub connect --from-clipboard first.')
+    save_credentials(values['HSHUB_TOKEN'], str(portal_id), path, values.get('HSHUB_APP_HOST') or None)
+    print(json.dumps(dict(saved_to=str(path), saved_portal_id=str(portal_id).strip(),
+                          next='Dashboard links now open in this account. Run hshub whoami to check the key still works.'), indent=2))
+    return 0
+
 def connect(credentials_file=None):
     if not sys.stdin.isatty():
         raise SystemExit('hshub connect needs an interactive terminal (the token is read with a hidden prompt).')
@@ -107,8 +127,11 @@ def connect_from_clipboard(credentials_file=None, portal_id='', app_host=None, v
         if who.get('connected'):
             host = who.get('ui_domain') if who.get('ui_domain') in APP_HOSTS else app_host
             save_credentials(value, str(who.get('portal_id') or portal_id or ''), path, host)
-            report['saved_portal_id'] = who.get('portal_id')
-            report['next'] = 'Tell the user which HubSpot account this is (Hub ID %s) and confirm it is the right one before any change.' % who.get('portal_id')
+            report['saved_portal_id'] = who.get('portal_id') or portal_id or None
+            if who.get('account_details_readable') is False:
+                report['next'] = who.get('next')
+            else:
+                report['next'] = 'Tell the user which HubSpot account this is (Hub ID %s) and confirm it is the right one before any change.' % who.get('portal_id')
         else:
             status = 1
             report['next'] = 'The key was saved but HubSpot did not accept it: ' + str(who.get('hint'))
